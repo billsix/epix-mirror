@@ -46,12 +46,14 @@ Color_Base::RGB_Densities Neutral_Color::to_rgb() const {
   return Color_Base::RGB_Densities(1, 1, 1);
 }
 
-Neutral_Color* Neutral_Color::clone() const { return new Neutral_Color(*this); }
-
-Color_Base& Neutral_Color::filter(const Color_Base& color) {
-  Color_Base* tmp(color.clone());
-  return *tmp;
+std::unique_ptr<Color_Base> Neutral_Color::clone() const {
+  return std::make_unique<Neutral_Color>(*this);
 }
+
+// The neutral color cannot become `color`, and has no storage to return a copy
+// of it from: Color::filter(), the one caller, returns its argument itself when
+// either color is neutral and never reaches here.
+Color_Base& Neutral_Color::filter(const Color_Base& /*color*/) { return *this; }
 
 Neutral_Color& Neutral_Color::operator*=(double /*c*/) { return *this; }
 

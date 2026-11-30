@@ -57,6 +57,7 @@
 #ifndef EPIX_PICTURE_DATA
 #define EPIX_PICTURE_DATA
 
+#include <memory>
 #include <string>
 #include <list>
 #include <set>
@@ -106,7 +107,7 @@ class picture_data {
   screen the_page;
 
  private:
-  format* m_format;
+  std::unique_ptr<format> m_format;
   std::set<Color> m_palette;
   // user-specified strings to be written before/after start of picture
   std::list<verbatim> m_pre_writes;

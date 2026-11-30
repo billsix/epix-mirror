@@ -85,7 +85,9 @@ Color_Base::RGB_Densities CMYK_Color::to_rgb() const {
                                    1 - std::min(1.0, yellow + black));
 }
 
-CMYK_Color* CMYK_Color::clone() const { return new CMYK_Color(*this); }
+std::unique_ptr<Color_Base> CMYK_Color::clone() const {
+  return std::make_unique<CMYK_Color>(*this);
+}
 
 CMYK_Color& CMYK_Color::filter(const Color_Base& color) {
   Color_Base::RGB_Densities s(color.to_rgb());  // arg

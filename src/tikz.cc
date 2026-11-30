@@ -63,7 +63,9 @@ tikz::tikz()
       m_lwidth(PLAIN_WIDTH),
       m_units(the_picture().the_unitlength.units()) {}
 
-tikz* tikz::clone() const { return new tikz(*this); }
+std::unique_ptr<format> tikz::clone() const {
+  return std::make_unique<tikz>(*this);
+}
 
 // Filled region with specified Cartesian edges, offset, and color
 std::string tikz::print_fill(const std::list<edge2d>& edges, const pair& offset,

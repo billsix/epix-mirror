@@ -62,7 +62,9 @@ pst::pst()
       m_lwidth(PLAIN_WIDTH),
       m_bwidth("0pt") {}
 
-pst* pst::clone() const { return new pst(*this); }
+std::unique_ptr<format> pst::clone() const {
+  return std::make_unique<pst>(*this);
+}
 
 std::string pst::print_fill(const std::list<edge2d>& edges, const pair& offset,
                             const Color& fc, const pen_data& line,

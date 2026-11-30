@@ -47,7 +47,7 @@ class Neutral_Color : public Color_Base {
  private:
   // these functions are implemented, but should never be called
   RGB_Densities to_rgb() const override;
-  Neutral_Color* clone() const override;
+  std::unique_ptr<Color_Base> clone() const override;
 
   Neutral_Color& operator*=(double c) override;
 

@@ -57,6 +57,7 @@
 #ifndef EPIX_FORMAT
 #define EPIX_FORMAT
 
+#include <memory>
 #include <set>
 #include <list>
 #include <vector>
@@ -82,7 +83,7 @@ class format {
   virtual ~format() = default;
 
   // Return a copy of this
-  virtual format* clone() const = 0;
+  virtual std::unique_ptr<format> clone() const = 0;
 
   // LaTeX symbol with specified location, offset and alignment
   std::string print_mark(const pair& location, const pair& offset,

@@ -63,7 +63,9 @@ const double d_hatch_theta(111.24612);  // ~90*(sqrt(5)-1)
 
 eepic::eepic() : m_ink(Black()), m_nib(PLAIN_WIDTH), m_hatch(0) {}
 
-eepic* eepic::clone() const { return new eepic(*this); }
+std::unique_ptr<format> eepic::clone() const {
+  return std::make_unique<eepic>(*this);
+}
 
 // Filled region with specified Cartesian edges, offset, and color
 std::string eepic::print_fill(const std::list<edge2d>& edges,

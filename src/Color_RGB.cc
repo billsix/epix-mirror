@@ -55,7 +55,9 @@ Color_Base::RGB_Densities RGB_Color::to_rgb() const {
   return Color_Base::RGB_Densities(red, green, blue);
 }
 
-RGB_Color* RGB_Color::clone() const { return new RGB_Color(*this); }
+std::unique_ptr<Color_Base> RGB_Color::clone() const {
+  return std::make_unique<RGB_Color>(*this);
+}
 
 RGB_Color& RGB_Color::filter(const Color_Base& color) {
   Color_Base::RGB_Densities s(color.to_rgb());
