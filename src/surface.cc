@@ -60,7 +60,7 @@ using dolci = std::list<domain>::const_iterator;
 scenery::scenery() : m_cull(0) {}
 
 scenery::scenery(P F(double, double), const domain& R) : m_cull(0) {
-  // construct sorted list of facet*s
+  // construct sorted list of facets
   if (R.dim() != 2) {
     epix_warning("scenery() requires a 2-dimensional domain");
     return;
@@ -77,9 +77,8 @@ scenery::scenery(P F(double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n2(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j)
-        m_data.push_back(new facet(F, R.corner1_x2() + i * R.step2(),
-                                   R.corner1_x3() + j * R.step3(), du, dv, N1,
-                                   N2));
+        m_data.emplace_back(F, R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2);
   }
 
   // if dx2() == 0, use (u,v) = (x,z)
@@ -92,9 +91,8 @@ scenery::scenery(P F(double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j)
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x3() + j * R.step3(), du, dv, N1,
-                                   N2));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
+                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2);
   }
 
   else if (fabs(R.corner2_x3() - R.corner1_x3()) <= EPIX_EPSILON) {
@@ -106,16 +104,13 @@ scenery::scenery(P F(double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n2(); ++j)
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x2() + j * R.step2(), du, dv, N1,
-                                   N2));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(), du, dv, N1, N2);
   }
 
   else {
     epix_warning("scenery() internal error!");
-    // clean up
-    for (auto& p : m_data) delete p;
-
+    m_data.clear();
     return;
   }
 
@@ -140,9 +135,8 @@ scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n2(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j)
-        m_data.push_back(
-            new facet(F, R.corner1_x1(), R.corner1_x2() + i * R.step2(),
-                      R.corner1_x3() + j * R.step3(), 0, du, dv, N1, N2));
+        m_data.emplace_back(F, R.corner1_x1(), R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(), 0, du, dv, N1, N2);
   }
 
   // if dx2() == 0, use (u,v) = (x,z)
@@ -155,9 +149,8 @@ scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j)
-        m_data.push_back(
-            new facet(F, R.corner1_x1() + i * R.step1(), R.corner1_x2(),
-                      R.corner1_x3() + j * R.step3(), du, 0, dv, N1, N2));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(), R.corner1_x2(),
+                            R.corner1_x3() + j * R.step3(), du, 0, dv, N1, N2);
   }
 
   else if (fabs(R.corner2_x3() - R.corner1_x3()) <= EPIX_EPSILON) {
@@ -169,16 +162,14 @@ scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n2(); ++j)
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x2() + j * R.step2(),
-                                   R.corner1_x3(), du, dv, 0, N1, N2));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(), R.corner1_x3(), du,
+                            dv, 0, N1, N2);
   }
 
   else {
     epix_warning("scenery() internal error!");
-    // clean up
-    for (auto& p : m_data) delete p;
-
+    m_data.clear();
     return;
   }
 
@@ -191,7 +182,7 @@ scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
 scenery::scenery(P F(double, double), const domain& R,
                  P color(double, double, double))
     : m_cull(0) {
-  // construct sorted list of facet*s
+  // construct sorted list of facets
   if (R.dim() != 2) {
     epix_warning("scenery() requires a 2-dimensional domain");
     return;
@@ -214,9 +205,9 @@ scenery::scenery(P F(double, double), const domain& R,
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.push_back(new facet(F, R.corner1_x2() + i * R.step2(),
-                                   R.corner1_x3() + j * R.step3(), du, dv, N1,
-                                   N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -236,9 +227,9 @@ scenery::scenery(P F(double, double), const domain& R,
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x3() + j * R.step3(), du, dv, N1,
-                                   N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
+                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -257,17 +248,15 @@ scenery::scenery(P F(double, double), const domain& R,
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x2() + j * R.step2(), du, dv, N1,
-                                   N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
   else {
     epix_warning("scenery() internal error!");
-    // clean up
-    for (auto& p : m_data) delete p;
-
+    m_data.clear();
     return;
   }
 
@@ -300,10 +289,9 @@ scenery::scenery(P F(double, double, double), const domain& R,
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.push_back(new facet(F, R.corner1_x1(),
-                                   R.corner1_x2() + i * R.step2(),
-                                   R.corner1_x3() + j * R.step3(), 0, du, dv,
-                                   N1, N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1(), R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(), 0, du, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -322,10 +310,9 @@ scenery::scenery(P F(double, double, double), const domain& R,
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x2(),
-                                   R.corner1_x3() + j * R.step3(), du, 0, dv,
-                                   N1, N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(), R.corner1_x2(),
+                            R.corner1_x3() + j * R.step3(), du, 0, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -343,18 +330,15 @@ scenery::scenery(P F(double, double, double), const domain& R,
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x2() + j * R.step2(),
-                                   R.corner1_x3(), du, dv, 0, N1, N2,
-                                   RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(), R.corner1_x3(), du,
+                            dv, 0, N1, N2, RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
   else {
     epix_warning("scenery() internal error!");
-    // clean up
-    for (auto& p : m_data) delete p;
-
+    m_data.clear();
     return;
   }
 
@@ -365,7 +349,7 @@ scenery::scenery(P F(double, double, double), const domain& R,
 //// domain-valued color ////
 scenery::scenery(P F(double, double), const domain& R, P color(double, double))
     : m_cull(0) {
-  // construct sorted list of facet*s
+  // construct sorted list of facets
   if (R.dim() != 2) {
     epix_warning("scenery() requires a 2-dimensional domain");
     return;
@@ -385,9 +369,9 @@ scenery::scenery(P F(double, double), const domain& R, P color(double, double))
         P col(color(R.corner1_x2() + (i + 0.5) * R.step2(),
                     R.corner1_x3() + (j + 0.5) * R.step3()));
 
-        m_data.push_back(new facet(F, R.corner1_x2() + i * R.step2(),
-                                   R.corner1_x3() + j * R.step3(), du, dv, N1,
-                                   N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -405,9 +389,9 @@ scenery::scenery(P F(double, double), const domain& R, P color(double, double))
         P col(color(R.corner1_x1() + (i + 0.5) * R.step1(),
                     R.corner1_x3() + (j + 0.5) * R.step3()));
 
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x3() + j * R.step3(), du, dv, N1,
-                                   N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
+                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -424,17 +408,15 @@ scenery::scenery(P F(double, double), const domain& R, P color(double, double))
         P col(color(R.corner1_x1() + (i + 0.5) * R.step1(),
                     R.corner1_x2() + (j + 0.5) * R.step2()));
 
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x2() + j * R.step2(), du, dv, N1,
-                                   N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
   else {
     epix_warning("scenery() internal error!");
-    // clean up
-    for (auto& p : m_data) delete p;
-
+    m_data.clear();
     return;
   }
 
@@ -465,10 +447,9 @@ scenery::scenery(P F(double, double, double), const domain& R,
         P col(color(R.corner1_x2() + (i + 0.5) * R.step2(),
                     R.corner1_x3() + (j + 0.5) * R.step3()));
 
-        m_data.push_back(new facet(F, R.corner1_x1(),
-                                   R.corner1_x2() + i * R.step2(),
-                                   R.corner1_x3() + j * R.step3(), 0, du, dv,
-                                   N1, N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1(), R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(), 0, du, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -485,10 +466,9 @@ scenery::scenery(P F(double, double, double), const domain& R,
         P col(color(R.corner1_x1() + (i + 0.5) * R.step1(),
                     R.corner1_x3() + (j + 0.5) * R.step3()));
 
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x2(),
-                                   R.corner1_x3() + j * R.step3(), du, 0, dv,
-                                   N1, N2, RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(), R.corner1_x2(),
+                            R.corner1_x3() + j * R.step3(), du, 0, dv, N1, N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -504,18 +484,15 @@ scenery::scenery(P F(double, double, double), const domain& R,
         P col(color(R.corner1_x1() + (i + 0.5) * R.step1(),
                     R.corner1_x2() + (j + 0.5) * R.step2()));
 
-        m_data.push_back(new facet(F, R.corner1_x1() + i * R.step1(),
-                                   R.corner1_x2() + j * R.step2(),
-                                   R.corner1_x3(), du, dv, 0, N1, N2,
-                                   RGB(col.x1(), col.x2(), col.x3())));
+        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(), R.corner1_x3(), du,
+                            dv, 0, N1, N2, RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
   else {
     epix_warning("scenery() internal error!");
-    // clean up
-    for (auto& p : m_data) delete p;
-
+    m_data.clear();
     return;
   }
 
@@ -523,30 +500,11 @@ scenery::scenery(P F(double, double, double), const domain& R,
   // sort(m_data.begin(), m_data.end(), by_distance());
 }  // end of scenery(P F(double, double, double), const domain& R)
 
-scenery::scenery(const scenery& sc) : m_cull(sc.m_cull) {
-  for (auto p : sc.m_data) m_data.push_back(p->clone());
-}
+scenery::scenery(const scenery&) = default;
 
-scenery& scenery::operator=(const scenery& sc) {
-  if (this != &sc) {
-    std::list<facet*> tmp;
-    // get facets from sc
-    for (auto p : sc.m_data) tmp.push_back(p->clone());
+scenery& scenery::operator=(const scenery&) = default;
 
-    // free memory
-    for (auto& p : m_data) delete p;
-
-    swap(m_data, tmp);
-
-    m_cull = sc.m_cull;
-  }
-
-  return *this;
-}
-
-scenery::~scenery() {
-  for (auto& p : m_data) delete p;
-}
+scenery::~scenery() = default;
 
 scenery& scenery::add(P F(double, double), const domain& R) {
   scenery tmp(F, R);
@@ -668,7 +626,7 @@ scenery& scenery::cull(int c) {
 void scenery::draw() const { draw(m_cull); }
 
 void scenery::draw(int cull) const {
-  for (auto p : m_data) p->draw(cull);
+  for (const facet& p : m_data) p.draw(cull);
 }
 
 //// User-accessible functions ////
@@ -712,7 +670,7 @@ void surface_rev(double f(double), double g(double), const domain& R,
   if (R.dx3() > 0)
     epix_warning("surface_rev() ignores domain's third coordinate");
 
-  std::list<facet*> mesh;
+  std::list<facet> mesh;
 
   const unsigned int N1(R.fine_n1() / R.coarse_n1());
   const unsigned int N2(R.fine_n2() / R.coarse_n2());
@@ -721,17 +679,13 @@ void surface_rev(double f(double), double g(double), const domain& R,
 
   for (int i = 0; i < R.coarse_n1(); ++i)
     for (int j = 0; j < R.coarse_n2(); ++j)
-      mesh.push_back(new facet(f, g, R.corner1_x1() + i * R.step1(),
-                               R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
-                               coords));
+      mesh.emplace_back(f, g, R.corner1_x1() + i * R.step1(),
+                        R.corner1_x2() + j * R.step2(), du, dv, N1, N2, coords);
 
   mesh.sort(by_distance());
   // sort(mesh.begin(), mesh.end(), by_distance());
 
-  for (auto& p : mesh) {
-    p->draw(cull);
-    delete p;
-  }
+  for (const facet& p : mesh) p.draw(cull);
 }
 
 //// Color-dependent versions ////
@@ -781,7 +735,7 @@ void surface_rev(double f(double), double g(double), const domain& R,
   if (R.dx3() > 0)
     epix_warning("surface_rev() ignores domain's third coordinate");
 
-  std::list<facet*> mesh;
+  std::list<facet> mesh;
 
   const unsigned int N1(R.fine_n1() / R.coarse_n1());
   const unsigned int N2(R.fine_n2() / R.coarse_n2());
@@ -802,18 +756,15 @@ void surface_rev(double f(double), double g(double), const domain& R,
 
       P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-      mesh.push_back(new facet(f, g, R.corner1_x1() + i * R.step1(),
-                               R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
-                               RGB(col.x1(), col.x2(), col.x3()), coords));
+      mesh.emplace_back(f, g, R.corner1_x1() + i * R.step1(),
+                        R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
+                        RGB(col.x1(), col.x2(), col.x3()), coords);
     }
 
   mesh.sort(by_distance());
   // sort(mesh.begin(), mesh.end(), by_distance());
 
-  for (auto& p : mesh) {
-    p->draw(cull);
-    delete p;
-  }
+  for (const facet& p : mesh) p.draw(cull);
 }
 
 // domain-dependent color
@@ -869,7 +820,7 @@ void surface_rev(double f(double), double g(double), const domain& R,
   if (R.dx3() > 0)
     epix_warning("surface_rev() ignores domain's third coordinate");
 
-  std::list<facet*> mesh;
+  std::list<facet> mesh;
 
   const unsigned int N1(R.fine_n1() / R.coarse_n1());
   const unsigned int N2(R.fine_n2() / R.coarse_n2());
@@ -890,17 +841,14 @@ void surface_rev(double f(double), double g(double), const domain& R,
 
       P col(color(u0 + (i + 0.5) * DU, v0 + (j + 0.5) * DV));
 
-      mesh.push_back(new facet(f, g, R.corner1_x1() + i * R.step1(),
-                               R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
-                               RGB(col.x1(), col.x2(), col.x3()), coords));
+      mesh.emplace_back(f, g, R.corner1_x1() + i * R.step1(),
+                        R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
+                        RGB(col.x1(), col.x2(), col.x3()), coords);
     }
 
   mesh.sort(by_distance());
   // sort(mesh.begin(), mesh.end(), by_distance());
 
-  for (auto& p : mesh) {
-    p->draw(cull);
-    delete p;
-  }
+  for (const facet& p : mesh) p.draw(cull);
 }
 }  // namespace ePiX

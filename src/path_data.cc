@@ -74,8 +74,6 @@ path_data::path_data(const std::vector<P>& pv, bool closed, bool filled)
 path_data::path_data(const std::list<edge3d>& data, bool closed, bool filled)
     : m_closed(closed), m_filled(closed && filled), m_data(data) {}
 
-path_data* path_data::clone() const { return new path_data(*this); }
-
 // join to arg; no effect if we're closed
 path_data& path_data::pt(const P& arg) {
   if (0 < m_data.size()) {

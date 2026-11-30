@@ -56,8 +56,6 @@ class path_data {
   path_data(const std::vector<P>&, bool closed = false, bool filled = false);
   path_data(const std::list<edge3d>&, bool closed = false, bool filled = false);
 
-  path_data* clone() const;
-
   // add points
   path_data& pt(const P&);
 

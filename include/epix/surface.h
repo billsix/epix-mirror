@@ -103,7 +103,7 @@ class scenery {
  private:
   int m_cull;
 
-  std::list<facet*> m_data;
+  std::list<facet> m_data;
 };  // end of class scenery
 
 //// global functions ////

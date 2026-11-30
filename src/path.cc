@@ -58,32 +58,29 @@ namespace ePiX {
 class screen;
 class Sphere;
 
-path::path(const path& C) : m_segments(C.m_segments->clone()) {}
+path::path(const path& C)
+    : m_segments(std::make_unique<path_data>(*C.m_segments)) {}
 
 path& path::operator=(const path& C) {
   if (this != &C) {
-    path_data* tmp_segs(C.m_segments->clone());
-
-    delete m_segments;
-
-    m_segments = tmp_segs;
+    m_segments = std::make_unique<path_data>(*C.m_segments);
   }
 
   return *this;
 }
 
-path::~path() { delete m_segments; }
+path::~path() = default;
 
-path::path() : m_segments(new path_data()) {}
+path::path() : m_segments(std::make_unique<path_data>()) {}
 
 path::path(const std::vector<P>& data, bool closed, bool filled)
-    : m_segments(new path_data(data, closed, filled)) {}
+    : m_segments(std::make_unique<path_data>(data, closed, filled)) {}
 
 // path constructors *do not* close/fill; this must be done by client code
 
 // lines, without and with specified number of points
 path::path(const P& tail, const P& head, double expand)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   double c(expm1(M_LN2 * expand / 100.0));  // 2^{expand/100} - 1
   P dir(head - tail);
 
@@ -92,7 +89,7 @@ path::path(const P& tail, const P& head, double expand)
 }  // end of line constructor
 
 path::path(const P& tail, const P& head, double expand, unsigned int num_pts)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   if (num_pts < 1) num_pts = 1;
 
   double c(expm1(M_LN2 * expand / 100.0));  // 2^{expand/100} - 1
@@ -110,7 +107,7 @@ path::path(const P& tail, const P& head, double expand, unsigned int num_pts)
 // ellipse drawn with N edges
 path::path(const P& center, const P& axis1, const P& axis2, double t_min,
            double t_max, unsigned int N)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   double T_MAX(t_max);
   if (full_turn() < fabs(t_max - t_min)) {
     epix_warning("Angle bounds in ellipse span more than one turn");
@@ -129,7 +126,7 @@ path::path(const P& center, const P& axis1, const P& axis2, double t_min,
 // ellipse with default number of points
 path::path(const P& center, const P& axis1, const P& axis2, double t_min,
            double t_max)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   double frac(min(fabs(t_max - t_min) / full_turn(), 1));
   auto num_pts((unsigned int)max(2, ceil(frac * EPIX_NUM_PTS)));
 
@@ -143,7 +140,7 @@ path::path(const P& center, const P& axis1, const P& axis2, double t_min,
 
 // Splines
 path::path(const P& p1, const P& p2, const P& p3, unsigned int num_pts)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   if (num_pts < 2) num_pts = 2;  // draw at least V
 
   const double dt(1.0 / num_pts);
@@ -153,7 +150,7 @@ path::path(const P& p1, const P& p2, const P& p3, unsigned int num_pts)
 }
 
 path::path(const P& p1, const P& p2, const P& p3)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   const double dt(1.0 / EPIX_NUM_PTS);
 
   for (unsigned int i = 0; i <= EPIX_NUM_PTS; ++i)
@@ -162,7 +159,7 @@ path::path(const P& p1, const P& p2, const P& p3)
 
 path::path(const P& p1, const P& p2, const P& p3, const P& p4,
            unsigned int num_pts)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   if (num_pts < 3) num_pts = 3;  // draw at least N
 
   const double dt(1.0 / num_pts);
@@ -172,7 +169,7 @@ path::path(const P& p1, const P& p2, const P& p3, const P& p4,
 }
 
 path::path(const P& p1, const P& p2, const P& p3, const P& p4)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   const double dt(1.0 / EPIX_NUM_PTS);
 
   for (unsigned int i = 0; i <= EPIX_NUM_PTS; ++i)
@@ -181,7 +178,7 @@ path::path(const P& p1, const P& p2, const P& p3, const P& p4)
 
 // parametrized path
 path::path(P f(double), double t_min, double t_max, unsigned int num_pts)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   if (num_pts < 2) num_pts = 2;
 
   const double dt((t_max - t_min) / num_pts);
@@ -191,7 +188,7 @@ path::path(P f(double), double t_min, double t_max, unsigned int num_pts)
 
 // with default number of points
 path::path(P f(double), double t_min, double t_max)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   const double dt((t_max - t_min) / EPIX_NUM_PTS);
 
   for (unsigned int i = 0; i <= EPIX_NUM_PTS; ++i)
@@ -200,7 +197,7 @@ path::path(P f(double), double t_min, double t_max)
 
 // graphs
 path::path(double f(double), double t_min, double t_max, unsigned int num_pts)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   if (num_pts < 2) num_pts = 2;
 
   const double dt((t_max - t_min) / num_pts);
@@ -212,7 +209,7 @@ path::path(double f(double), double t_min, double t_max, unsigned int num_pts)
 }
 
 path::path(double f(double), double t_min, double t_max)
-    : m_segments(new path_data()) {
+    : m_segments(std::make_unique<path_data>()) {
   const double dt((t_max - t_min) / EPIX_NUM_PTS);
 
   for (unsigned int i = 0; i <= EPIX_NUM_PTS; ++i) {

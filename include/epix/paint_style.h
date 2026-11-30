@@ -58,8 +58,6 @@ class paint_state {
  public:
   paint_state();
 
-  paint_state* clone() const;
-
   // set
   void line_pen(const pen_data& pen);
   void line_color(const Color& col);

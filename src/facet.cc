@@ -406,8 +406,6 @@ facet::facet(double f(double), double g(double), double u0, double v0,
   bd.close().fill(!m_tint.is_unset());
 }
 
-facet* facet::clone() const { return new facet(*this); }
-
 double facet::how_far() const { return distance; }
 
 bool facet::front_facing() const { return (-direction | perp) > -EPIX_EPSILON; }
@@ -439,7 +437,4 @@ bool by_distance::operator()(const facet& arg1, const facet& arg2) {
   return arg1.how_far() > arg2.how_far();
 }
 
-bool by_distance::operator()(const facet* arg1, const facet* arg2) {
-  return arg1->how_far() > arg2->how_far();
-}
 }  // namespace ePiX

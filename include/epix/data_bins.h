@@ -89,7 +89,7 @@ class data_bins {
   bool m_cuts_locked;       // true once we read data
 
   std::list<double> m_cuts;
-  std::list<d_bin*> m_bins;
+  std::list<d_bin> m_bins;
 
   // bookkeeping
   void initialize();    // convert cuts to bins and lock

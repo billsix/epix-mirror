@@ -34,6 +34,7 @@
 #ifndef EPIX_PATHS
 #define EPIX_PATHS
 
+#include <memory>
 #include <vector>
 
 namespace ePiX {
@@ -116,7 +117,7 @@ class path {
   void draw(const Color&, const pen_data&) const;
 
  private:
-  path_data* m_segments;
+  std::unique_ptr<path_data> m_segments;
 
 };  // end of class path
 

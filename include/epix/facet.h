@@ -68,8 +68,6 @@ class facet {
         double dv, const unsigned int N1, const unsigned int N2, const Color&,
         const frame& coords = frame());
 
-  facet* clone() const;
-
   double how_far() const;
 
   bool front_facing() const;
@@ -90,6 +88,5 @@ class facet {
 class by_distance {
  public:
   bool operator()(const facet&, const facet&);
-  bool operator()(const facet*, const facet*);
 };
 }  // namespace ePiX

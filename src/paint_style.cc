@@ -45,8 +45,6 @@ paint_state::paint_state()
       m_tint(Neutral()),
       m_filling(false) {}
 
-paint_state* paint_state::clone() const { return new paint_state(*this); }
-
 // set
 void paint_state::line_pen(const pen_data& pen) { m_line = pen; }
 
