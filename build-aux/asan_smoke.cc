@@ -162,6 +162,9 @@ int main() {
 
   // batch 5: 3-D fields F(x,y,z)
   ode_plot(color3, P(1, 0, 0), 0, 2, 20);
+  ode_plot(color3, P(1, 0, 0), 2, 20);
+  surface(color3, domain(P(-1, -1, 0), P(1, 1, 0), mesh(4, 4)), 0);
+  cyan();
   dart_field(color3, domain(P(-1, -1, -1), P(1, 1, 1), mesh(3, 3, 2)), 0.5);
 
   // batch 7: magenta/Neutral/clip_box(P)

@@ -37,7 +37,7 @@ with epix.figure(
     epix.h_axis(4)
     epix.v_axis(4)
     epix.pen(epix.blue())
-    epix.plot(lambda t: epix.Point(x=t, y=t * t), -1, 1)
+    epix.plot(lambda t: epix.Point(x=t, y=t * t), -1, 1, n=200)
     epix.pen(epix.black())
     epix.label(epix.Point(x=0.5, y=0.5), r"$y=x^2$")
 fig
@@ -52,7 +52,7 @@ with epix.figure(
     size="2x2in",
 ) as fig:
     epix.pen(epix.red())
-    epix.plot(lambda t: epix.Point(x=cos(t), y=sin(t)), 0, 2 * pi)
+    epix.plot(lambda t: epix.Point(x=cos(t), y=sin(t)), 0, 2 * pi, n=200)
 fig
 
 # %% [markdown]

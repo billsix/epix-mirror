@@ -6,7 +6,7 @@ the active picture, then we capture it via ``print_eepic`` and render inline.
     import epix
     epix.picture(epix.Point(-1, -1), epix.Point(1, 1), "2x1in")
     epix.begin()
-    epix.plot(lambda t: epix.Point(t, t * t), -1, 1)
+    epix.plot(lambda t: epix.Point(t, t * t), -1, 1, 200)
     fig = epix.render()           # -> Figure (displays inline in Jupyter)
 
     with epix.figure(epix.Point(-1, -1), epix.Point(1, 1), "2x1in") as fig:

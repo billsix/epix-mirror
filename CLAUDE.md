@@ -322,6 +322,14 @@ How it works:
   `dipole`). Caveat: nanobind functions report `(args, kwargs)`→2, so when a
   *nanobind* function needs the 3-var form, the port passes a strict-arity lambda
   (`lambda x,y,z: epix.Point(x,y,z)`). See `callable_takes_two` in `_epix.cc`.
+  The one call that remains is in `plot(f, t_min, t_max, n)`: its two forms differ in
+  what `f` returns (`Point` or `float`), which only a call shows, and it calls `f(t_min)`,
+  the first point either form evaluates.
+- **A binding's defaults are the C++ ones.** `h_axis()`/`v_axis()` without a count use the
+  bounding box's width/height, as C++ does; the plot family (`plot`, `envelope`,
+  `plot_deriv`, `plot_integral`, `polarplot`) has no default `n`, as C++ has none. Don't
+  invent a default in the binding. **Run `make format` before `make test`:** the formatter
+  sorts imports, and the type check reads the result.
 - **Objects that hold a function pointer build eagerly.** `scenery` samples its
   surface (and captures the current fill state) at construction/`add()` time, so
   the Python wrapper builds the C++ object immediately (trampoline set→sample→

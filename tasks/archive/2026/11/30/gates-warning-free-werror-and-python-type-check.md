@@ -33,6 +33,14 @@ or `notebooks/` fails a `make` target, and both run in `make test`.
   - `tools/one_process_check.py`: the notebook's result is `Any`; the two lines that replace
     `reset_state` for the control run carry `# ty: ignore[invalid-assignment]` with the reason.
 
+## Correction (2026-11-30, the same batch)
+
+The commit of this task did not pass `make type-check`. The type check was run, and passed, before
+`make format`; the formatter then sorted `from .figure import render` back above the imports from
+`.render`, and the sorted file was what was committed. The next task found it. `epix.render` is now
+bound by an assignment after the imports, which the formatter leaves where it is, and the gates are
+run with `make format` first.
+
 ## Decisions
 
 - **`werror` is set by the container's build, not in `meson.build`.** A user building from source with a
