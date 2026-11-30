@@ -8,10 +8,10 @@
 #   sanitizer_gate.sh [SOURCE_DIR]      SOURCE_DIR defaults to this script's repository
 #
 # The sanitized builds go to scratch directories; the installed libepix and the Python
-# extension are not instrumented. Leak detection is off (ASAN_OPTIONS=detect_leaks=0):
-# a figure is a short program that exits without freeing libepix's global state, and
-# the gate is about corruption. Every figure runs under both sanitizers; exit is
-# nonzero if any failed.
+# extension are not instrumented. The ASan run includes LeakSanitizer, so memory a
+# program allocated and can no longer reach when it exits fails the gate too; libepix's
+# global state is still reachable then, and is not reported. Every figure runs under
+# both sanitizers; exit is nonzero if any failed.
 set -u
 SRC=$(cd "${1:-$(dirname "$0")/..}" && pwd) || exit 2
 WORK=$(mktemp -d) || exit 2
@@ -54,14 +54,14 @@ one_figure() {
         # In a subshell of its own, so the shell's "Illegal instruction" notice for a
         # trap goes to the log too. The report's first lines name the error and site.
         # shellcheck disable=SC2086  # $frame is zero or two arguments
-        (cd "$scratch" && ASAN_OPTIONS=detect_leaks=0 ./bin $frame >/dev/null) \
+        (cd "$scratch" && ASAN_OPTIONS=detect_leaks=1 ./bin $frame >/dev/null) \
             2>"$scratch/run.log"
         exited=$?
         if [ "$exited" -ne 0 ]; then
             echo "FAIL $mode $name${frame:+ (frame $frame)}: exit $exited$(
                 [ "$exited" -eq 132 ] && echo ', a trap: undefined behaviour'
             )"
-            head -12 "$scratch/run.log" | sed 's/^/      | /'
+            { head -12 "$scratch/run.log"; grep SUMMARY "$scratch/run.log"; } | sed 's/^/      | /'
             return 1
         fi
     done

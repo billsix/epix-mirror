@@ -429,9 +429,10 @@ new fix adds its case first and watches it fail.
   nothing, the arrow has no shaft, and the fractal is its segment (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
-UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of
+UBSan in trap mode and under ASan with LeakSanitizer (g++), then compiles and runs every figure of
 `samples/` and `doc/` plus `build-aux/asan_smoke.cc` (which mirrors the bound surface) against each,
-two frames per `.flx`. Undefined behaviour traps and a memory error aborts; either fails the gate.
+two frames per `.flx`. Undefined behaviour traps, a memory error aborts, and a leak is reported at
+exit; each fails the gate.
 It runs in `make image` (`RUN_SANITIZERS=1` by default; `make image RUN_SANITIZERS=0` skips it) and
 as `make sanitize` against the live tree. `samples/histogram.xp` is skipped (its data file is
 absent). The installed libepix and the Python extension are not instrumented. Keep mirroring new
