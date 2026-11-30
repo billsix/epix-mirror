@@ -1,54 +1,42 @@
 # The C++ work on upstream ePiX: an umbrella, under the fork policy
 
-**Status:** proposed — needs go-ahead
-**Priority:** 4
-**Difficulty:** 8
+**Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
 **Created:** 2026-11-17 (William Emerison Six <billsix@gmail.com>); rewritten 2026-11-30 after the deep review
 **Source:** tasks/review/2026/11/30/repo-review.md §4, §9.1, §9.6 F5
-**Related:** the C++ standard, ownership-migration, build-modernization and output-oracle reference docs
-of github.com/billsix/runClaudeInContainer (`tasks/reference/cpp-coding-standard.md`,
-`cpp-ownership-migration.md`, `cpp-build-modernization.md`, `porting-with-an-output-oracle.md`)
 
-## BLUF
+## What was asked
 
 This task began as "apply the shared C++ coding standard to the whole C/C++ codebase". The deep review of
 2026-11-30 and the maintainer's fork policy of the same day changed its shape: the upstream C++ is changed
 where there is a good reason (a bug, a leak, a header that cannot be used correctly) and is not restyled.
-It is now the umbrella for the step tasks below. Done = every step is archived.
+It became the umbrella for seven step tasks. Done = every step is archived.
 
-## Context
+## The steps, each archived under `tasks/archive/2026/11/30/`
 
-- **The policy:** `CLAUDE.md`, "Conventions for working here". The checkout is in effect a fork;
-  compatibility with upstream is not a goal, hard drift is not wanted; the code and the API may change
-  for a good reason; a correct fix wins over byte-identity with upstream's output; style alone is not a
-  reason.
-- **Size:** 78 files in `src/` (16,900 lines), 87 headers in `include/epix/` (9,200 lines), the nanobind
-  binding `python/epix/_epix.cc`. `samples/` (86 files) is the oracle and the user-facing examples, and is
-  not swept.
-- **Tooling today:** `meson.build` sets `warning_level=3` and `cpp_std=c++20`; `.clang-format` (Google
-  style) runs from `entrypoint/format.sh`; `.clang-tidy` only disables three checks and no gate runs it;
-  `make format` is green.
-- **The oracle:** ePiX's output is text, so each step compiles every sample before and after and diffs
-  the output. A step that fixes a bug expects a diff and reviews it; a step that only restructures
-  (ownership, headers, dead code) expects none.
-- **Public names** are called by `.xp` figures, the samples, the manual and the Python binding. Under the
-  policy a public name changes only for a good reason, and every such change is listed in `CLAUDE.md`.
-- `enum class` is already in use (`include/epix/enums.h:40`).
-- Mechanical reformat commits go in `.git-blame-ignore-revs`.
+1. `verification-same-libepix-saved-port-sweep-and-make-test.md`: the oracle links the library under
+   test, and `make test` runs everything.
+2. `add-sanitizer-gate.md`: every figure under UBSan (trap) and ASan, in `make image` and
+   `make sanitize`.
+3. `fix-upstream-correctness-bugs.md`: 20 defects fixed, one commit each, with `tests/regressions.cc`;
+   2 left with reasons.
+4. `fix-leaks-and-move-ownership-to-unique-ptr.md`: no leak in any of 109 programs, no `new` or
+   `delete` left in the library, LeakSanitizer on in the gate.
+5. `headers-self-contained-and-remove-declared-only-functions.md`: every header compiles alone; seven
+   declared-only functions defined or removed.
+6. `remove-dead-code-and-stale-comments.md`.
+7. `gates-warning-free-werror-and-python-type-check.md`: warnings are errors in the container; the
+   Python is type-checked.
 
-## The steps, in order
+## Where the result is described
 
-1. `tasks/verification-same-libepix-saved-port-sweep-and-make-test.md`: the oracle must link the library
-   under test, and there must be one command that runs everything. First, because every later step is
-   judged by it.
-2. `tasks/add-sanitizer-gate.md`: ASan and UBSan, before the ownership work, which it proves.
-3. `tasks/fix-upstream-correctness-bugs.md`: about twenty bugs, one commit each.
-4. `tasks/fix-leaks-and-move-ownership-to-unique-ptr.md`.
-5. `tasks/headers-self-contained-and-remove-declared-only-functions.md`.
-6. `tasks/remove-dead-code-and-stale-comments.md`.
-7. `tasks/gates-warning-free-werror-and-python-type-check.md`, when the tree is clean.
+`CLAUDE.md`: "Containerized build" (`make test`, `make sanitize`, `make type-check`), "libepix bugs fixed
+here", "Sanitizer gate", "Ownership", and "Generated files" (the header rules).
 
-- [x] step 1  - [x] step 2  - [x] step 3  - [x] step 4  - [x] step 5  - [x] step 6  - [x] step 7
+## What was left out, by decision
+
+The style items of the review (C-style casts, `std::endl`, by-value strings, reserved `__epix_*` names,
+non-`explicit` constructors, `constexpr`/`noexcept`/`[[nodiscard]]`), the duplicated constructors and
+polyhedra, and a clang-tidy gate: decisions 2 and 6 below.
 
 ## Options considered and what was decided
 
