@@ -416,6 +416,11 @@ new fix adds its case first and watches it fail.
 - `scenery::cull()` stored its argument and nothing read it. `draw()` with no argument now culls as
   `cull()` last set (`draw(int)` is unchanged); the Python binding passes `draw` an explicit value
   and binds no `cull`, so it is unaffected (2026-11-30).
+- The deprecated globals `x_min`, `x_max`, `x_size`, `y_min`, `y_max`, `y_size` were copies taken
+  once, at static initialisation, of values not yet set, so they never held the bounding box. They
+  are references to `xmin()` … `ysize()` now. **This changed output on purpose:** `doc/basepoint.xp`,
+  `doc/cb.xp`, `doc/sgn.xp` and `doc/sinx.xp` read them, and now draw what the manual shows
+  (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

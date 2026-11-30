@@ -64,37 +64,37 @@ picture_data& the_picture() {
 }
 
 double& xmin() {
-  static auto* the_x_min(new double);
+  static auto* the_x_min(new double(0));
   return *the_x_min;
 }
 
 double& xmax() {
-  static auto* the_x_max(new double);
+  static auto* the_x_max(new double(0));
   return *the_x_max;
 }
 
 double& xsize() {
-  static auto* the_x_size(new double);
+  static auto* the_x_size(new double(0));
   return *the_x_size;
 }
 
 double& ymin() {
-  static auto* the_y_min(new double);
+  static auto* the_y_min(new double(0));
   return *the_y_min;
 }
 
 double& ymax() {
-  static auto* the_y_max(new double);
+  static auto* the_y_max(new double(0));
   return *the_y_max;
 }
 
 double& ysize() {
-  static auto* the_y_size(new double);
+  static auto* the_y_size(new double(0));
   return *the_y_size;
 }
 
 double& tix() {
-  static auto* the_tix(new double);
+  static auto* the_tix(new double(0));
   return *the_tix;
 }
 
@@ -330,8 +330,13 @@ double pt_to_screen(double arg) {
   return arg * units_per_pic_unit() * pic_units_per_pt();
 }
 
-// initialize deprecated globals
-double x_min(xmin()), x_max(xmax()), x_size(xsize());
-double y_min(ymin()), y_max(ymax()), y_size(ysize());
+// The deprecated globals are other names for the values above, so they follow
+// every picture() and bounding_box().
+double& x_min(xmin());
+double& x_max(xmax());
+double& x_size(xsize());
+double& y_min(ymin());
+double& y_max(ymax());
+double& y_size(ysize());
 
 }  // namespace ePiX

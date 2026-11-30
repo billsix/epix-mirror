@@ -161,8 +161,13 @@ double pt_to_screen(double);  // true length to screen length
 ////                                                        ////
 ////////////////////////////////////////////////////////////////
 
-// bounding_box corners and dimensions
-extern double x_min, x_max, x_size, y_min, y_max, y_size;
+// bounding_box corners and dimensions: references to xmin() et al.
+extern double& x_min;
+extern double& x_max;
+extern double& x_size;
+extern double& y_min;
+extern double& y_max;
+extern double& y_size;
 
 }  // namespace ePiX
 

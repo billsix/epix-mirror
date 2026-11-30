@@ -353,6 +353,20 @@ void scenery_cull() {
   check(by_setter == by_argument, "cull(1) then draw() is draw(1)");
 }
 
+// The deprecated globals x_min ... y_size are the bounding box of the picture
+// last set up, as xmin() ... ysize() are.
+void deprecated_globals() {
+  ePiX::reset_state();
+  ePiX::picture(ePiX::P(-2, -1), ePiX::P(3, 7), "1x1in");
+  check(ePiX::x_min == -2 && ePiX::x_max == 3 && ePiX::x_size == 5,
+        "after picture((-2,-1), (3,7)): x_min, x_max, x_size are -2, 3, 5");
+  check(ePiX::y_min == -1 && ePiX::y_max == 7 && ePiX::y_size == 8,
+        "and y_min, y_max, y_size are -1, 7, 8");
+  ePiX::bounding_box(ePiX::P(0, 0), ePiX::P(1, 2));
+  check(ePiX::x_max == 1 && ePiX::y_size == 2,
+        "after bounding_box((0,0), (1,2)): x_max is 1 and y_size is 2");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -377,6 +391,7 @@ const Case kCases[]{
     {"sphere_scale", sphere_scale},
     {"screen_copy", screen_copy},
     {"scenery_cull", scenery_cull},
+    {"deprecated_globals", deprecated_globals},
 };
 
 }  // namespace
