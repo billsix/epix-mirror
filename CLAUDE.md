@@ -221,7 +221,7 @@ renamed from the C++/ePiX vocabulary to **Pythonic names** (cleanup closeout:
   notebooks), `color_sep` uses a `separation()` helper, and `log.py` keys its
   segment flag on the `PatchKind` enum
   (`tasks/archive/2026/06/11/notebook-structure-and-types.md`). Open follow-ups
-  (dir grouping, distro packaging, the sanitizer gate): see `tasks/`.
+  (dir grouping, distro packaging): see `tasks/`.
 
 Layout:
 - `python/epix/` — the package. `_epix.cc` (the nanobind binding), `render.py`

@@ -105,8 +105,11 @@ process; `tools/test.sh` loops over all of them.
 
 **The whole gate: `make test`.** It runs `make build`, then `tools/test.sh` in one
 container: every port (each notebook that has a sample of the same name, less `hello`, a
-display demo), `tools/check_stub.sh`, and `tools/one_process_check.py all`. Every step runs,
-and the target fails if any failed. A check with nothing to check fails: no ports, an
+display demo); `tests/regressions.cc`, one case per bug fixed in libepix; `tools/check_stub.sh`;
+`tools/check_headers.sh`, each header compiled alone; `ty check` over the Python; and
+`tools/one_process_check.py all`. Every step runs, and the target fails if any failed. The
+build itself fails on a compiler warning. `make sanitize` is the other gate: every figure
+under UBSan (trap), ASan and LeakSanitizer. A check with nothing to check fails: no ports, an
 animation with no frames, an oracle that printed nothing, no notebooks, a missing or stale
 extension. `tools/verify_image.sh` remains the short smoke test of a freshly built image
 (8 ports, the stub, and the JupyterLab settings where JupyterLab is installed).
