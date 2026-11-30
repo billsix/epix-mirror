@@ -32,8 +32,8 @@ RUN --mount=type=cache,target=/var/cache/libdnf5 \
     if [ "$BUILD_DOCS" = "1" ]; then /usr/local/bin/02-install-render.sh ; fi
 
 # Python environment: a venv at /venv (--system-site-packages, so it also sees the
-# dnf-installed setuptools/wheel/ruff), populated with uv. Every entry script
-# activates it. Deps land in the committed /venv layer (the uv cache mount only
+# dnf-installed setuptools/wheel/ruff), populated with uv. The entry scripts that need
+# Python activate it. Deps land in the committed /venv layer (the uv cache mount only
 # speeds rebuilds), so an exported image runs offline.
 #   nanobind (always): headers + nb_combined.cpp for the extension build
 #     (entrypoint/build_py.sh) -- part of the `make build` gate.

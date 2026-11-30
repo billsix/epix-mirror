@@ -35,8 +35,9 @@ vector images (eps/ps/pdf), and bitmaps (png/mng/gif).
 ## The command-line tools (what users actually run)
 
 These four scripts are the user interface. **They are generated** from the
-`*.in` templates by `configure`/`make` (sed substitutes `@bindir@`,
-`@pkglibdir@`, the runtime compiler, etc.), so edit `epix.in`, not `epix`.
+templates `scripts/*.in` by Meson's `configure_file`, which substitutes `@bindir@`,
+`@pkglibdir@`, the runtime compiler and the like (`meson.build`), so edit
+`scripts/epix.in`, not `epix`.
 
 | Tool    | Source     | Does                                            |
 |---------|------------|-------------------------------------------------|
@@ -55,7 +56,7 @@ extensions, in search-preference order: `xp flx cc c C cpp`.
 ## Build
 
 **Meson** (the autotools build was retired 2026-06-09 — see
-`tasks/archive/.../port-to-meson.md`; recoverable from git history if needed):
+`tasks/archive/2026/06/09/port-to-meson.md`; recoverable from git history if needed):
 
 ```sh
 meson setup build              # -Dmanual=true to also build the LaTeX manual
@@ -102,7 +103,8 @@ dispatches — `entrypoint/01-install-base.sh` (Meson/g++, Python, uv, ruff,
 clang-tools) and `entrypoint/02-install-render.sh` (TeX-Live, ghostscript,
 ImageMagick) — so the same toolchain can be installed on a bare Fedora host. The
 Python stack (JupyterLab, jupytext, ipykernel, nanobind) lives in a `uv`-managed
-`/venv` (`--system-site-packages`) that every entry script activates. Every version in it,
+`/venv` (`--system-site-packages`) that the entry scripts needing Python activate (`build.sh`,
+`examples.sh` and `examples-anim.sh` build and render C++ only and do not). Every version in it,
 transitive deps included, is pinned by `constraints.txt`, which is generated from
 `entrypoint/image-requirements.in` by `make update-pins` (needs the network; then `make image`).
 Never hand-edit it. The `epix`
@@ -115,7 +117,8 @@ Nested (podman-in-podman) runs auto-apply `--cgroups=disabled` via `PODMAN_RUN_F
 (keyed on the sandbox's `NESTED_PODMAN=1` export). The
 render scripts run each figure from a scratch copy with `epix -I.` so the host
 tree stays clean and sibling `#include`s resolve. See
-`tasks/archive/2026/06/09/container-build-tooling.md` for the design + gotchas.
+`tasks/reference/verification-and-container-method.md` for the method. (The archived
+`tasks/archive/2026/06/09/container-build-tooling.md` describes the autotools-era container and is history.)
 
 **Nested-podman note:** the inner image store is an ephemeral on-disk directory
 that lives for one sandbox session (not a RAM tmpfs), so a full nested `make image`
@@ -144,7 +147,7 @@ re-enables one group). A plain `make image`, host or nested, is the full image �
   `*.in` templates by Meson's `configure_file` (`@var@` substitution). Edit the
   `.in`, not the output.
 
-To add or remove a library source/header, edit the `epix_sources` / `epix_headers`
+To add or remove a library source/header, edit the `_epix_cc` / `_epix_h`
 lists in `meson.build` (now the authoritative manifest).
 
 ## Python bindings + notebooks (`python/`, `notebooks/`)
@@ -284,7 +287,8 @@ How it works:
   `import epix` fails with `No module named 'epix._epix'`): run
   `make shell-exec CMD='meson setup --reconfigure build'` then `make build`. Run the
   harness in the container —
-  `make shell-exec CMD='for n in NAME …; do python3 build-aux/verify_ports.py $n; done'`
+  `make shell-exec CMD='for n in NAME …; do python3 build-aux/verify_ports.py $$n; done'`
+  (`$$`, because make would expand a single `$n` to nothing)
   (the venv has `epix` installed editable, so no `PYTHONPATH`); `make shell-exec
   SCRIPT=tools/verify_image.sh` is the saved smoke gate (env + 8-port harness sample + Jupyter settings).
   `make shell-exec CMD='python3 tools/one_process_check.py all'` runs every notebook
@@ -340,6 +344,8 @@ How it works:
   default**, so a 2-arg call can't fall into the 3-arg overload.
 
 **libepix bugs fixed here (independent of the bindings, worth keeping):**
+- Arrowheads overshot their point by about 2.7 pen widths (the stroked miter); the tip is set back so it
+  ends on the point. This changes output against upstream on purpose (2026-11-17).
 - `screen::screen()` left the pimpl pointer `m_screen` uninitialized — latent UB
   that only "worked" because the canvas lives in zero-initialized static storage.
   Fixed with a default member initializer `screen_data* m_screen = nullptr;` in
@@ -353,7 +359,7 @@ How it works:
   assigns a camera; found writing `reset_state()` (2026-11-04), which does.
 
 **Sanitizer tooling — kept pending `tasks/add-sanitizer-gate.md`:** `libasan`
-(Dockerfile), `entrypoint/asan_check.sh`, `build-aux/asan_smoke.cc`, the `asan`
+(`entrypoint/01-install-base.sh`), `entrypoint/asan_check.sh`, `build-aux/asan_smoke.cc`, the `asan`
 Makefile target. They were added as dev-only aids during the bindings work and
 stay until that task decides whether they become a permanent image-build gate
 (ASan + trap-UBSan) or are removed. `make asan` builds an ASan libepix and runs
@@ -403,12 +409,35 @@ Rough functional grouping:
   annotates every one** and is the best learning index (e.g. `hello.xp`,
   `plotting*.xp`, `koch.xp`, `lorenz.xp`, `steiner.flx`).
 
+## Decisions still in force
+
+Harvested 2026-11-30 from archived tasks, where they were the only record (William Emerison Six <billsix@gmail.com>).
+
+- **Another repository pins this one by commit.** github.com/billsix/geometricalgebra installs ePiX from
+  a commit of this repository (`EPIX_COMMIT` in its `Dockerfile`) and runs `entrypoint/build_py.sh` from
+  it. **Rewriting this repository's history (a squash, a rebase of published commits) breaks that image
+  build** until the pin is moved; so does renaming or moving `entrypoint/build_py.sh`.
+  (`tasks/archive/2026/11/16/figure-fit-to-points.md`)
+- **Arrowheads deliberately differ from upstream**: the tip ends on its point (a miter setback); see
+  "libepix bugs fixed here". (`tasks/archive/2026/11/17/arrowheads-end-on-their-points.md`)
+- **Figures compile as C++20 at run time**: `-std=c++20` is baked into `scripts/epix.in`, and the library's
+  enumerations are `enum class`, so an old user `.xp` that names an enumerator unqualified no longer
+  compiles. (`tasks/archive/2026/06/09/modernize-cxx-standard.md`)
+- **TeX memory for heavy figures is raised through the environment** (`_TEX_MEM_ENV` in
+  `python/epix/render.py`), never by editing `texmf.cnf`.
+  (`tasks/archive/2026/06/11/heavy-figure-rendering.md`)
+- **`reset_state()` is not called inside C++ `picture()`**: resetting there would discard state a figure
+  sets before `picture()`. The Python `figure` front-end calls it.
+  (`tasks/archive/2026/11/04/reset-global-state-between-figures.md`)
+- **Rules for porting a sample to Python** (float accumulation, `math.pow`, degrees mode, defaults):
+  `tasks/reference/porting-samples-to-python.md`.
+
 ## Doc drift — read source, not the 2007 prose
 
 The narrative docs froze years before the code did. When they disagree, the
 code/ChangeLog wins:
 
-- `VERSION` / `configure.ac`: **1.2.22**.
+- `VERSION` / `meson.build`: **1.2.22**.
 - `ChangeLog`: maintained through **2022-05-08**; source headers dated 2017.
 - `README` (now `README.md`), `NEWS`, `BUGS`: still stamped "Last Change:
   September 2007", and their external links (the holycross homepage, freshmeat,
@@ -428,8 +457,8 @@ code/ChangeLog wins:
 - This is a faithful mirror; keep upstream-authored prose (`NEWS`, `BUGS`,
   `THANKS`, `AUTHORS`, `ChangeLog`) intact unless asked otherwise. **Exception
   (William Emerison Six <billsix@gmail.com>, 2026-06-10): code formatting.** `make format` / `entrypoint/format.sh`
-  applies `clang-format` (google style, `.clang-format`) tree-wide — *including*
-  the upstream `src/`/`include/` sources — and `ruff` to the Python
+  applies `clang-format` (google style, `.clang-format`) to `src/`, `include/` and `python/` — *including*
+  the upstream sources there, but not the C++ in `samples/` and `doc/` — and `ruff` to the Python
   (`python/pyproject.toml [tool.ruff]`, covering `notebooks/` too). So formatting
   churn on upstream files is expected and intended, not a violation of the mirror
   rule. (`.clang-tidy` is present for `run-clang-tidy` against a Meson build dir;

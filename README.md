@@ -92,6 +92,10 @@ make examples-anim          # render .flx animations -> ./output/anim
 make py-ext                 # build just the Python (nanobind) extension (see below)
 make jupyter                # JupyterLab on :8888 (builds the extension first)
 make notebooks              # convert notebooks/*.py (jupytext) -> .ipynb
+make asan                   # AddressSanitizer smoke test of the library (dev aid)
+make update-pins            # regenerate constraints.txt (network)
+make image-export           # save the image to a tar; make image-import FILE=... loads one
+make help                   # every target
 ```
 
 Rendered figures land in `./output/` on the host (bind-mounted into the
@@ -115,9 +119,9 @@ A Python front-end lives in [`python/`](python/): real bindings (via
 figures in Python and render them inline in Jupyter. The API is **Pythonic** —
 CapWords types (`Point`, `Mesh`, `Domain`, `Screen`, …), snake_case functions,
 keyword arguments throughout, and type hints. [`notebooks/`](notebooks/) holds
-percent-format (jupytext) ports of the `samples/` demos — **80 of the 81**, each
-verified **byte-identical** to the original figure. (The lone exception,
-`histogram`, needs a data file the repo doesn't ship.)
+percent-format (jupytext) ports of the `samples/` demos — **79 of the 81**, each
+verified **byte-identical** to the original figure. (`histogram` needs a data file the
+repo doesn't ship, and `hello` has a display demo instead of a port.)
 
 ```python
 import epix
