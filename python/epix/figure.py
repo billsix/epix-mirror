@@ -28,12 +28,15 @@ import base64
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
+import traceback
+import warnings
 from collections.abc import Callable, Generator, Sequence
 from contextlib import contextmanager
 
 from . import _epix
-from .render import Figure, render_eepic
+from .render import Figure, imagemagick, render_eepic
 
 
 def render(dpi: int = 150, background: str | None = None) -> Figure:
@@ -46,6 +49,16 @@ def render(dpi: int = 150, background: str | None = None) -> Figure:
     figure needs only libepix, which is what the byte-identity harness relies on.
     ``background`` (``"#rrggbb"``) makes the PNG opaque in that colour; the default
     leaves it transparent (see :class:`~epix.render.Figure`).
+
+    Args:
+        dpi (int): resolution of the PNG.
+        background (str | None): ``"#rrggbb"``, or ``None`` for transparent.
+
+    Returns:
+        Figure: the picture's eepic, not yet rasterized.
+
+    Raises:
+        ValueError: ``background`` is malformed.
     """
     fd, path = tempfile.mkstemp(suffix=".eepic")
     os.close(fd)
@@ -95,6 +108,17 @@ def figure(
     earlier figure in the same process, so a notebook may draw any number of them.
     ``background`` (``"#rrggbb"``) makes the rendered PNG opaque in that colour; the
     default, ``None``, leaves it transparent.
+
+    Args:
+        lower_left (Point): the bounding box's lower left corner.
+        upper_right (Point): its upper right corner.
+        size (str): the printed size, as ePiX writes it (``"4x3in"``).
+        dpi (int): resolution of the PNG.
+        background (str | None): ``"#rrggbb"``, or ``None`` for transparent.
+
+    Yields:
+        _Pending: a placeholder that is the rendered figure once the block ends
+        (``png``, ``eepic``, ``save()``, and inline display in Jupyter).
     """
     _epix.reset_state()
     _epix.picture(lower_left, upper_right, size)
@@ -124,6 +148,18 @@ def fit_bounds(
             points=[epix.Point(x=0, y=0), epix.Point(x=2, y=1)], width=4, margin=0
         )
         # lower_left = (0, 0), upper_right = (2, 1), size = "4.00x2.00in"
+
+    Args:
+        points (Sequence[Point]): the points the figure must hold; at least one.
+        width (float): the figure's width in inches.
+        margin (float): the room left on each side, as a fraction of the larger of
+            the box's width and height.
+
+    Returns:
+        tuple[Point, Point, str]: ``(lower_left, upper_right, size)``.
+
+    Raises:
+        ValueError: ``points`` is empty.
     """
     if not points:
         raise ValueError("fit_bounds: at least one point is needed")
@@ -171,6 +207,19 @@ def figure_around(
 
     Everything else is :func:`figure`'s, including the state reset before drawing
     and the optional ``background``.
+
+    Args:
+        points (Sequence[Point]): the points the figure must hold; at least one.
+        width (float): the figure's width in inches.
+        margin (float): as for :func:`fit_bounds`.
+        dpi (int): resolution of the PNG.
+        background (str | None): ``"#rrggbb"``, or ``None`` for transparent.
+
+    Yields:
+        _Pending: as :func:`figure` yields.
+
+    Raises:
+        ValueError: ``points`` is empty.
     """
     lower_left: _epix.Point
     upper_right: _epix.Point
@@ -201,6 +250,12 @@ def activated(screen: _epix.Screen) -> Generator[_epix.Screen, None, None]:
     pair.  Equivalent to that pair -- the same two calls in the same order, with
     ``deactivate`` guaranteed even if the block raises -- so figures stay
     byte-identical.
+
+    Args:
+        screen (Screen): the screen that receives the block's drawing calls.
+
+    Yields:
+        Screen: ``screen`` itself.
     """
     _epix.activate(screen)
     try:
@@ -213,10 +268,17 @@ class Animation:
     """An animation: its per-frame Figures, assembled into a gif on first display.
 
     ``gif`` is computed on demand and cached, like ``Figure.png``: each frame is
-    rasterized and ImageMagick ``convert`` joins them into a looping gif. A frame
-    too heavy to rasterize is left out. Without the rendering toolchain (the lean
-    image has no ``gs``/``convert``) the gif is empty; the frames' eepic is there
-    either way.
+    rasterized and ImageMagick (``magick``, else ``convert``) joins them into a
+    looping gif. A frame that cannot be rasterized is left out. Without the
+    rendering toolchain (the lean image has none of ``elaps``, ``gs`` and
+    ImageMagick) the gif is empty and a ``RuntimeWarning`` names what is missing;
+    the frames' eepic is there either way.
+
+    Args:
+        frames (list[Figure]): the frames, in order.
+        delay (int): the pause between frames, in hundredths of a second.
+        gif (bytes | None): an already assembled gif, or ``None`` to assemble on
+            first use.
     """
 
     def __init__(
@@ -230,7 +292,17 @@ class Animation:
     def gif(self) -> bytes:
         if self._gif is None:
             self._gif = b""
-            if all(shutil.which(tool) for tool in ("elaps", "gs", "convert")):
+            magick: str | None = imagemagick()
+            missing: list[str] = [
+                tool for tool in ("elaps", "gs") if shutil.which(tool) is None
+            ] + ([] if magick else ["ImageMagick (magick or convert)"])
+            if missing or magick is None:
+                warnings.warn(
+                    "animation not assembled; not installed: " + ", ".join(missing),
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
+            else:
                 with tempfile.TemporaryDirectory() as d:
                     paths: list[str] = []
                     for i, frame in enumerate(self.frames):
@@ -244,7 +316,7 @@ class Animation:
                         gif_path: str = os.path.join(d, "anim.gif")
                         subprocess.run(
                             [
-                                "convert",
+                                magick,
                                 "-loop",
                                 "0",
                                 "-delay",
@@ -283,6 +355,19 @@ def animate(
     process per frame. The parent keeps each frame's eepic as a ``Figure``; nothing is
     rasterized here. The returned ``Animation`` renders the frames and assembles the
     gif when it is first displayed or saved.
+
+    Args:
+        build (Callable[[], None]): draws one whole frame, reading ``epix.tix()``.
+        count (int): the number of frames.
+        dpi (int): resolution of each frame's PNG.
+        delay (int): the pause between frames, in hundredths of a second.
+
+    Returns:
+        Animation: the frames' eepic; no image has been made yet.
+
+    Raises:
+        RuntimeError: ``build`` raised in some frame; its traceback is printed to
+            stderr by the child process that ran it.
     """
     frames: list[Figure] = []
     with tempfile.TemporaryDirectory() as d:
@@ -300,9 +385,14 @@ def animate(
                     _epix.print_eepic(ep)
                     os._exit(0)
                 except BaseException:
+                    # The parent only sees an exit status; say why here.
+                    traceback.print_exc()
+                    sys.stderr.flush()
                     os._exit(1)
             _, status = os.waitpid(pid, 0)
             if status != 0 or not os.path.exists(ep):
-                raise RuntimeError(f"animation frame {i} failed to render")
+                raise RuntimeError(
+                    f"animation frame {i} failed to build (its traceback is above)"
+                )
             frames.append(render_eepic(ep, dpi=dpi))
     return Animation(frames, delay=delay)

@@ -1,51 +1,70 @@
-# Python package: show render errors instead of an empty figure, and make a non-editable install work
+# Python package: report render errors, show a failing frame's traceback, and say how it installs
 
-**Status:** decided, ready to implement — needs go-ahead to start
-**Priority:** 4
-**Difficulty:** 3
-**Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
+**Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
 **Source:** tasks/review/2026/11/30/repo-review.md §4.4.2, §4.4.8, §4.4.9 F11 F13
 
-## BLUF
+## What was asked
 
-When LaTeX fails, `epix` shows nothing and discards the reason; a failing animation frame hides its
-traceback; and the package cannot be installed non-editable although `CLAUDE.md` recommends that for
-type checkers. Done = a figure with a bad label reports LaTeX's error, a failing frame prints its
+When LaTeX failed, `epix` showed nothing and discarded the reason; a failing animation frame hid its
+traceback; and the package could not be installed non-editable although `CLAUDE.md` recommended that
+for type checkers. Done = a figure with a bad label reports LaTeX's error, a failing frame prints its
 traceback, a missing ImageMagick is reported once and clearly, and `pip install python/` into a clean
 venv can `import epix` (or the docs stop recommending it).
 
-## Context
+## What the leads turned out to be
 
-- Read first: `python/epix/render.py`, `python/epix/figure.py`, `python/pyproject.toml`,
-  `entrypoint/build_py.sh`, and `tasks/meson-python-option.md` (an open task that would change how the
-  extension is built).
-- **§4.4.8:** `python/epix/render.py:80-81`, `except CalledProcessError: self._png = b""`, stderr discarded;
-  `python/epix/figure.py:261-265`, `except BaseException: os._exit(1)`; `figure.py:269` requires `convert`
-  while `render.py:103` accepts `magick` or `convert`, so with only `magick` the gif is silently empty.
-- **§4.4.2 (a LEAD, not built):** `python/pyproject.toml:1-3, 31-32`: setuptools with no extension build;
-  package-data lists `py.typed` and `_epix.pyi` only. Reproduce in the container before rating it.
-  Lines 11-13 ("built via meson-python") are false; lines 44-46 say Python 3.15 and set `py314`.
-- **§4.4.9 (a LEAD):** `render.py:132-144` runs `elaps` on one copied file without `-I`, so
-  `epix.show("samples/std_F.xp")` should fail on its sibling header. Reproduce.
-- Python standard: the python-coding-standard reference doc of github.com/billsix/runClaudeInContainer;
-  `figure.py` and `render.py` have no Google-style docstrings and `render.py:154, 156` open files without
-  `with`.
+Both leads of the review, and one of its facts, were checked in the container first:
 
-## Plan
+- **`elaps` exits 0 whatever happens.** A LaTeX error in a label (`\undefinedmacro`) leaves an image with
+  the label missing and a line `! Undefined control sequence.` on stdout; a source that does not
+  compile leaves no `.eps` and still exits 0. So the old `except CalledProcessError` never saw a LaTeX
+  failure: the exception came from ghostscript, one step later, failing on the missing file.
+- **`epix.show("samples/std_F.xp")` failed (§4.4.9), in two layers.** The header beside the sample was
+  not found, which `-I` fixes; then the link fails, because the sample needs `samples/std_F.cc` compiled
+  with it, which `elaps` cannot do.
+- **A non-editable install does not work (§4.4.2).** `uv pip install python/` into a clean venv
+  installs `__init__.py`, `figure.py`, `render.py`, `py.typed` and `_epix.pyi`, with no `_epix*.so`, and
+  `import epix` raises `ImportError`.
 
-1. Keep stderr on the figure; raise or warn with LaTeX's message; print the child's traceback.
-2. One function that finds ImageMagick, used by both modules.
-3. Reproduce the two LEADs; fix `render_xp` (pass the sample's directory with `-I`).
-4. Packaging: the working non-editable install comes from `tasks/meson-python-option.md` (decision 1);
-   here, correct `CLAUDE.md` and the `pyproject.toml` comments to describe today's editable install.
-5. Docstrings and the `with` blocks in the two modules; the port sweep.
+## What was done
 
-## Options considered and what was decided
+- **`python/epix/render.py`:**
+  - `RenderError` (exported as `epix.RenderError`): the toolchain ran and made no image; the message is
+    the last lines it printed. `show()` raises it. A lazy `Figure` catches it: `png` is empty,
+    `Figure.error` holds the message, and a `RuntimeWarning` says the figure was not rendered.
+  - A LaTeX error that still leaves an image is a `RuntimeWarning` quoting LaTeX's `!` lines.
+  - `elaps` is given `-I` with the source's directory, so a header beside a `.xp` is found.
+  - `imagemagick()` finds `magick` or `convert`; the background flattening and the gif assembly both
+    use it (the gif used to require `convert` by name).
+  - The two files opened without `with` are closed properly.
+- **`python/epix/figure.py`:** the child process of `animate()` prints the traceback of a frame that
+  raises, and the parent's `RuntimeError` says so. `Animation.gif` warns, naming the missing tools, when
+  it cannot assemble a gif.
+- **Docstrings** in both modules have Google-style `Args`, `Returns`/`Yields` and `Raises` sections.
+- **Packaging, documentation only** (the maintainer's decision, 2026-11-30: (a) make the non-editable
+  install work through `tasks/meson-python-option.md`, chosen over (b) documenting it as editable-only
+  for good; so this task only corrects what the docs say today): `python/pyproject.toml` no longer
+  says the extension is "built via meson-python", and says the extension is not built from that file;
+  `CLAUDE.md` says a non-editable install fails and names the task that will fix it.
 
-Decided by William Emerison Six <billsix@gmail.com>, 2026-11-30; each item lists every option that was on the table.
+## Decisions
 
-1. **Non-editable install:**
-   - (a) Make it work, through `tasks/meson-python-option.md`, which builds and installs the extension
-     properly. **Chosen.** Until that task is done, correct `CLAUDE.md` and the `pyproject.toml` comments
-     to say the package is installed editable.
-   - (b) Document the package as editable-only and stop there. Rejected.
+- **A lazy figure that cannot be rasterized still does not raise.** A notebook with one figure too heavy
+  for LaTeX should keep running; that was the existing design. The reason is now kept and warned about
+  instead of dropped. `show()` is eager and has no figure to return, so it raises.
+- **Warnings, not exceptions, for a LaTeX error that leaves an image:** the figure exists and may be
+  what the author wants to look at while fixing the label.
+- **`std_F.xp` stays unrenderable through `show()`**; `render_xp`'s docstring says so. Compiling a second
+  source file is not something `elaps` offers.
+
+## Verification
+
+A script run in the container (kept out of the repository) showed, in order: a figure with
+`\undefinedmacro` in a label rasterizes and warns "LaTeX reported: ! Undefined control sequence.";
+`epix.show("samples/std_F.xp")` raises `RenderError` carrying the linker's undefined references;
+`epix.show("samples/hello.xp")` renders; `animate()` of a function that raises prints the traceback and
+raises `RuntimeError`; with `magick` and `convert` hidden, `Animation.gif` is empty and warns
+"animation not assembled; not installed: ImageMagick (magick or convert)"; with them, it is a gif.
+
+`make format`, then `make test` (79/79 ports, 62 regression checks, the stub current, 86 headers, the
+type check, 80/80 notebooks in one process), then `make format` again, unchanged.

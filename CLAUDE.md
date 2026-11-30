@@ -223,7 +223,10 @@ renamed from the C++/ePiX vocabulary to **Pythonic names** (cleanup closeout:
 
 Layout:
 - `python/epix/` — the package. `_epix.cc` (the nanobind binding), `render.py`
-  (`.xp`/`.eepic` → png via `elaps`+ghostscript; `Figure` with `_repr_png_`; an optional
+  (`.xp`/`.eepic` → png via `elaps`+ghostscript; `Figure` with `_repr_png_`; a toolchain
+  that runs and makes no image raises `epix.RenderError` from `show()` and, for a lazy
+  `Figure`, leaves `png` empty with the reason in `Figure.error` and a `RuntimeWarning`;
+  a LaTeX error that still leaves an image is a `RuntimeWarning`; an optional
   `background="#rrggbb"` on `Figure`/`figure()`/`figure_around()`/`render()` flattens the PNG
   onto that colour with ImageMagick, default transparent),
   `figure.py` (the Pythonic scene API + `figure()`/`render()` context helpers +
@@ -237,9 +240,12 @@ Layout:
   every `make py-ext`, so after a binding change commit the new stub with it.
   `tools/check_stub.sh` (also run by `tools/verify_image.sh`) exits 1 when the committed stub
   is stale and 2 when it cannot run; ruff skips the file so the comparison stays byte-exact.
-  A consumer's type checker sees these only through an install it can follow: a
-  non-editable install, or `--config-settings editable_mode=compat` (a path `.pth`). The
-  default editable install is an import-hook finder that pyright and ty cannot read.
+  A consumer's type checker sees these only through an install it can follow, which
+  today is an editable install with `--config-settings editable_mode=compat` (a path
+  `.pth`). The default editable install is an import-hook finder that pyright and ty
+  cannot read, and **a non-editable install does not work at all**: `pyproject.toml`
+  does not build the extension, so the installed package has no `_epix*.so` and
+  `import epix` fails (checked 2026-11-30; the fix is `tasks/meson-python-option.md`).
   (`tasks/archive/2026/11/19/ship-python-type-information.md`.)
 - `notebooks/*.py` — jupytext percent-format notebooks (`make notebooks` → ipynb).
 

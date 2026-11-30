@@ -20,6 +20,7 @@ from .figure import figure as figure
 from .figure import figure_around as figure_around
 from .figure import fit_bounds as fit_bounds
 from .render import Figure as Figure
+from .render import RenderError as RenderError
 from .render import render_eepic as render_eepic
 from .render import render_xp as render_xp
 from .render import show as show
