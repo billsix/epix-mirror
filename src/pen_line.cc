@@ -52,8 +52,6 @@
 
 namespace ePiX {
 
-using ep2 = std::list<edge2d>::const_iterator;
-
 pen_line::pen_line()
     : m_line(the_paint_style().line_pen()),
       m_base(the_paint_style().base_pen()),

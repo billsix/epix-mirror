@@ -275,8 +275,7 @@ How it works:
   `reset_state()` too, since the fork copies the parent's state. (`fork()` inside a
   threaded Jupyter kernel is a runtime caveat to watch.) Not reset, deliberately:
   the canvas/page and bounding-box values (every `picture()` form replaces them),
-  `tix` (set per frame), and `the_crop_box()` (read by nothing outside
-  `cropping.cc`). Design + verification:
+  and `tix` (set per frame). Design + verification:
   `tasks/archive/2026/11/04/reset-global-state-between-figures.md`.
 - **Verify every port with the harness, not by hand.** `make test` is the whole gate
   (all ports, the stub, the one-process check). `build-aux/verify_ports.py
@@ -447,7 +446,7 @@ bindings into `asan_smoke.cc`. Design and what it found:
 
 ## Code layout
 
-Conventional layout: **78 `.cc` in `src/`**, **87 public headers in
+Conventional layout: **77 `.cc` in `src/`**, **86 public headers in
 `include/epix/`** (~30k LOC, all in `namespace ePiX`); wrapper-script templates
 in `scripts/`, man pages in `man/`, build helpers in `build-aux/`; the Python
 front-end in `python/` + `notebooks/` (see above). Sources use quote-includes
@@ -465,7 +464,7 @@ Rough functional grouping:
   arrow/dash/dot parameters. This is the "current pen" model; most drawing
   functions read it.
 - **Scene / projection / layout:** `camera`, `screen`, `picture`,
-  `active_screen`, `frame`, `domain`, `clipping`, `cropping`, `lens`.
+  `active_screen`, `frame`, `domain`, `clipping`, `lens`.
 - **Geometric objects:** `circle`, `plane`, `segment`, `sphere`, `halfspace`,
   `facet`, `geometry`, plus non-member `intersections` (return an undrawable
   "malformed" object instead of throwing on a degenerate intersection).

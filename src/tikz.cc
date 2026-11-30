@@ -161,13 +161,6 @@ std::string tikz::end_picture() const {
 // Actual work done in start_picture
 std::string tikz::set_unitlength(const std::string& /*len*/) const {
   return "";
-  /*
-  std::stringstream obuf;
-
-  obuf << "\\setlength{\\unitlength}{1" << len << "}%" << std::endl;
-
-  return obuf.str();
-  */
 }
 
 void tikz::reset_state() const {

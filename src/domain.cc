@@ -44,7 +44,6 @@
 
 namespace ePiX {
 
-using dolci = std::list<domain>::const_iterator;
 const double EPS(EPIX_EPSILON);
 
 mesh::mesh(int n1, int n2, int n3)

@@ -1,15 +1,13 @@
-// _epix.cc -- nanobind bindings over libepix (Phase 2).
+// _epix.cc -- nanobind bindings over libepix.
 //
 // ePiX uses a global-state drawing model: picture()/begin() set up, drawing
 // functions mutate the active picture, and print_eepic()/end() emit it. We bind
 // the free functions + value types directly; the `epix` package adds Figure /
 // figure() ergonomics + inline render on top.
 //
-// Bound surface = the Phase-0 "core tier" (functions used by >=20 demos) plus
-// the value types they need. Expand by tier (see the Phase-0 bind-list in
-// tasks/.../python-bindings-and-notebooks.md). NB: keep ASan-checking as the
-// surface grows -- libepix has latent uninitialized-pimpl bugs (screen was
-// one).
+// Bound surface = what the ported samples needed, plus the value types those
+// functions take. Mirror a new binding into build-aux/asan_smoke.cc, which the
+// sanitizer gate runs.
 
 #include <nanobind/nanobind.h>
 #include <nanobind/stl/string.h>
@@ -320,7 +318,7 @@ NB_MODULE(_epix, m) {
   m.def(
       "plot",
       [](nb::callable f, const domain& R) {
-        // Pick the form by probing the callable's arity (robust for nanobind
+        // Pick the form by the callable's parameter count (callable_takes_two):
         // f(u,v) (surface wireframe) vs f(x,y,z) (3-D box image).
         if (callable_takes_two(f)) {
           g_fn2 = f;
@@ -785,8 +783,8 @@ NB_MODULE(_epix, m) {
       },
       nb::arg("F"), nb::arg("start"), nb::arg("t_max"), nb::arg("n"));
 
-  // 3-D fields: F(x,y,z) -> P. (arity-probe shared with the 2-D forms; F is
-  // tried with 2 args -> 2-var, else 3-var.)
+  // 3-D fields: F(x,y,z) -> P. The form is picked by F's parameter count
+  // (callable_takes_two), as for the 2-D forms.
   m.def(
       "ode_plot",
       [](nb::callable F, const P& start, double a, double b, unsigned int n) {

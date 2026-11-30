@@ -46,7 +46,6 @@ const double CM(28.452755905512);  // 2.54 cm = 72.27 pt
 const double MM(2.8452755905512);  // 25.4 mm = 72.27 pt
 const double PC(6.0225);           // 12 picas = 1 inch
 const double BP(1.00375);          // 72 big pt = 72.27 pt
-// const double SP(0.0000152587890625);  // 65536 scaled pt = 1 pt
 
 // extract length from "double [spaces] length unit"
 length::length(std::string arg) {
@@ -81,10 +80,6 @@ length::length(std::string arg) {
 
   else if (m_units == "bp")
     pts_per_unit = BP;
-  /*
-  else if (m_units == "sp")
-    pts_per_unit = SP;
-  */
   else {
     std::string warn = "Unrecognized units \"" + m_units + "\", assuming pt";
     epix_warning(warn);
@@ -147,14 +142,6 @@ length& length::to(std::string units) {
     m_units = units;
   }
 
-  /*
-  else if (units == "sp")
-    {
-      m_mag *= pts_per_unit/SP;
-      pts_per_unit = SP;
-      m_units = units;
-    }
-  */
   else
     epix_warning("Ignoring conversion to unrecognized units \"" + units + "\"");
 

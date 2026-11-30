@@ -54,8 +54,6 @@
 
 namespace ePiX {
 
-using ep2 = std::list<edge2d>::const_iterator;
-
 pen_fill::pen_fill()
     : m_tint(Neutral()), m_line(Xfine()), m_style(the_path_style()) {}
 

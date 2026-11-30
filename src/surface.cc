@@ -55,8 +55,6 @@
 
 namespace ePiX {
 
-using dolci = std::list<domain>::const_iterator;
-
 scenery::scenery() : m_cull(0) {}
 
 scenery::scenery(P F(double, double), const domain& R) : m_cull(0) {
@@ -115,7 +113,6 @@ scenery::scenery(P F(double, double), const domain& R) : m_cull(0) {
   }
 
   m_data.sort(by_distance());
-  // sort(m_data.begin(), m_data.end(), by_distance());
 }  // end of scenery(P F(double, double), const domain& R)
 
 scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
@@ -174,7 +171,6 @@ scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
   }
 
   m_data.sort(by_distance());
-  // sort(m_data.begin(), m_data.end(), by_distance());
 }  // end of scenery(P F(double, double, double), const domain& R)
 
 //// Color-dependent constructors ////
@@ -261,7 +257,6 @@ scenery::scenery(P F(double, double), const domain& R,
   }
 
   m_data.sort(by_distance());
-  // sort(m_data.begin(), m_data.end(), by_distance());
 }  // end of scenery(P F(double, double), const domain& R)
 
 scenery::scenery(P F(double, double, double), const domain& R,
@@ -343,7 +338,6 @@ scenery::scenery(P F(double, double, double), const domain& R,
   }
 
   m_data.sort(by_distance());
-  // sort(m_data.begin(), m_data.end(), by_distance());
 }  // end of scenery(P F(double, double, double), const domain& R)
 
 //// domain-valued color ////
@@ -421,7 +415,6 @@ scenery::scenery(P F(double, double), const domain& R, P color(double, double))
   }
 
   m_data.sort(by_distance());
-  // sort(m_data.begin(), m_data.end(), by_distance());
 }  // end of scenery(P F(double, double), const domain& R)
 
 scenery::scenery(P F(double, double, double), const domain& R,
@@ -497,7 +490,6 @@ scenery::scenery(P F(double, double, double), const domain& R,
   }
 
   m_data.sort(by_distance());
-  // sort(m_data.begin(), m_data.end(), by_distance());
 }  // end of scenery(P F(double, double, double), const domain& R)
 
 scenery::scenery(const scenery&) = default;
@@ -683,7 +675,6 @@ void surface_rev(double f(double), double g(double), const domain& R,
                         R.corner1_x2() + j * R.step2(), du, dv, N1, N2, coords);
 
   mesh.sort(by_distance());
-  // sort(mesh.begin(), mesh.end(), by_distance());
 
   for (const facet& p : mesh) p.draw(cull);
 }
@@ -762,7 +753,6 @@ void surface_rev(double f(double), double g(double), const domain& R,
     }
 
   mesh.sort(by_distance());
-  // sort(mesh.begin(), mesh.end(), by_distance());
 
   for (const facet& p : mesh) p.draw(cull);
 }
@@ -847,7 +837,6 @@ void surface_rev(double f(double), double g(double), const domain& R,
     }
 
   mesh.sort(by_distance());
-  // sort(mesh.begin(), mesh.end(), by_distance());
 
   for (const facet& p : mesh) p.draw(cull);
 }

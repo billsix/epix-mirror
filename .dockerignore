@@ -7,12 +7,8 @@ build
 # render outputs / stray generated files (the committed doc/*.eepic figures are
 # only needed for the -Dmanual build, which the image does not run).
 # Patterns are anchored at the context root (unlike .gitignore), so anything that
-# can appear below the root needs a leading **/; libepix.a and epix.h are
-# root-level build outputs.
-**/*.o
-libepix.a
-epix.h
-**/*-local
+# can appear below the root needs a leading **/. The Meson build is out of tree
+# (build/, above), so no object file or library is left beside the sources.
 **/*.eepic
 **/*.eps
 **/*.pdf

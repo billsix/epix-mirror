@@ -38,8 +38,6 @@
 
 namespace ePiX {
 
-using CLI = std::list<edge2d>::const_iterator;
-
 static pair unit_perp(const edge2d& E) {
   pair N(J(E.head() - E.tail()));
   return N *= recip(norm(N));

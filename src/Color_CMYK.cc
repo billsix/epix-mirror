@@ -50,11 +50,6 @@ CMYK_Color::CMYK_Color(double c, double m, double y, double k)
       magenta(make_g(c + k, m + k, y + k)),
       yellow(make_b(c + k, m + k, y + k)),
       black(std::min(std::min(cyan, magenta), yellow)) {
-  /* conventional RGB densities
-  double r(1 - std::min(1, c+k));
-  double g(1 - std::min(1, m+k));
-  double b(1 - std::min(1, y+k));
-  */
   cyan -= black;
   magenta -= black;
   yellow -= black;

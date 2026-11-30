@@ -56,8 +56,6 @@ using enum epix_field_type;
 using enum epix_integral_type;
 using enum epix_mark_type;
 
-using dolci = std::list<domain>::const_iterator;
-
 // f:R -> R^3
 void plot(P f(double), double t_min, double t_max, unsigned int num_pts) {
   plot_map_dom(path_map(f), domain(t_min, t_max, num_pts));

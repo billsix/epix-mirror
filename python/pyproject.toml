@@ -41,7 +41,8 @@ line-length = 88
 extend-exclude = ["build", "output", "tasks", "python/epix/_epix.pyi"]
 
 # The package supports Python >= 3.9 (requires-python), but tools/ and build-aux/ run
-# only in the image, on its Python 3.15, and use `match`, so lint them as that version.
+# only in the image, on its Python 3.15, and use `match`, so lint them as py314, the
+# newest version this ruff accepts as a target.
 [tool.ruff.per-file-target-version]
 "tools/*.py" = "py314"
 "build-aux/*.py" = "py314"

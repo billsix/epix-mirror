@@ -4,9 +4,9 @@ project('epix', 'cpp',
   meson_version: '>=0.56.0',
   default_options: ['warning_level=3', 'cpp_std=c++20'])
 
-# ePiX build (Meson port — Phase 1: the core build that produces a working
-# libepix.a + epix.h + the four driver scripts, installed to the same layout as
-# the autotools build.  doc/ and samples/ subdirs + the LaTeX manual are Phase 2.)
+# ePiX build: libepix.a, the generated epix.h and the four driver scripts, installed
+# to the layout the retired autotools build used; samples/ and doc/ are installed
+# below, and -Dmanual=true builds the LaTeX manual.
 #
 # The autoconf feature checks (AC_HEADER_STDC / AC_C_CONST / AC_C_INLINE /
 # AC_CHECK_FUNCS(strtod)) are intentionally dropped: no source references a
@@ -56,16 +56,15 @@ pkgdatadir_abs = prefix / pkgdatadir_rel
 docdir_abs     = prefix / docdir_rel
 
 # ---------------------------------------------------------------------------
-# The static library sources (this list is authoritative — it was migrated from
-# the old autotools libepix_a_CXXSOURCES; note fmt_template.cc is intentionally
-# excluded, as it was there too: it #includes a nonexistent fmt.h).
+# The static library sources. This list is authoritative: a .cc file not named
+# here is not built.
 # ---------------------------------------------------------------------------
 _epix_cc = [
   'Color.cc', 'Color_Base.cc', 'Color_CMY.cc', 'Color_CMYK.cc', 'Color_Gray.cc',
   'Color_Neutral.cc', 'Color_RGB.cc', 'Color_Sep.cc', 'Color_Utils.cc', 'Complex.cc',
   'Sline.cc', 'active_screen.cc', 'affine.cc', 'angle_units.cc', 'arrow_data.cc',
   'arrow_style.cc', 'axis.cc', 'camera.cc', 'circle.cc', 'clipping.cc',
-  'cropping.cc', 'curves.cc', 'data_bins.cc', 'data_file.cc', 'data_mask.cc',
+  'curves.cc', 'data_bins.cc', 'data_file.cc', 'data_mask.cc',
   'domain.cc', 'eepic.cc', 'facet.cc', 'format.cc',
   'frac.cc', 'frame.cc', 'functions.cc', 'geometry.cc', 'glyph.cc',
   'halfspace.cc', 'hatching.cc', 'intersections.cc', 'interval.cc', 'label_data.cc',
@@ -94,16 +93,15 @@ libepix = static_library('epix', epix_sources,
   install_dir: pkglibdir_rel)
 
 # ---------------------------------------------------------------------------
-# Public headers (pkginclude_HEADERS -> includedir/epix): the 78 sources' headers
-# plus 9 header-only files.  Excludes debug.h and fmt_template.h (internal/dead —
-# fmt_template.cc isn't in the library either; it #includes a nonexistent fmt.h).
+# Public headers, installed to includedir/epix: one per source file, plus the
+# header-only ones.
 # ---------------------------------------------------------------------------
 _epix_h = [
   'Color.h', 'Color_Base.h', 'Color_CMY.h', 'Color_CMYK.h', 'Color_Gray.h',
   'Color_Neutral.h', 'Color_RGB.h', 'Color_Sep.h', 'Color_Utils.h', 'Complex.h',
   'Sline.h', 'active_screen.h', 'affine.h', 'angle_units.h', 'arrow_data.h',
   'arrow_style.h', 'axis.h', 'camera.h', 'circle.h', 'clipping.h',
-  'constants.h', 'crop_algorithms.h', 'cropping.h', 'curves.h', 'data_bins.h',
+  'constants.h', 'crop_algorithms.h', 'curves.h', 'data_bins.h',
   'data_file.h', 'data_mask.h', 'deriv.h', 'domain.h',
   'edge_data.h', 'eepic.h', 'enums.h', 'errors.h', 'facet.h',
   'format.h', 'frac.h', 'frame.h', 'functions.h',
@@ -187,7 +185,7 @@ if get_option('epix_el')
 endif
 
 # ---------------------------------------------------------------------------
-# samples/ and doc/ (Phase 2).
+# samples/ and doc/.
 # Samples: install the sample sources (uncompressed) to docdir/samples — more
 # useful than the autotools sample_src.tar.gz tarball.  doc/ installs epix.info
 # and, with -Dmanual=true, builds the printable manual.

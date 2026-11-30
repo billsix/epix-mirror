@@ -40,7 +40,6 @@
 
 namespace ePiX {
 
-using Hp = std::list<halfspace>::const_iterator;
 static const double INF(EPIX_INFTY);
 
 clip_state::clip_state(const P& arg1, const P& arg2) {

@@ -122,10 +122,6 @@ class d_bin {
 
   double ht(double scale) const { return 0.5 * scale * m_dbl_count; }
 
-  P loc(double scale) const {
-    return P(0.5 * (m_lo + m_hi), 0.5 * scale * m_dbl_count);
-  }
-
  private:
   double m_lo, m_hi;  // end values
 
