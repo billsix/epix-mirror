@@ -52,6 +52,8 @@ std::string __epix_coord_as_double(double x, unsigned int digits,
 #include "surface.h"
 #include "domain.h"
 #include "Color.h"
+#include "plots.h"
+#include "arrow_data.h"
 
 namespace {
 
@@ -376,6 +378,33 @@ void default_color() {
   check(unset.is_unset() && copy.is_unset(), "a default Color is unset");
 }
 
+// The diagonal of the unit square, and a constant field, for zero_counts.
+ePiX::P diagonal_point(double t) { return ePiX::P(t, t); }
+ePiX::P constant_field(double, double) { return ePiX::P(0.1, 0.1); }
+
+// A count of zero asks for nothing: no arrows from a tangent field or a vector
+// field, an arrow with no shaft, and at depth 0 a fractal that is its segment.
+void zero_counts() {
+  const std::string tangents{
+      eepic_of([] { ePiX::tan_field(diagonal_point, 0.25, 0.75, 0); })};
+  check(count_of(tangents, "\\path(") == 0,
+        "a tangent field with zero points draws nothing");
+  const std::string field{eepic_of([] {
+    ePiX::vector_field(constant_field, ePiX::P(0, 0), ePiX::P(1, 1), 0, 2);
+  })};
+  check(count_of(field, "\\path(") == 0,
+        "a vector field with a zero count draws nothing");
+  const ePiX::arrow_data headless{std::vector<ePiX::P>{}, ePiX::P(0, 0),
+                                  ePiX::P(1, 1)};
+  check(true, "an arrow built from no shaft points is constructed");
+  const std::string segment{eepic_of([] {
+    const int koch[]{6, 4, 0, 1, -1, 0};
+    ePiX::fractal(ePiX::P(0, 0.5), ePiX::P(1, 0.5), 0, koch);
+  })};
+  check(count_of(segment, "\\path(0,0.5)(1,0.5)") == 1,
+        "a fractal of depth 0 is the segment between its ends");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -402,6 +431,7 @@ const Case kCases[]{
     {"scenery_cull", scenery_cull},
     {"deprecated_globals", deprecated_globals},
     {"default_color", default_color},
+    {"zero_counts", zero_counts},
 };
 
 }  // namespace

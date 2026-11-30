@@ -424,6 +424,9 @@ new fix adds its case first and watches it fail.
 - `Color::Color()` took the pointer out of a temporary `Neutral()`, whose destructor then deleted it:
   every default-constructed `Color` held a dangling pointer and freed it a second time. It clones
   the neutral color now (2026-11-30).
+- A count of zero: `tan_field` and the slope, dart and vector fields divided by it and drew arrows
+  to infinity; an `arrow_data` with an empty shaft and `fractal` at depth 0 threw. The fields draw
+  nothing, the arrow has no shaft, and the fractal is its segment (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

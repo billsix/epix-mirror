@@ -66,7 +66,7 @@ arrow_data::arrow_data(const std::vector<P>& pv, const P& base, const P& tip,
       m_tip(tip),
       m_scale(scale),
       m_head_seen(!the_clip_box().clips(m_tip)) {
-  for (unsigned int i = 0; i < pv.size() - 1; ++i)
+  for (std::vector<P>::size_type i = 0; i + 1 < pv.size(); ++i)
     m_shaft.push_back(edge3d(pv.at(i), pv.at(i + 1), true));
 
   the_clip_box().clip_path(m_shaft);

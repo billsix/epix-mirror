@@ -503,6 +503,12 @@ P jump(int spokes, int length, const std::vector<int>& seed) {
 }
 
 void fractal(const P& p, const P& q, const int depth, const int* pre_seed) {
+  // No refinement: the segment itself. The arrays below hold one seed at least.
+  if (depth < 1) {
+    line(p, q);
+    return;
+  }
+
   int spokes(pre_seed[0]);
   int seed_length(pre_seed[1]);
   std::vector<int> seed(seed_length);
