@@ -404,6 +404,11 @@ new fix adds its case first and watches it fail.
 - Axis labels of a negative number with six or more digits had a comma after the minus sign
   (`$-,123,456$`): the separators were counted from the start of the string, not from the first
   digit (2026-11-30).
+- The intersection of two circles tested only that their planes were parallel, not that they were
+  the same plane, so circles in offset parallel planes returned a chord. It is malformed now. The
+  two intersections that return a point (plane with segment, segment with segment) still warn and
+  then divide by zero for parallel arguments: a `P` has no malformed state, so the warning and a
+  non-finite point are the report (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

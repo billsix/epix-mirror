@@ -44,6 +44,9 @@ namespace ePiX {
 std::string __epix_coord_as_double(double x, unsigned int digits,
                                    unsigned int base);
 }  // namespace ePiX
+#include "circle.h"
+#include "segment.h"
+#include "intersections.h"
 
 namespace {
 
@@ -281,6 +284,18 @@ void thousands_separators() {
         "-999 prints without a comma");
 }
 
+// Two circles meet only if they lie in one plane: parallel planes a distance
+// apart give no chord, however the circles overlap when seen from above.
+void circles_in_parallel_planes() {
+  using ePiX::Circle;
+  using ePiX::P;
+  const Circle lower{P(0, 0, 0), 1};
+  check((lower * Circle(P(0.5, 0, 1), 1)).malformed(),
+        "unit circles in the planes z = 0 and z = 1 do not meet");
+  check(!(lower * Circle(P(0.5, 0, 0), 1)).malformed(),
+        "unit circles in one plane, centers 0.5 apart, do");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -301,6 +316,7 @@ const Case kCases[]{
     {"data_file_edges", data_file_edges},
     {"data_bins_edges", data_bins_edges},
     {"thousands_separators", thousands_separators},
+    {"circles_in_parallel_planes", circles_in_parallel_planes},
 };
 
 }  // namespace
