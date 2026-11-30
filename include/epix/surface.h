@@ -97,7 +97,8 @@ class scenery {
 
   // remove backward-pointing faces? 0=no, -1=front, 1=back
   scenery& cull(int);
-  void draw(int cull = 0) const;
+  void draw() const;  // culls as cull() last set; nothing unless it was called
+  void draw(int cull) const;
 
  private:
   int m_cull;

@@ -49,6 +49,8 @@ std::string __epix_coord_as_double(double x, unsigned int digits,
 #include "intersections.h"
 #include "sphere.h"
 #include "screen.h"
+#include "surface.h"
+#include "domain.h"
 
 namespace {
 
@@ -314,6 +316,43 @@ void screen_copy() {
   check(true, "copying and assigning a default screen returns");
 }
 
+// The unit sphere, for scenery_cull.
+ePiX::P ball(double longitude, double latitude) {
+  return ePiX::P(std::cos(longitude) * std::cos(latitude),
+                 std::sin(longitude) * std::cos(latitude), std::sin(latitude));
+}
+
+// scenery::cull() sets what a later draw() without an argument culls.
+void scenery_cull() {
+  const ePiX::P lower_left{-1.5, -1.5};
+  const ePiX::P upper_right{1.5, 1.5};
+  const std::string by_setter{eepic_of(
+      [] {
+        ePiX::scenery globe{ball,
+                            ePiX::domain(ePiX::P(0, -1.5), ePiX::P(6.28, 1.5),
+                                         ePiX::mesh(8, 6))};
+        globe.cull(1);
+        globe.draw();
+      },
+      lower_left, upper_right)};
+  const std::string by_argument{eepic_of(
+      [] {
+        ePiX::scenery{ball, ePiX::domain(ePiX::P(0, -1.5), ePiX::P(6.28, 1.5),
+                                         ePiX::mesh(8, 6))}
+            .draw(1);
+      },
+      lower_left, upper_right)};
+  const std::string unculled{eepic_of(
+      [] {
+        ePiX::scenery{ball, ePiX::domain(ePiX::P(0, -1.5), ePiX::P(6.28, 1.5),
+                                         ePiX::mesh(8, 6))}
+            .draw();
+      },
+      lower_left, upper_right)};
+  check(by_argument != unculled, "culling removes faces of a sphere");
+  check(by_setter == by_argument, "cull(1) then draw() is draw(1)");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -337,6 +376,7 @@ const Case kCases[]{
     {"circles_in_parallel_planes", circles_in_parallel_planes},
     {"sphere_scale", sphere_scale},
     {"screen_copy", screen_copy},
+    {"scenery_cull", scenery_cull},
 };
 
 }  // namespace

@@ -413,6 +413,9 @@ new fix adds its case first and watches it fail.
   a `double` now (2026-11-30).
 - Copying or assigning from a default-constructed `screen` dereferenced its null data pointer; the
   copy is now empty too (2026-11-30).
+- `scenery::cull()` stored its argument and nothing read it. `draw()` with no argument now culls as
+  `cull()` last set (`draw(int)` is unchanged); the Python binding passes `draw` an explicit value
+  and binds no `cull`, so it is unaffected (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

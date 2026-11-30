@@ -665,6 +665,8 @@ scenery& scenery::cull(int c) {
   return *this;
 }
 
+void scenery::draw() const { draw(m_cull); }
+
 void scenery::draw(int cull) const {
   for (auto p : m_data) p->draw(cull);
 }
