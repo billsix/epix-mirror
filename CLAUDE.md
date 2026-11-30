@@ -173,8 +173,8 @@ the permanent oracle — this is purely additive. **Port DONE: 79/81 byte-identi
 (recounted 2026-11-04: 79 notebooks port a sample and all pass the harness). Two
 samples have no port: `histogram` is hard-blocked (its `samples/binom.dat` is absent,
 so the C++ oracle can't run either), and `hello.xp` has only `notebooks/hello.py`, a
-display demo (`epix.show`) rather than a port. `notebooks/build.py` is a second demo,
-with no sample. Closeout + full history:
+display demo (`epix.show`) rather than a port. `notebooks/build.py` and
+`notebooks/log_grid_and_splines.py` are demos too, with no sample. Closeout + full history:
 `tasks/archive/2026/06/11/python-bindings-and-notebooks.md`. Tech: nanobind →
 architecture A, real bindings; C++20.
 

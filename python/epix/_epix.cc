@@ -228,6 +228,10 @@ NB_MODULE(_epix, m) {
   m.def("end_picture", &end_picture);
   m.def("reset_state", &reset_state);
   m.def("print_eepic", &print_eepic, nb::arg("filename"));
+  // The picture as TikZ or PSTricks text, whatever format is current.
+  m.def("print_tikz", &print_tikz, nb::arg("filename"));
+  m.def("print_pst", &print_pst, nb::arg("filename"));
+  m.def("eepic_format", &eepic_format);
 
   m.def("xmin", []() { return xmin(); });
   m.def("xmax", []() { return xmax(); });
@@ -433,6 +437,65 @@ NB_MODULE(_epix, m) {
         nb::arg("lower_left"), nb::arg("upper_right"));
   m.def("triangle", &triangle, nb::arg("a"), nb::arg("b"), nb::arg("c"));
   m.def("quad", &quad, nb::arg("a"), nb::arg("b"), nb::arg("c"), nb::arg("d"));
+  // ---- log axes and grids ----
+  m.def("h_log_axis", &h_log_axis, nb::arg("tail"), nb::arg("head"),
+        nb::arg("segs"), nb::arg("align") = epix_label_posn::c,
+        nb::arg("base") = 10u);
+  m.def("v_log_axis", &v_log_axis, nb::arg("tail"), nb::arg("head"),
+        nb::arg("segs"), nb::arg("align") = epix_label_posn::c,
+        nb::arg("base") = 10u);
+  // A grid logarithmic in both directions (log_grid), in the first only
+  // (log1_grid) or in the second only (log2_grid); between two corners, or,
+  // without them, filling the bounding box.
+  m.def("log_grid",
+        static_cast<void (*)(const P&, const P&, unsigned int, unsigned int,
+                             unsigned int, unsigned int)>(&log_grid),
+        nb::arg("lower_left"), nb::arg("upper_right"), nb::arg("nx"),
+        nb::arg("ny"), nb::arg("base1") = 10u, nb::arg("base2") = 10u);
+  m.def("log_grid",
+        static_cast<void (*)(unsigned int, unsigned int, unsigned int,
+                             unsigned int)>(&log_grid),
+        nb::arg("nx"), nb::arg("ny"), nb::arg("base1") = 10u,
+        nb::arg("base2") = 10u);
+  m.def("log1_grid",
+        static_cast<void (*)(const P&, const P&, unsigned int, unsigned int,
+                             unsigned int)>(&log1_grid),
+        nb::arg("lower_left"), nb::arg("upper_right"), nb::arg("nx"),
+        nb::arg("ny"), nb::arg("base1") = 10u);
+  m.def("log1_grid",
+        static_cast<void (*)(unsigned int, unsigned int, unsigned int)>(
+            &log1_grid),
+        nb::arg("nx"), nb::arg("ny"), nb::arg("base1") = 10u);
+  m.def("log2_grid",
+        static_cast<void (*)(const P&, const P&, unsigned int, unsigned int,
+                             unsigned int)>(&log2_grid),
+        nb::arg("lower_left"), nb::arg("upper_right"), nb::arg("nx"),
+        nb::arg("ny"), nb::arg("base2") = 10u);
+  m.def("log2_grid",
+        static_cast<void (*)(unsigned int, unsigned int, unsigned int)>(
+            &log2_grid),
+        nb::arg("nx"), nb::arg("ny"), nb::arg("base2") = 10u);
+
+  // ---- splines: quadratic (three control points), cubic (four), and the
+  // natural spline through a list of points ----
+  m.def("spline", static_cast<void (*)(const P&, const P&, const P&)>(&spline),
+        nb::arg("p1"), nb::arg("p2"), nb::arg("p3"));
+  m.def("spline",
+        static_cast<void (*)(const P&, const P&, const P&, unsigned int)>(
+            &spline),
+        nb::arg("p1"), nb::arg("p2"), nb::arg("p3"), nb::arg("n"));
+  m.def("spline",
+        static_cast<void (*)(const P&, const P&, const P&, const P&)>(&spline),
+        nb::arg("p1"), nb::arg("p2"), nb::arg("p3"), nb::arg("p4"));
+  m.def("spline",
+        static_cast<void (*)(const P&, const P&, const P&, const P&,
+                             unsigned int)>(&spline),
+        nb::arg("p1"), nb::arg("p2"), nb::arg("p3"), nb::arg("p4"),
+        nb::arg("n"));
+  m.def("spline",
+        static_cast<void (*)(const std::vector<P>&, unsigned int)>(&spline),
+        nb::arg("points"), nb::arg("n"));
+
   // fractal: a Python list of ints is the seed (passed as the C int*).
   m.def(
       "fractal",

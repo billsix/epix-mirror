@@ -118,13 +118,6 @@ class path {
 
 };  // end of class path
 
-/*
-  Slated for removal
-  // polygon/polyline with variable number of vertices
-  path polygon(unsigned int num_pts ...);
-  path polyline(unsigned int num_pts ...);
-*/
-
 }  // namespace ePiX
 
 #endif /* EPIX_PATHS */
