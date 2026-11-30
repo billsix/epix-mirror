@@ -4,11 +4,13 @@
 #
 #   make shell-exec SCRIPT=tools/test.sh
 #
-# Three checks, each run whatever the others did; exit is nonzero if any failed:
+# Four checks, each run whatever the others did; exit is nonzero if any failed:
 #   1. every port: build-aux/verify_ports.py NAME, one process per port (run in
 #      parallel), for each notebook that has a sample of the same name;
-#   2. tools/check_stub.sh: the committed type stub matches the built extension;
-#   3. tools/one_process_check.py all: every notebook drawn in one process matches
+#   2. tests/regressions.cc, one case per bug fixed in libepix, compiled against the
+#      library the ports were checked with;
+#   3. tools/check_stub.sh: the committed type stub matches the built extension;
+#   4. tools/one_process_check.py all: every notebook drawn in one process matches
 #      the same notebook drawn alone.
 # Needs g++, libepix and the extension only, so it runs on the lean image too.
 set -u
@@ -41,6 +43,21 @@ echo "ports: $passed/${#ports[@]} identical (${SECONDS}s)"
 [ "$passed" -eq "${#ports[@]}" ] || status=1
 if [ "${#ports[@]}" -eq 0 ]; then
     echo "test: no ports found under notebooks/ and samples/" >&2
+    status=1
+fi
+
+echo "## regressions (one case per bug fixed in libepix)"
+# The library entrypoint/build_py.sh links the extension against.
+if [ -f build/libepix.a ] && [ -f build/epix.h ]; then
+    include=build library=build/libepix.a
+else
+    include=/usr/local/include library=/usr/local/lib64/epix/libepix.a
+fi
+regressions=$(mktemp) || exit 2
+trap 'rm -f "$results" "$regressions"' EXIT
+if g++ -std=c++20 -I"$include" tests/regressions.cc "$library" -lm -o "$regressions"; then
+    "$regressions" || status=1
+else
     status=1
 fi
 

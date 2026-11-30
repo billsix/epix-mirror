@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # sanitizer_gate.sh -- build libepix under UndefinedBehaviorSanitizer (trap mode) and
-# under AddressSanitizer, then compile and run every figure in samples/ and doc/ (and
-# build-aux/asan_smoke.cc) against each. A figure that traps (undefined behaviour) or
-# that ASan aborts (a memory error) fails the gate. Run by the image build when
-# RUN_SANITIZERS=1 (`make image` sets it) and by `make sanitize`.
+# under AddressSanitizer, then compile and run against each: every figure in samples/
+# and doc/, build-aux/asan_smoke.cc and tests/regressions.cc. A program that traps
+# (undefined behaviour) or that ASan aborts (a memory error) fails the gate. Run by the
+# image build when RUN_SANITIZERS=1 (`make image` sets it) and by `make sanitize`.
 #
 #   sanitizer_gate.sh [SOURCE_DIR]      SOURCE_DIR defaults to this script's repository
 #
@@ -69,7 +69,8 @@ export -f one_figure
 export SRC WORK
 
 figures=()
-for source in "$SRC"/samples/*.xp "$SRC"/samples/*.flx "$SRC"/doc/*.xp "$SRC"/build-aux/asan_smoke.cc; do
+for source in "$SRC"/samples/*.xp "$SRC"/samples/*.flx "$SRC"/doc/*.xp \
+    "$SRC"/build-aux/asan_smoke.cc "$SRC"/tests/regressions.cc; do
     case "$SKIP" in
         *" ${source#"$SRC"/} "*) echo "skip ${source#"$SRC"/}" ;;
         *) [ -f "$source" ] && figures+=("$source") ;;

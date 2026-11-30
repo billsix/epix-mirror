@@ -90,8 +90,8 @@ extension reflects edited C++ sources),
 `examples` (samples/+doc/ → `./output`, `.eepic`; `RENDER=pdf` adds PDFs; fails on any figure not
 in the script's `EXPECTED_FAILURES`),
 `examples-anim` (`.flx` → `./output/anim`; fails if any animation does), `clean`, **`test`** (the gate: `make build`, then
-`tools/test.sh` runs every port against its C++ sample, the stub check and the one-process check,
-and fails if any failed); and for the Python layer:
+`tools/test.sh` runs every port against its C++ sample, `tests/regressions.cc`, the stub check and
+the one-process check, and fails if any failed); and for the Python layer:
 `py-ext` (build the nanobind extension — links the bind-mounted `build/libepix.a`
 when present, else the installed copy; skips relinking when the `.so` is
 up-to-date, `FORCE=1` to override), `jupyter` (JupyterLab on :8888 — **depends on
@@ -350,7 +350,9 @@ How it works:
   labelled-marker form), register the new one *after* it and give `scale` **no
   default**, so a 2-arg call can't fall into the 3-arg overload.
 
-**libepix bugs fixed here (independent of the bindings, worth keeping):**
+**libepix bugs fixed here (independent of the bindings, worth keeping).** Each fix made since
+2026-11-30 has a case in `tests/regressions.cc`, which `make test` and the sanitizer gate run; a
+new fix adds its case first and watches it fail.
 - Arrowheads overshot their point by about 2.7 pen widths (the stroked miter); the tip is set back so it
   ends on the point. This changes output against upstream on purpose (2026-11-17).
 - `screen::screen()` left the pimpl pointer `m_screen` uninitialized — latent UB
@@ -466,7 +468,7 @@ code/ChangeLog wins:
 - This is a faithful mirror; keep upstream-authored prose (`NEWS`, `BUGS`,
   `THANKS`, `AUTHORS`, `ChangeLog`) intact unless asked otherwise. **Exception
   (William Emerison Six <billsix@gmail.com>, 2026-06-10): code formatting.** `make format` / `entrypoint/format.sh`
-  applies `clang-format` (google style, `.clang-format`) to `src/`, `include/` and `python/` — *including*
+  applies `clang-format` (google style, `.clang-format`) to `src/`, `include/`, `python/`, `build-aux/` and `tests/` — *including*
   the upstream sources there, but not the C++ in `samples/` and `doc/` — and `ruff` to the Python
   (`python/pyproject.toml [tool.ruff]`, covering `notebooks/` too). So formatting
   churn on upstream files is expected and intended, not a violation of the mirror
