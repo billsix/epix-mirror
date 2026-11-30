@@ -470,7 +470,8 @@ void __epix_log_axis_labels(const P& tail, const P& head, unsigned int n,
                             const P& offset, epix_label_posn POSN,
                             std::string f(double, double, unsigned int),
                             bool masked, unsigned int base = 10) {
-  const P step((1.0 / n) * (head - tail));
+  // n == 0 is one label, at tail; dividing by it would place that label at NaN.
+  const P step(n == 0 ? P(0, 0, 0) : (1.0 / n) * (head - tail));
 
   // get mask color, if any
   Color my_mask(masked ? the_label_style().mask_color() : Neutral());
@@ -514,8 +515,10 @@ void h_axis_log_labels(const P& tail, const P& head, const P& offset,
   const int k_lo((int)ceil(min(tail.x1(), head.x1())));
   const int k_hi((int)floor(max(tail.x1(), head.x1())));
 
-  h_axis_log_labels(P(k_lo, my_y), P(k_hi, my_y), k_hi - k_lo, offset, POSN,
-                    base);
+  if (k_hi < k_lo) return;  // no integer in range: nothing to label
+
+  h_axis_log_labels(P(k_lo, my_y), P(k_hi, my_y),
+                    static_cast<unsigned int>(k_hi - k_lo), offset, POSN, base);
 }
 
 void v_axis_log_labels(const P& tail, const P& head, const P& offset,
@@ -529,8 +532,10 @@ void v_axis_log_labels(const P& tail, const P& head, const P& offset,
   const int k_lo((int)ceil(min(tail.x2(), head.x2())));
   const int k_hi((int)floor(max(tail.x2(), head.x2())));
 
-  v_axis_log_labels(P(my_x, k_lo), P(my_x, k_hi), k_hi - k_lo, offset, POSN,
-                    base);
+  if (k_hi < k_lo) return;  // no integer in range: nothing to label
+
+  v_axis_log_labels(P(my_x, k_lo), P(my_x, k_hi),
+                    static_cast<unsigned int>(k_hi - k_lo), offset, POSN, base);
 }
 
 //// masked versions
@@ -560,7 +565,10 @@ void h_axis_log_masklabels(const P& tail, const P& head, const P& offset,
   const int k_lo((int)ceil(min(tail.x1(), head.x1())));
   const int k_hi((int)floor(max(tail.x1(), head.x1())));
 
-  h_axis_log_masklabels(P(k_lo, my_y), P(k_hi, my_y), k_hi - k_lo, offset, POSN,
+  if (k_hi < k_lo) return;  // no integer in range: nothing to label
+
+  h_axis_log_masklabels(P(k_lo, my_y), P(k_hi, my_y),
+                        static_cast<unsigned int>(k_hi - k_lo), offset, POSN,
                         base);
 }
 
@@ -575,7 +583,10 @@ void v_axis_log_masklabels(const P& tail, const P& head, const P& offset,
   const int k_lo((int)ceil(min(tail.x2(), head.x2())));
   const int k_hi((int)floor(max(tail.x2(), head.x2())));
 
-  v_axis_log_masklabels(P(my_x, k_lo), P(my_x, k_hi), k_hi - k_lo, offset, POSN,
+  if (k_hi < k_lo) return;  // no integer in range: nothing to label
+
+  v_axis_log_masklabels(P(my_x, k_lo), P(my_x, k_hi),
+                        static_cast<unsigned int>(k_hi - k_lo), offset, POSN,
                         base);
 }
 

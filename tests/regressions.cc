@@ -29,6 +29,8 @@
 #include "picture.h"
 #include "state.h"
 #include "triples.h"
+#include "axis.h"
+#include "enums.h"
 
 namespace {
 
@@ -143,6 +145,23 @@ void log_grid_edges() {
         "the right edge is drawn once");
 }
 
+// Log-axis labels go at the integers the axis covers: one integer gives one
+// label, at that integer.
+void log_axis_label_count() {
+  const std::string one{eepic_of([] {
+    ePiX::h_axis_log_labels(ePiX::P(-0.5, 0.5), ePiX::P(0.5, 0.5),
+                            ePiX::P(0, 0), ePiX::epix_label_posn::c, 10);
+  })};
+  check(count_of(one, "\\put(") == 1, "one integer in range gives one label");
+  check(count_of(one, "\\put(0,0.5)") == 1, "the label is at that integer");
+  check(count_of(one, "nan") == 0, "no label is placed at NaN");
+  const std::string none{eepic_of([] {
+    ePiX::v_axis_log_labels(ePiX::P(0.5, 0.2), ePiX::P(0.5, 0.8), ePiX::P(0, 0),
+                            ePiX::epix_label_posn::c, 10);
+  })};
+  check(count_of(none, "\\put(") == 0, "no integer in range gives no label");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -156,6 +175,7 @@ const Case kCases[]{
     {"acsch_negative", acsch_negative},
     {"interval_endpoints", interval_endpoints},
     {"log_grid_edges", log_grid_edges},
+    {"log_axis_label_count", log_axis_label_count},
 };
 
 }  // namespace

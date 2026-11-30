@@ -381,6 +381,9 @@ new fix adds its case first and watches it fail.
 - Log grids (`log_grid`, `log1_grid`, `log2_grid`) drew the right edge twice and never the top edge
   (a line copied from the vertical half into the horizontal half). No sample calls them, so no
   sample output changed (2026-11-30).
+- Log-axis labels at integer coordinates (`h_axis_log_labels(tail, head, offset, …)` and its three
+  siblings) passed a signed difference as an unsigned count: an axis covering no integer asked for
+  4294967295 labels, and one covering exactly one integer put its label at NaN (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of
