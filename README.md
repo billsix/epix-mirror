@@ -86,6 +86,7 @@ make shell-exec CMD='...'   # same env, no TTY (or SCRIPT=<repo-relative path>)
 make format                 # clang-format (C++) + ruff (Python), in place
 make lib                    # build libepix.a + driver scripts (meson)
 make build                  # full build: libepix.a + Python extension
+make test                   # build, then every check: all ports vs their C++ samples, type stub, one-process
 make examples               # render samples/+doc/ -> ./output (.eepic)
 make examples RENDER=pdf    # ... also render PDFs
 make examples-anim          # render .flx animations -> ./output/anim

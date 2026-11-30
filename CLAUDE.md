@@ -87,8 +87,11 @@ container env, no TTY — the two share one `SHELL_RUN_FLAGS` block; in a `CMD` 
 one-liner), `lib` (libepix.a + driver
 scripts via meson), `build` (**full build** = `lib` + `py-ext`, so the Python
 extension reflects edited C++ sources),
-`examples` (samples/+doc/ → `./output`, `.eepic`; `RENDER=pdf` adds PDFs),
-`examples-anim` (`.flx` → `./output/anim`), `clean`; and for the Python layer:
+`examples` (samples/+doc/ → `./output`, `.eepic`; `RENDER=pdf` adds PDFs; fails on any figure not
+in the script's `EXPECTED_FAILURES`),
+`examples-anim` (`.flx` → `./output/anim`; fails if any animation does), `clean`, **`test`** (the gate: `make build`, then
+`tools/test.sh` runs every port against its C++ sample, the stub check and the one-process check,
+and fails if any failed); and for the Python layer:
 `py-ext` (build the nanobind extension — links the bind-mounted `build/libepix.a`
 when present, else the installed copy; skips relinking when the `.so` is
 up-to-date, `FORCE=1` to override), `jupyter` (JupyterLab on :8888 — **depends on
@@ -238,7 +241,8 @@ How it works:
   (`elaps` → eps → `gs`; `elaps` also accepts an `.eepic`, not just `.xp`), so building
   a figure — and therefore the byte-identity harness — needs only libepix; displaying
   one needs the rendering stack (absent from the lean image, where `_repr_png_` raises
-  `FileNotFoundError` and `animate()` keeps the frames' eepic with an empty gif).
+  `FileNotFoundError`). An `Animation` is lazy the same way: `animate()` keeps each frame's eepic,
+  and the gif is assembled on first display or `save()` (empty on the lean image).
 - Extension build (`entrypoint/build_py.sh`, `make py-ext`): standalone g++ of
   `_epix.cc` + nanobind's `nb_combined.cpp`, statically linking libepix. Needs
   `python3-devel` + `nanobind` + nanobind's `ext/robin_map/include`.
@@ -268,13 +272,15 @@ How it works:
   `tix` (set per frame), and `the_crop_box()` (read by nothing outside
   `cropping.cc`). Design + verification:
   `tasks/archive/2026/11/04/reset-global-state-between-figures.md`.
-- **Verify every port with the harness, not by hand.** `build-aux/verify_ports.py
+- **Verify every port with the harness, not by hand.** `make test` is the whole gate
+  (all ports, the stub, the one-process check). `build-aux/verify_ports.py
   NAME` execs `notebooks/NAME.py`, grabs its `fig`/`anim`, and diffs the eepic
   against the sample **compiled with `-DEPIX_FMT_EEPIC`** (forces eepic so
   in-file `pst_format()`/`tikz_format()` don't change the oracle) — per-frame for
-  `.flx`. Run one name per process (it predates `reset_state()`, and one process
-  per name keeps a failure isolated). Loop in the shell for a batch; `PASS`/`FAIL`
-  per demo. This is the inner loop of the whole port effort.
+  `.flx`. The oracle links the library the extension was built from (`build/libepix.a`
+  when it exists, else the installed copy), the result line names it, and an extension
+  older than its source or that library is a failure. Run one name per process (one
+  process per name keeps a failure isolated); `PASS`/`FAIL` per demo.
 - **The per-session dev loop (operational).** The nested image store is
   ephemeral per sandbox session, so a fresh session rebuilds it: `make image`
   (~minutes — the TeX-Live layer). Then iterate: after each `_epix.cc` change run
@@ -290,7 +296,8 @@ How it works:
   `make shell-exec CMD='for n in NAME …; do python3 build-aux/verify_ports.py $$n; done'`
   (`$$`, because make would expand a single `$n` to nothing)
   (the venv has `epix` installed editable, so no `PYTHONPATH`); `make shell-exec
-  SCRIPT=tools/verify_image.sh` is the saved smoke gate (env + 8-port harness sample + Jupyter settings).
+  SCRIPT=tools/verify_image.sh` is the short smoke test of a new image (env + 8-port harness
+  sample + stub + the JupyterLab settings where JupyterLab is installed).
   `make shell-exec CMD='python3 tools/one_process_check.py all'` runs every notebook
   back to back in one process and diffs each against a fresh-process run, proving
   `reset_state()` still covers all global state (`all --no-reset` is the control).

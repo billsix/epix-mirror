@@ -111,6 +111,13 @@ lib: ## Build libepix.a + driver scripts (meson) from the bind-mounted sources
 .PHONY: build
 build: lib py-ext ## Full build: libepix.a + the Python extension (reflects edited sources)
 
+# Depends on `build`, so the oracle and the extension both come from the sources as they
+# are now (tools/test.sh says what runs). Not on `image`: nested, that would rebuild it.
+.PHONY: test
+test: build ## Run every check: all ports against their C++ samples, the type stub, the one-process check
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh \
+		-c 'cd $(REPO_MOUNT) && exec bash tools/test.sh'
+
 .PHONY: examples
 examples: ## Render samples/+doc/ figures -> $(OUTPUT_DIR) (.eepic; add RENDER=pdf for PDF)
 	mkdir -p $(OUTPUT_DIR)

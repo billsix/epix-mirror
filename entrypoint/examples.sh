@@ -15,8 +15,9 @@
 # epix derives its temp path from the input, so we run from the file's dir with
 # a bare relative name (an absolute path makes it build nonexistent nested dirs).
 #
-# Each figure is compiled independently; a failure (e.g. a sample that needs -D
-# preprocessor flags, or a non-standalone .xp) is logged and the run continues.
+# Each figure is compiled independently; a failure is logged and the run continues.
+# The exit status is nonzero when nothing rendered, or when a figure failed that is
+# not listed in EXPECTED_FAILURES below.
 set -uo pipefail
 
 # Lean image (BUILD_DOCS=0) has no TeX: say so instead of failing 96 times.
@@ -39,11 +40,17 @@ SRC=/epix
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-ok=0; fail=0; failed_list=()
+# Figures known not to render on their own, each with its reason.
+#   samples/std_F.xp: needs samples/std_F.cc compiled with it; `epix` takes one source.
+EXPECTED_FAILURES=" samples/std_F.xp "
+
+ok=0; fail=0; failed_list=(); unexpected=0
 
 render_one() {                     # $1 = basename root, $2 = output/scratch subdir
     local root="$1" sub="$2" target
     mkdir -p "$OUT/$sub"
+    # An output left by an earlier run must not stand in for this one.
+    rm -f "$OUT/$sub/$root.eepic" "$OUT/$sub/$root.pdf"
     # -I. puts the source dir on the compiler's include path so samples that
     # #include a sibling header (e.g. lighting.h, std_F.h) resolve it.
     if [ "$RENDER" = "pdf" ]; then
@@ -73,17 +80,19 @@ for sub in samples doc; do
             ok=$((ok+1));   printf '  ok   %s/%s.xp\n' "$sub" "$root"
         else
             fail=$((fail+1)); failed_list+=("$sub/$root.xp")
-            printf '  FAIL %s/%s.xp\n' "$sub" "$root"
+            case "$EXPECTED_FAILURES" in
+                *" $sub/$root.xp "*) printf '  FAIL %s/%s.xp (expected)\n' "$sub" "$root" ;;
+                *) unexpected=$((unexpected+1)); printf '  FAIL %s/%s.xp\n' "$sub" "$root" ;;
+            esac
         fi
     done
     shopt -u nullglob
 done
 
 echo
-echo "Done: $ok rendered, $fail failed.  Output in $OUT/{samples,doc}/"
+echo "Done: $ok rendered, $fail failed ($unexpected unexpected).  Output in $OUT/{samples,doc}/"
 if [ "$fail" -gt 0 ]; then
-    echo "Failed (often need -D flags or are non-standalone .xp):"
+    echo "Failed:"
     printf '    %s\n' "${failed_list[@]}"
 fi
-# Exit 0 unless nothing rendered at all (catastrophic: bad toolchain/mount).
-[ "$ok" -gt 0 ]
+[ "$ok" -gt 0 ] && [ "$unexpected" -eq 0 ]

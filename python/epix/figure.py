@@ -210,11 +210,54 @@ def activated(screen: _epix.Screen) -> Generator[_epix.Screen, None, None]:
 
 
 class Animation:
-    """A rendered animation: a gif (shown inline in Jupyter) + the per-frame Figures."""
+    """An animation: its per-frame Figures, assembled into a gif on first display.
 
-    def __init__(self, gif: bytes, frames: list[Figure]) -> None:
-        self.gif = gif
+    ``gif`` is computed on demand and cached, like ``Figure.png``: each frame is
+    rasterized and ImageMagick ``convert`` joins them into a looping gif. A frame
+    too heavy to rasterize is left out. Without the rendering toolchain (the lean
+    image has no ``gs``/``convert``) the gif is empty; the frames' eepic is there
+    either way.
+    """
+
+    def __init__(
+        self, frames: list[Figure], delay: int = 8, gif: bytes | None = None
+    ) -> None:
         self.frames = frames
+        self.delay = delay
+        self._gif: bytes | None = gif  # None: not yet assembled
+
+    @property
+    def gif(self) -> bytes:
+        if self._gif is None:
+            self._gif = b""
+            if all(shutil.which(tool) for tool in ("elaps", "gs", "convert")):
+                with tempfile.TemporaryDirectory() as d:
+                    paths: list[str] = []
+                    for i, frame in enumerate(self.frames):
+                        # A heavy frame (tens of thousands of facets) can exceed
+                        # LaTeX/ghostscript limits; its png is then empty.
+                        if frame.png:
+                            path: str = os.path.join(d, f"f{i:04d}.png")
+                            frame.save(path)
+                            paths.append(path)
+                    if paths:
+                        gif_path: str = os.path.join(d, "anim.gif")
+                        subprocess.run(
+                            [
+                                "convert",
+                                "-loop",
+                                "0",
+                                "-delay",
+                                str(self.delay),
+                                *paths,
+                                gif_path,
+                            ],
+                            check=True,
+                            capture_output=True,
+                        )
+                        with open(gif_path, "rb") as f:
+                            self._gif = f.read()
+        return self._gif
 
     def _repr_html_(self) -> str:
         b64 = base64.b64encode(self.gif).decode("ascii")
@@ -237,14 +280,12 @@ def animate(
     Each frame's scene is built in a forked child so it gets a *fresh* copy of
     ePiX's global state — ePiX accumulates per-render state (the color palette,
     etc.) with no public reset, exactly as `flix` works around by running a new
-    process per frame. The parent (clean state) then renders each eepic to PNG and
-    assembles a looping gif via ImageMagick ``convert`` — when the rendering
-    toolchain is present; on the lean image (no ``gs``/``convert``) the frames
-    keep their eepic and the gif is empty.
+    process per frame. The parent keeps each frame's eepic as a ``Figure``; nothing is
+    rasterized here. The returned ``Animation`` renders the frames and assembles the
+    gif when it is first displayed or saved.
     """
     frames: list[Figure] = []
     with tempfile.TemporaryDirectory() as d:
-        eepics: list[str] = []
         for i in range(count):
             ep: str = os.path.join(d, f"f{i:04d}.eepic")
             pid: int = os.fork()
@@ -263,30 +304,5 @@ def animate(
             _, status = os.waitpid(pid, 0)
             if status != 0 or not os.path.exists(ep):
                 raise RuntimeError(f"animation frame {i} failed to render")
-            eepics.append(ep)
-
-        paths: list[str] = []
-        can_render: bool = all(shutil.which(t) for t in ("elaps", "gs", "convert"))
-        for i, ep in enumerate(eepics):  # parent renders eepic -> png
-            # The eepic is always captured (it's the correctness artifact); the
-            # PNG is best-effort. A heavy frame (tens of thousands of facets) can
-            # exceed LaTeX/ghostscript limits when rasterized, exactly like the
-            # giant single figures render() guards against -- in that case the
-            # frame's png is empty and it is dropped from the assembled gif.
-            fig: Figure = render_eepic(ep, dpi=dpi)
-            if can_render and fig.png:
-                p: str = os.path.join(d, f"f{i:04d}.png")
-                fig.save(p)
-                paths.append(p)
-            frames.append(fig)
-        gif: bytes = b""
-        if paths:
-            gif_path: str = os.path.join(d, "anim.gif")
-            subprocess.run(
-                ["convert", "-loop", "0", "-delay", str(delay), *paths, gif_path],
-                check=True,
-                capture_output=True,
-            )
-            with open(gif_path, "rb") as f:
-                gif = f.read()
-    return Animation(gif, frames)
+            frames.append(render_eepic(ep, dpi=dpi))
+    return Animation(frames, delay=delay)

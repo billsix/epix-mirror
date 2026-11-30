@@ -14,7 +14,8 @@ Modes:
   one_process_check.py all            -> run EVERY notebook in this one process, in
                                          order, and compare each one's eepic(s) against
                                          a `fresh NAME` subprocess; print PASS/FAIL per
-                                         notebook and exit 1 on any FAIL
+                                         notebook and exit 1 on any FAIL, or when
+                                         there are no notebooks
   one_process_check.py all --no-reset -> the control: the same run with
                                          reset_state() stubbed out in the one-process
                                          run, which should FAIL wherever state leaks
@@ -26,6 +27,7 @@ Paths are relative to this script, so it works wherever the repo is mounted.
 
 from __future__ import annotations
 
+import concurrent.futures
 import os
 import pathlib
 import subprocess
@@ -89,16 +91,31 @@ def main() -> int:
             names: list[str] = sorted(
                 p.stem for p in NOTEBOOKS.glob("*.py") if p.stem not in SKIP
             )
-            failures: int = 0
-            for name in names:
-                together: str = SEPARATOR.join(eepics(name))
-                alone: str = subprocess.run(
+            if not names:
+                print(f"no notebooks found in {NOTEBOOKS}")
+                return 1
+
+            # The fresh runs first, several at a time; they are done before the
+            # one-process run starts, so that run forks (animate) with no thread alive.
+            def fresh(name: str) -> str:
+                """NAME's eepic(s), from a process that draws nothing else."""
+                return subprocess.run(
                     [sys.executable, __file__, "fresh", name],
                     check=True,
                     capture_output=True,
                     text=True,
                 ).stdout
-                ok: bool = together == alone
+
+            with concurrent.futures.ThreadPoolExecutor(
+                max_workers=os.cpu_count()
+            ) as pool:
+                alone: dict[str, str] = dict(
+                    zip(names, pool.map(fresh, names), strict=True)
+                )
+            failures: int = 0
+            for name in names:
+                together: str = SEPARATOR.join(eepics(name))
+                ok: bool = together == alone[name]
                 failures += 0 if ok else 1
                 print(f"{name}: {'PASS' if ok else 'FAIL'}", flush=True)
             print(f"{len(names) - failures}/{len(names)} identical in one process")
