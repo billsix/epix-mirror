@@ -56,7 +56,8 @@ class legend_tile : public tile {
  public:
   legend_tile(const pair& here, const pair& offset, epix_label_posn align,
               const label_state& style, const pen_data& item_border,
-              double key_size, double skip, std::list<legend_item*> items);
+              double key_size, double skip,
+              const std::list<std::unique_ptr<legend_item>>& items);
 
   legend_tile(const legend_tile&);
   legend_tile& operator=(const legend_tile&);
@@ -85,7 +86,7 @@ class legend_tile : public tile {
   double m_key_size;    // dims of key boxes in pt
   double m_label_skip;  // \hskip between box and item value
 
-  std::list<legend_item*> m_items;
+  std::list<std::unique_ptr<legend_item>> m_items;
 };  // end of class legend_tile
 
 }  // namespace ePiX

@@ -32,6 +32,8 @@
 #ifndef EPIX_LENS
 #define EPIX_LENS
 
+#include <memory>
+
 namespace ePiX {
 
 class frame;
@@ -45,7 +47,7 @@ class Lens {
   virtual bool is_linear() const = 0;   // lens preserves lines?
   virtual bool needs_clip() const = 0;  // lens needs scene pre-clipping?
   virtual ~Lens();
-  virtual Lens* clone() const = 0;
+  virtual std::unique_ptr<Lens> clone() const = 0;
 };  // end of class Lens
 
 // actual lenses
@@ -55,7 +57,7 @@ class Perspective : public Lens {
 
   bool is_linear() const override;
   bool needs_clip() const override;
-  Perspective* clone() const override;
+  std::unique_ptr<Lens> clone() const override;
 };  // end of class Perspective
 
 class Orthog : public Lens {
@@ -64,7 +66,7 @@ class Orthog : public Lens {
 
   bool is_linear() const override;
   bool needs_clip() const override;
-  Orthog* clone() const override;
+  std::unique_ptr<Lens> clone() const override;
 };  // end of class Orthog
 
 class Fisheye : public Lens {
@@ -73,7 +75,7 @@ class Fisheye : public Lens {
 
   bool is_linear() const override;
   bool needs_clip() const override;
-  Fisheye* clone() const override;
+  std::unique_ptr<Lens> clone() const override;
 };  // end of class Fisheye
 
 class Bubble : public Lens {
@@ -82,7 +84,7 @@ class Bubble : public Lens {
 
   bool is_linear() const override;
   bool needs_clip() const override;
-  Bubble* clone() const override;
+  std::unique_ptr<Lens> clone() const override;
 };  // end of class Bubble
 
 }  // namespace ePiX

@@ -54,6 +54,8 @@
 #ifndef EPIX_CAMERA
 #define EPIX_CAMERA
 
+#include <memory>
+
 #include "triples.h"
 #include "frame.h"
 #include "Color.h"
@@ -123,7 +125,7 @@ class Camera {
 
   Color the_filter;
   void adjust();  // re-orient according to target, viewpt
-  Lens* the_lens;
+  std::unique_ptr<Lens> the_lens;
 };  // end of class Camera
 
 // global Camera

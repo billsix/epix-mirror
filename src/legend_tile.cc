@@ -62,7 +62,7 @@ namespace ePiX {
 legend_tile::legend_tile(const pair& here, const pair& offset,
                          epix_label_posn align, const label_state& style,
                          const pen_data& pen, double key_size, double skip,
-                         std::list<legend_item*> items)
+                         const std::list<std::unique_ptr<legend_item>>& items)
     : m_here(here),
       m_offset(offset),
       m_align(align),
@@ -70,8 +70,7 @@ legend_tile::legend_tile(const pair& here, const pair& offset,
       m_item_border(pen),
       m_key_size(key_size),
       m_label_skip(skip) {
-  for (auto li = items.begin(); li != items.end(); ++li)
-    m_items.push_back((*li)->clone());
+  for (const auto& item : items) m_items.push_back(item->clone());
 }
 
 legend_tile::legend_tile(const legend_tile& L)
@@ -82,13 +81,13 @@ legend_tile::legend_tile(const legend_tile& L)
       m_item_border(L.m_item_border),
       m_key_size(L.m_key_size),
       m_label_skip(L.m_label_skip) {
-  for (auto m_item : L.m_items) m_items.push_back(m_item->clone());
+  for (const auto& m_item : L.m_items) m_items.push_back(m_item->clone());
 }
 
 legend_tile& legend_tile::operator=(const legend_tile& L) {
   if (&L != this) {
-    std::list<legend_item*> tmp;
-    for (auto m_item : L.m_items) tmp.push_back(m_item->clone());
+    std::list<std::unique_ptr<legend_item>> tmp;
+    for (const auto& m_item : L.m_items) tmp.push_back(m_item->clone());
 
     m_here = L.m_here;
     m_offset = L.m_offset;
@@ -102,15 +101,12 @@ legend_tile& legend_tile::operator=(const legend_tile& L) {
     m_label_skip = L.m_label_skip;
 
     swap(m_items, tmp);
-    for (legend_item* old_item : tmp) delete old_item;  // ours, before the swap
   }
 
   return *this;
 }
 
-legend_tile::~legend_tile() {
-  for (auto& m_item : m_items) delete m_item;
-}
+legend_tile::~legend_tile() = default;
 
 legend_tile& legend_tile::map_by(const affine& f) {
   m_here = f(m_here);
@@ -138,7 +134,7 @@ std::string legend_tile::print_to(const format& fmt,
 
   item_buf << "%" << std::endl << "\\begin{tabular}{l}%" << std::endl;
 
-  for (auto m_item : m_items)
+  for (const auto& m_item : m_items)
     item_buf << m_item->key(fmt, m_key_size, m_item_border, len) << "\\hskip "
              << m_label_skip << "pt "
              << fmt.print_latex_hbox(m_style, m_item->value()) << " \\\\"

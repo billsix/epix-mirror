@@ -58,7 +58,7 @@ Camera::Camera()
       the_distance(EPIX_INFTY),
       the_clip_range(MIN_CLIP),
       the_filter(Neutral()),
-      the_lens(new Perspective()) {}
+      the_lens(std::make_unique<Perspective>()) {}
 
 // viewpt, target, orient
 Camera::Camera(const P& vpt)
@@ -85,7 +85,7 @@ Camera::Camera(const P& vpt)
   the_orient = frame(tmp_sea, viewer * tmp_sea, viewer);
   adjust();
 
-  the_lens = new Perspective();
+  the_lens = std::make_unique<Perspective>();
 }
 
 Camera::Camera(const Camera& cam)
@@ -99,9 +99,7 @@ Camera::Camera(const Camera& cam)
 
 Camera& Camera::operator=(const Camera& cam) {
   if (this != &cam) {
-    Lens* tmp_lens(cam.the_lens->clone());
-    delete the_lens;
-    the_lens = tmp_lens;
+    the_lens = cam.the_lens->clone();
 
     the_viewpt = cam.the_viewpt;
     the_target = cam.the_target;
@@ -115,7 +113,7 @@ Camera& Camera::operator=(const Camera& cam) {
   return *this;
 }
 
-Camera::~Camera() { delete the_lens; }
+Camera::~Camera() = default;
 
 // rotate up/down
 Camera& Camera::tilt(double angle) {
@@ -200,26 +198,22 @@ Camera& Camera::filter(const Color& filter) {
 }
 
 Camera& Camera::perspective() {
-  delete the_lens;
-  the_lens = new Perspective;
+  the_lens = std::make_unique<Perspective>();
   return *this;
 }
 
 Camera& Camera::orthog() {
-  delete the_lens;
-  the_lens = new Orthog;
+  the_lens = std::make_unique<Orthog>();
   return *this;
 }
 
 Camera& Camera::fisheye() {
-  delete the_lens;
-  the_lens = new Fisheye;
+  the_lens = std::make_unique<Fisheye>();
   return *this;
 }
 
 Camera& Camera::bubble() {
-  delete the_lens;
-  the_lens = new Bubble;
+  the_lens = std::make_unique<Bubble>();
   return *this;
 }
 

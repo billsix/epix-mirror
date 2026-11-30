@@ -59,7 +59,9 @@ bool Perspective::is_linear() const { return true; }
 
 bool Perspective::needs_clip() const { return true; }
 
-Perspective* Perspective::clone() const { return new Perspective(*this); }
+std::unique_ptr<Lens> Perspective::clone() const {
+  return std::make_unique<Perspective>(*this);
+}
 
 pair Orthog::operator()(const P& arg, const frame& orient, const P& viewpt,
                         double /*dist*/) const {
@@ -74,7 +76,9 @@ bool Orthog::is_linear() const { return true; }
 
 bool Orthog::needs_clip() const { return true; }
 
-Orthog* Orthog::clone() const { return new Orthog(*this); }
+std::unique_ptr<Lens> Orthog::clone() const {
+  return std::make_unique<Orthog>(*this);
+}
 
 pair Fisheye::operator()(const P& arg, const frame& orient, const P& viewpt,
                          double dist) const {
@@ -92,7 +96,9 @@ bool Fisheye::is_linear() const { return false; }
 
 bool Fisheye::needs_clip() const { return false; }
 
-Fisheye* Fisheye::clone() const { return new Fisheye(*this); }
+std::unique_ptr<Lens> Fisheye::clone() const {
+  return std::make_unique<Fisheye>(*this);
+}
 
 pair Bubble::operator()(const P& arg, const frame& orient, const P& viewpt,
                         double dist) const {
@@ -111,5 +117,7 @@ bool Bubble::is_linear() const { return false; }
 
 bool Bubble::needs_clip() const { return false; }
 
-Bubble* Bubble::clone() const { return new Bubble(*this); }
+std::unique_ptr<Lens> Bubble::clone() const {
+  return std::make_unique<Bubble>(*this);
+}
 }  // namespace ePiX

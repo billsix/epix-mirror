@@ -72,7 +72,9 @@ double legend_item::key_coord(double sz, const std::string& len) const {
 fill_item::fill_item(const std::string& text)
     : m_fill(the_paint_style().fill_color()), m_text(text) {}
 
-fill_item* fill_item::clone() const { return new fill_item(*this); }
+std::unique_ptr<legend_item> fill_item::clone() const {
+  return std::make_unique<fill_item>(*this);
+}
 
 std::string fill_item::value() const { return m_text; }
 
@@ -93,7 +95,9 @@ path_item::path_item(const std::string& text)
       m_base(the_paint_style().base_pen().seen_through(cam())),
       m_text(text) {}
 
-path_item* path_item::clone() const { return new path_item(*this); }
+std::unique_ptr<legend_item> path_item::clone() const {
+  return std::make_unique<path_item>(*this);
+}
 
 std::string path_item::value() const { return m_text; }
 
@@ -120,7 +124,9 @@ mark_item::mark_item(epix_mark_type mark, const std::string& text)
       m_sizes(the_mark_size()),
       m_text(text) {}
 
-mark_item* mark_item::clone() const { return new mark_item(*this); }
+std::unique_ptr<legend_item> mark_item::clone() const {
+  return std::make_unique<mark_item>(*this);
+}
 
 std::string mark_item::value() const { return m_text; }
 

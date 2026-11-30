@@ -34,6 +34,7 @@
 #ifndef EPIX_LEGEND_ITEM
 #define EPIX_LEGEND_ITEM
 
+#include <memory>
 #include <string>
 
 #include "enums.h"
@@ -51,7 +52,7 @@ class format;
 class legend_item {
  public:
   virtual ~legend_item() = default;
-  virtual legend_item* clone() const = 0;
+  virtual std::unique_ptr<legend_item> clone() const = 0;
 
   virtual std::string value() const = 0;
   virtual std::string key(const format& fmt, double sz, const pen_data& bpen,
@@ -64,7 +65,7 @@ class legend_item {
 class fill_item : public legend_item {
  public:
   fill_item(const std::string& text);
-  fill_item* clone() const override;
+  std::unique_ptr<legend_item> clone() const override;
 
   std::string value() const override;
   std::string key(const format&, double, const pen_data&,
@@ -79,7 +80,7 @@ class fill_item : public legend_item {
 class path_item : public legend_item {
  public:
   path_item(const std::string& text);
-  path_item* clone() const override;
+  std::unique_ptr<legend_item> clone() const override;
 
   std::string value() const override;
   std::string key(const format&, double sz, const pen_data&,
@@ -96,7 +97,7 @@ class path_item : public legend_item {
 class mark_item : public legend_item {
  public:
   mark_item(epix_mark_type mark, const std::string& text);
-  mark_item* clone() const override;
+  std::unique_ptr<legend_item> clone() const override;
 
   std::string value() const override;
   std::string key(const format&, double sz, const pen_data&,
