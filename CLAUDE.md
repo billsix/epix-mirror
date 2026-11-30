@@ -100,7 +100,7 @@ header check, the Python type check and the one-process check, and fails if any 
 package in `entrypoint/01-install-base.sh`); and for the Python layer:
 `py-ext` (build the nanobind extension — links the bind-mounted `build/libepix.a`
 when present, else the installed copy; skips relinking when the `.so` is
-up-to-date, `FORCE=1` to override), `jupyter` (JupyterLab on :8888 — **depends on
+up-to-date, `FORCE=1` to override), `jupyter` (JupyterLab on :8888, published on the host's `127.0.0.1` only — **depends on
 `py-ext`**, so it always builds the extension first),
 `notebooks` (jupytext → `.ipynb`), `sanitize` (the sanitizer gate, below),
 `format` (clang-format C++ + ruff Python via `entrypoint/format.sh`, which exits

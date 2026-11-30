@@ -88,6 +88,13 @@ REPO_MOUNT = /epix
 # run the inline CMD, else the repo-relative SCRIPT. Prefers CMD when both are set.
 SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT))'
 
+# First line of a target that runs in the image and must not build it: say what to run
+# when the image is absent. (A prerequisite on `image` would re-run `podman build` on every
+# use, and nested that can be the whole build; it would also copy the working tree into the
+# image and install from it.)
+REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
+	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
+
 .PHONY: all
 all: image shell ## Build the image, then drop into a shell
 
@@ -104,7 +111,8 @@ shell: ## Interactive dev shell (live tree bind-mounted; epix/elaps/flix on PATH
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) -it $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh
 
 .PHONY: shell-exec
-shell-exec: image ## Run a script/command in the shell env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+shell-exec: ## Run a script/command in the shell env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+	$(REQUIRE_IMAGE)
 	@[ -n "$(SCRIPT)$(CMD)" ] || { echo 'usage: make shell-exec SCRIPT=<repo-relative path> | CMD="..."'; exit 2; }
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh $(SHELL_EXEC_ARGS)
 
@@ -162,10 +170,12 @@ sanitize: ## Sanitizer gate on the live tree: every samples/ + doc/ figure under
 		$(CONTAINER_NAME) $(REPO_MOUNT)/entrypoint/sanitizer_gate.sh
 
 .PHONY: jupyter
-jupyter: py-ext ## Launch JupyterLab (:8888) with the epix package; builds the extension first
+# -it: JupyterLab runs in the foreground until Ctrl-C. The port is published on the
+# host's loopback address only: the server has no token and runs as root in the container.
+jupyter: py-ext ## Launch JupyterLab (http://127.0.0.1:8888/lab) with the epix package; builds the extension first
 	$(RUN) -it \
 		$(SRC_MOUNT) $(SCRIPT_MOUNTS) \
-		-p 8888:8888 \
+		-p 127.0.0.1:8888:8888 \
 		$(CONTAINER_NAME) /usr/local/bin/jupyter.sh
 
 .PHONY: notebooks
@@ -183,7 +193,8 @@ format: ## Format C++ (clang-format) + Python (ruff) in place
 		$(CONTAINER_NAME) /format.sh
 
 .PHONY: update-pins
-update-pins: image ## (container, network) re-resolve constraints.txt, the image's pinned Python versions
+update-pins: ## (container, network) re-resolve constraints.txt, the image's pinned Python versions
+	$(REQUIRE_IMAGE)
 	$(RUN) $(SRC_MOUNT) $(CONTAINER_NAME) \
 		-c 'source /venv/bin/activate && cd $(REPO_MOUNT) && uv pip compile entrypoint/image-requirements.in --python /venv/bin/python -o constraints.txt'
 

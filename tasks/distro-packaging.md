@@ -22,7 +22,7 @@ package in a clean container and the maintainer has verified an install.
   bindings needs; package the C++ library and scripts first if that task has not run.
 - Under the fork policy (`CLAUDE.md`, "Conventions for working here") the packaged version is this
   fork's, which now differs from upstream 1.2.22 in output (arrowheads, and each fix of
-  `tasks/fix-upstream-correctness-bugs.md`): decide the version string before packaging.
+  `tasks/archive/2026/11/30/fix-upstream-correctness-bugs.md`): decide the version string before packaging.
 
 ## Goal
 

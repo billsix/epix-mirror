@@ -18,7 +18,7 @@ them updated and the port sweep passing.
 
 - The priority rose on 2026-11-30: `tasks/notebooks-explained-examples.md` will write explanations into
   every notebook, and the grouping sets the order they are read in, so this should be decided first.
-- The sweep's runner and port list (`tasks/verification-same-libepix-saved-port-sweep-and-make-test.md`)
+- The sweep's runner and port list (`tasks/archive/2026/11/30/verification-same-libepix-saved-port-sweep-and-make-test.md`)
   derive names from the tree; a move must keep notebook and sample names paired.
 - The set is stable: 79 ports, plus `build` and `hello`; `histogram` has no port.
 

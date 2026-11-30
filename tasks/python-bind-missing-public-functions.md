@@ -23,8 +23,8 @@ and the reasons for leaving the rest unbound are written in `CLAUDE.md`.
   solids and latitudes; `frontplot_S`/`_R`, `backplot_S`/`_R`; `crop_*`, `clip_to`, `h_error_bar`;
   `print_pst`, `print_tikz`, `eepic_format`; `Sec`, `Csc`, `Cot`; the `CMY`/`CMYK`/`Gray` factories.
 - `blackplot` and `whiteplot` are declared and never defined in C++
-  (`tasks/headers-self-contained-and-remove-declared-only-functions.md`); do not bind them.
-- The log grid has a drawing bug (`tasks/fix-upstream-correctness-bugs.md`, item 5); bind it after the
+  (`tasks/archive/2026/11/30/headers-self-contained-and-remove-declared-only-functions.md`); do not bind them.
+- The log grid has a drawing bug (`tasks/archive/2026/11/30/fix-upstream-correctness-bugs.md`, item 5); bind it after the
   fix.
 
 ## Plan

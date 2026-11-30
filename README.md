@@ -92,7 +92,7 @@ make examples               # render samples/+doc/ -> ./output (.eepic)
 make examples RENDER=pdf    # ... also render PDFs
 make examples-anim          # render .flx animations -> ./output/anim
 make py-ext                 # build just the Python (nanobind) extension (see below)
-make jupyter                # JupyterLab on :8888 (builds the extension first)
+make jupyter                # JupyterLab on http://127.0.0.1:8888/lab, this machine only (builds the extension first)
 make notebooks              # convert notebooks/*.py (jupytext) -> .ipynb
 make sanitize               # every figure under UBSan (trap) and ASan; `make image` runs it too
 make update-pins            # regenerate constraints.txt (network)
