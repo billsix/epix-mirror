@@ -92,16 +92,16 @@ std::string eepic::print_fill(const std::list<edge2d>& edges,
     pen_data fill_pen(fc, (1 - sqrt(1 - dens)) * hatch_width);
 
     // draw hatch-filled edges
+    // data() returns the scan lines by value: it is called once per pass.
     hatch_data bd1(hatch_angle, hatch_width.magnitude(), edges);
-    for (unsigned int i = 0; i < bd1.data().size(); ++i)
-      obuf << format::print_line(bd1.data().at(i), offset, fill_pen, style,
+    for (const edge2d& scan_line : bd1.data())
+      obuf << format::print_line(scan_line, offset, fill_pen, style,
                                  std::string(""), len);
 
     // re-draw hatch lines at right angles...
     hatch_data bd2(hatch_angle + 90, hatch_width.magnitude(), edges);
-    for (unsigned int i = 0; i < bd2.data().size(); ++i)
-      obuf << format::print_line(bd2.data().at(i), offset, fill_pen, style, "",
-                                 len);
+    for (const edge2d& scan_line : bd2.data())
+      obuf << format::print_line(scan_line, offset, fill_pen, style, "", len);
   }
 
   obuf << set_pen_state(line);
