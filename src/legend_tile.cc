@@ -102,6 +102,7 @@ legend_tile& legend_tile::operator=(const legend_tile& L) {
     m_label_skip = L.m_label_skip;
 
     swap(m_items, tmp);
+    for (legend_item* old_item : tmp) delete old_item;  // ours, before the swap
   }
 
   return *this;
