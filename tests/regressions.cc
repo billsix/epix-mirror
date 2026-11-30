@@ -14,6 +14,8 @@
 #include <string>
 
 #include "frac.h"
+#include "affine.h"
+#include "pairs.h"
 
 namespace {
 
@@ -44,6 +46,21 @@ void frac_signs() {
   check(reduced.num() == -1 && reduced.denom() == 2, "-2/4 reduces to -1/2");
 }
 
+// An affine map composed with its inverse is the identity, translation
+// included.
+void affine_invert() {
+  using ePiX::affine;
+  using ePiX::pair;
+  const affine map{pair(2, 1), pair(1, 3), pair(5, 7)};
+  affine inverse{map};
+  inverse.invert();
+  const pair start{0.25, -1.5};
+  const pair back{inverse(map(start))};
+  check(std::fabs(back.x1() - start.x1()) < 1e-12 &&
+            std::fabs(back.x2() - start.x2()) < 1e-12,
+        "inverse(map(p)) is p for a map that moves the origin");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -52,6 +69,7 @@ struct Case {
 const Case kCases[]{
     {"harness", [] { check(true, "a passing check is counted"); }},
     {"frac_signs", frac_signs},
+    {"affine_invert", affine_invert},
 };
 
 }  // namespace
