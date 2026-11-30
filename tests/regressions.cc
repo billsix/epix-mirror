@@ -18,6 +18,7 @@
 #include "pairs.h"
 #include "Complex.h"
 #include "functions.h"
+#include "interval.h"
 
 namespace {
 
@@ -82,6 +83,19 @@ void acsch_negative() {
         "acsch(2) is asinh(1/2)");
 }
 
+// An intersection takes each endpoint, and whether it is included, from the
+// interval that supplies it; a string's right bracket is read where it stands.
+void interval_endpoints() {
+  using ePiX::interval;
+  const interval inner{interval("[0,2]") * interval("(-5,3)")};
+  check(inner == interval("[0,2]"), "[0,2] * (-5,3) is [0,2]");
+  const interval shared{interval("[0,2]") * interval("(0,2)")};
+  check(shared == interval("(0,2)"), "[0,2] * (0,2) is (0,2)");
+  check(!interval("[0,2)").contains(2.0), "[0,2) does not contain 2");
+  check(interval("(0,2]").contains(2.0), "(0,2] contains 2");
+  check(!interval("[0, 2 )").contains(2.0), "[0, 2 ) does not contain 2");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -93,6 +107,7 @@ const Case kCases[]{
     {"affine_invert", affine_invert},
     {"complex_sinh", complex_sinh},
     {"acsch_negative", acsch_negative},
+    {"interval_endpoints", interval_endpoints},
 };
 
 }  // namespace

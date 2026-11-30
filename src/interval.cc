@@ -101,7 +101,7 @@ interval::interval(std::string arg) : m_closed_l(true), m_closed_r(true) {
     return;
   }
 
-  if (arg.at(0) == ')') m_closed_r = false;
+  if (arg.at(i) == ')') m_closed_r = false;
 }  // end of interval(std::string)
 
 interval::interval(double a, double b)
@@ -156,11 +156,21 @@ interval& interval::operator+=(const interval& I) {
 // intersection
 interval& interval::operator*=(const interval& I) {
   if (!is_empty()) {
-    m_rmin = ePiX::max(m_rmin, I.m_rmin);
-    m_rmax = ePiX::min(m_rmax, I.m_rmax);
+    // Each endpoint, and whether it belongs, comes from the interval that
+    // supplies it; where both supply it, it belongs only if it is in both.
+    if (m_rmin < I.m_rmin) {
+      m_rmin = I.m_rmin;
+      m_closed_l = I.m_closed_l;
+    } else if (m_rmin == I.m_rmin) {
+      m_closed_l &= I.m_closed_l;
+    }
 
-    m_closed_l &= I.m_closed_l;
-    m_closed_r &= I.m_closed_r;
+    if (I.m_rmax < m_rmax) {
+      m_rmax = I.m_rmax;
+      m_closed_r = I.m_closed_r;
+    } else if (m_rmax == I.m_rmax) {
+      m_closed_r &= I.m_closed_r;
+    }
   }
 
   return *this;
