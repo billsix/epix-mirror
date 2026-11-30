@@ -25,8 +25,11 @@ COPY entrypoint/dotfiles/ /root/
 # System packages: per-group, host-runnable scripts (see each script's header for
 # what the group is and why). 01 = build + Python + format toolchain, always;
 # 02 = the TeX/ghostscript/ImageMagick rendering stack, only when BUILD_DOCS=1.
-COPY entrypoint/01-install-base.sh entrypoint/02-install-render.sh /usr/local/bin/
-RUN --mount=type=cache,target=/var/cache/libdnf5 \
+# The scripts are bind-mounted for this RUN only: nothing in the finished image
+# runs them, and a mount keys the layer on each script's content, one per mount.
+RUN --mount=type=bind,source=entrypoint/01-install-base.sh,target=/usr/local/bin/01-install-base.sh \
+    --mount=type=bind,source=entrypoint/02-install-render.sh,target=/usr/local/bin/02-install-render.sh \
+    --mount=type=cache,target=/var/cache/libdnf5 \
     --mount=type=cache,target=/var/lib/dnf \
     /usr/local/bin/01-install-base.sh && \
     if [ "$BUILD_DOCS" = "1" ]; then /usr/local/bin/02-install-render.sh ; fi
@@ -48,8 +51,8 @@ RUN --mount=type=cache,target=/var/cache/libdnf5 \
 # the image layer, so uv must copy rather than hardlink (it warns otherwise);
 # UV_LINK_MODE=copy says so.
 ENV UV_LINK_MODE=copy
-COPY constraints.txt /tmp/constraints.txt
-RUN --mount=type=cache,target=/root/.cache/uv \
+RUN --mount=type=bind,source=constraints.txt,target=/tmp/constraints.txt \
+    --mount=type=cache,target=/root/.cache/uv \
     python3 -m venv --system-site-packages /venv/ && \
     export VIRTUAL_ENV_DISABLE_PROMPT=1 && \
     source /venv/bin/activate && \
