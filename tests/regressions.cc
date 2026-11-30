@@ -9,9 +9,15 @@
 // code (frac, interval) is not part of the public header.
 #include <cmath>
 #include <cstdlib>
+#include <cstdio>
 #include <exception>
+#include <fstream>
 #include <iostream>
+#include <iterator>
+#include <stdexcept>
 #include <string>
+
+#include <unistd.h>
 
 #include "frac.h"
 #include "affine.h"
@@ -19,6 +25,10 @@
 #include "Complex.h"
 #include "functions.h"
 #include "interval.h"
+#include "curves.h"
+#include "picture.h"
+#include "state.h"
+#include "triples.h"
 
 namespace {
 
@@ -32,6 +42,35 @@ void check(const bool holds, const std::string& what) {
     ++failures;
     std::cout << "FAIL " << current_case << ": " << what << '\n';
   }
+}
+
+// The eepic text of a figure on the unit square, one inch a side: reset the
+// library's state, run `draw` between begin() and print_eepic(), read it back.
+std::string eepic_of(void (*draw)()) {
+  char path[]{"/tmp/epix-regression-XXXXXX"};
+  const int descriptor{mkstemp(path)};
+  if (descriptor == -1) throw std::runtime_error{"no scratch file"};
+  close(descriptor);
+  ePiX::reset_state();
+  ePiX::picture(ePiX::P(0, 0), ePiX::P(1, 1), "1x1in");
+  ePiX::begin();
+  draw();
+  ePiX::print_eepic(path);
+  std::ifstream file{path};
+  const std::string text{std::istreambuf_iterator<char>{file},
+                         std::istreambuf_iterator<char>{}};
+  std::remove(path);
+  return text;
+}
+
+// How many times `piece` occurs in `text`.
+int count_of(const std::string& text, const std::string& piece) {
+  int count{0};
+  for (std::string::size_type at{text.find(piece)}; at != std::string::npos;
+       at = text.find(piece, at + piece.size())) {
+    ++count;
+  }
+  return count;
 }
 
 // A fraction divided by a negative one keeps its magnitude, comparisons order
@@ -96,6 +135,14 @@ void interval_endpoints() {
   check(!interval("[0, 2 )").contains(2.0), "[0, 2 ) does not contain 2");
 }
 
+// A log grid draws its top edge once and its right edge once.
+void log_grid_edges() {
+  const std::string eepic{eepic_of([] { ePiX::log_grid(1, 1, 10, 10); })};
+  check(count_of(eepic, "\\path(0,1)(1,1)") == 1, "the top edge is drawn once");
+  check(count_of(eepic, "\\path(1,0)(1,1)") == 1,
+        "the right edge is drawn once");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -108,6 +155,7 @@ const Case kCases[]{
     {"complex_sinh", complex_sinh},
     {"acsch_negative", acsch_negative},
     {"interval_endpoints", interval_endpoints},
+    {"log_grid_edges", log_grid_edges},
 };
 
 }  // namespace

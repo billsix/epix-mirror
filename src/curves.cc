@@ -418,7 +418,7 @@ void grid_lines2_log(double x_lo, double x_hi, double y_lo, double y_hi,
       line(P(x_lo, y_tmp), P(x_hi, y_tmp));
     }
 
-  line(P(x_hi, y_lo), P(x_hi, y_hi));
+  line(P(x_lo, y_hi), P(x_hi, y_hi));  // draw topmost line manually
 }
 
 // global functions
