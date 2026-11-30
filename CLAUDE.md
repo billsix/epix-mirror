@@ -371,6 +371,8 @@ new fix adds its case first and watches it fail.
   `reduce()` divided the numerator as unsigned. All three keep the sign now (2026-11-30).
 - `affine::invert()` had two wrong signs in the translation, so the inverse of a map that moves the
   origin was not its inverse. Nothing in the samples, notebooks or binding calls it (2026-11-30).
+- `SinhC` returned the real part negated, and `TanhC`, `CothC` and `CschC`, which are built on it,
+  inherited that. No sample or notebook calls them (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

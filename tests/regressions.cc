@@ -16,6 +16,7 @@
 #include "frac.h"
 #include "affine.h"
 #include "pairs.h"
+#include "Complex.h"
 
 namespace {
 
@@ -61,6 +62,17 @@ void affine_invert() {
         "inverse(map(p)) is p for a map that moves the origin");
 }
 
+// sinh(a + ib) = sinh(a) cos(b) + i cosh(a) sin(b); tanh, coth and csch follow.
+void complex_sinh() {
+  using ePiX::Complex;
+  const Complex value{ePiX::SinhC(Complex(1, 0))};
+  check(std::fabs(value.re() - std::sinh(1.0)) < 1e-12 &&
+            std::fabs(value.im()) < 1e-12,
+        "SinhC(1) is sinh(1)");
+  check(std::fabs(ePiX::TanhC(Complex(1, 0)).re() - std::tanh(1.0)) < 1e-12,
+        "TanhC(1) is tanh(1)");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -70,6 +82,7 @@ const Case kCases[]{
     {"harness", [] { check(true, "a passing check is counted"); }},
     {"frac_signs", frac_signs},
     {"affine_invert", affine_invert},
+    {"complex_sinh", complex_sinh},
 };
 
 }  // namespace
