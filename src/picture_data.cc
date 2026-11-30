@@ -106,7 +106,11 @@ picture_data& picture_data::add_to_palette(const Color& col) {
   return *this;
 }
 
-void picture_data::set_format(const format& fmt) { m_format = fmt.clone(); }
+void picture_data::set_format(const format& fmt) {
+  format* tmp(fmt.clone());  // before the delete: fmt may be *m_format
+  delete m_format;
+  m_format = tmp;
+}
 
 void picture_data::print() { print_to(*m_format); }
 
