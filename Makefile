@@ -70,7 +70,7 @@ RUN = $(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) --entrypoint /bin/bash
 
 # `shell` and `shell-exec` share ONE flag block so the batch twin can never drift
 # from the interactive shell (scoped to this pair only). Convention:
-# runClaudeInContainer tasks/add-shell-exec-target.md.
+# github.com/billsix/runClaudeInContainer, tasks/archive/2026/08/29/add-shell-exec-target.md.
 SHELL_RUN_FLAGS = \
 	--entrypoint /bin/bash \
 	$(SRC_MOUNT) $(SCRIPT_MOUNTS) \
