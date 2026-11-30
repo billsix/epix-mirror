@@ -1,6 +1,6 @@
 # Python binding: bind the public functions the ports and users are missing
 
-**Status:** proposed — needs go-ahead
+**Status:** decided, ready to implement — needs go-ahead to start
 **Priority:** 7
 **Difficulty:** 5
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
@@ -31,10 +31,14 @@ and the reasons for leaving the rest unbound are written in `CLAUDE.md`.
 
 1. Derive the exact list: the functions declared in the headers `build-aux/make_header` lists, less those
    named in `python/epix/_epix.cc`.
-2. Agree the subset with the maintainer.
+2. Bind the first groups of decision 1; bring the rest of the list back to the maintainer.
 3. Bind in groups, each with its stub entry, `tools/check_stub.sh`, and a notebook cell that renders it.
 
-## Open questions
+## Options considered and what was decided
 
-1. Which groups? Recommended first: `set_cyan`, the log axes and grid, `polygon`/`polyline`/`spline`, the
-   TikZ and PSTricks output formats.
+Decided by William Emerison Six <billsix@gmail.com>, 2026-11-30; each item lists every option that was on the table.
+
+1. **Which groups first?** `set_cyan`; the log axes and grid; `polygon`, `polyline`, `spline`; the TikZ and
+   PSTricks output formats. **Chosen** (the recommendation). The rest of the list (the `front_`/`back_`
+   solids, `crop_*`, `clip_to`, error bars, the trigonometric extras, `histogram`) was not chosen for the
+   first pass and is decided after it.

@@ -1,6 +1,6 @@
 # Python package: show render errors instead of an empty figure, and make a non-editable install work
 
-**Status:** proposed — needs go-ahead
+**Status:** decided, ready to implement — needs go-ahead to start
 **Priority:** 4
 **Difficulty:** 3
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
@@ -36,11 +36,16 @@ venv can `import epix` (or the docs stop recommending it).
 1. Keep stderr on the figure; raise or warn with LaTeX's message; print the child's traceback.
 2. One function that finds ImageMagick, used by both modules.
 3. Reproduce the two LEADs; fix `render_xp` (pass the sample's directory with `-I`).
-4. Packaging: either ship the built extension in the wheel, or leave it editable-only and correct
-   `CLAUDE.md` and the `pyproject.toml` comments. Coordinate with `tasks/meson-python-option.md`.
+4. Packaging: the working non-editable install comes from `tasks/meson-python-option.md` (decision 1);
+   here, correct `CLAUDE.md` and the `pyproject.toml` comments to describe today's editable install.
 5. Docstrings and the `with` blocks in the two modules; the port sweep.
 
-## Open questions
+## Options considered and what was decided
 
-1. Non-editable install: (a) make it work (recommended if `tasks/meson-python-option.md` goes ahead, which
-   solves it properly); or (b) document the package as editable-only for now.
+Decided by William Emerison Six <billsix@gmail.com>, 2026-11-30; each item lists every option that was on the table.
+
+1. **Non-editable install:**
+   - (a) Make it work, through `tasks/meson-python-option.md`, which builds and installs the extension
+     properly. **Chosen.** Until that task is done, correct `CLAUDE.md` and the `pyproject.toml` comments
+     to say the package is installed editable.
+   - (b) Document the package as editable-only and stop there. Rejected.

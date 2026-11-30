@@ -1,6 +1,6 @@
 # Python binding: bound-check `fractal`, and fix wrong defaults, an argument name and form dispatch
 
-**Status:** proposed — needs go-ahead
+**Status:** decided, ready to implement — needs go-ahead to start
 **Priority:** 3
 **Difficulty:** 4
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
@@ -45,7 +45,12 @@ declaration, the stub matches, `tools/check_stub.sh` passes and the port sweep i
 4. An RAII guard for the callback slot, if the LEAD reproduces.
 5. `tools/check_stub.sh`, then the port sweep.
 
-## Open questions
+## Options considered and what was decided
 
-1. `h_axis()`/`v_axis()` with no `n`: match the C++ default (`xsize()`/`ysize()`), which changes what a
-   bare call draws? Recommended: yes, the binding should mean what the C++ means.
+Decided by William Emerison Six <billsix@gmail.com>, 2026-11-30; each item lists every option that was on the table.
+
+1. **`h_axis()` / `v_axis()` called with no count:**
+   - (a) The Python default matches the C++ default, the picture's width or height in units. **Chosen**:
+     the binding should mean what the C++ means. It changes what a bare call draws; check the notebooks
+     that call them without `n`.
+   - (b) Keep the binding's own default of 10. Rejected.

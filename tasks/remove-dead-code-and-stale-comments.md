@@ -1,6 +1,6 @@
 # Remove dead code and correct stale comments
 
-**Status:** proposed — needs go-ahead
+**Status:** decided, ready to implement — needs go-ahead to start
 **Priority:** 6
 **Difficulty:** 3
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
@@ -20,7 +20,7 @@ warning-free, and every sample's output is unchanged.
   `src/pen_line.cc:55`), `dolci` (`src/plots.cc:59`, `src/surface.cc:58`, `src/domain.cc:47`), `CLI`
   (`src/screen_crop.cc:41`), `Tp` (`src/screen_data.cc:65`), `Hp` (`src/clipping.cc:43`); `sphere_posn`
   (`src/geometry.cc:64`); `d_bin::loc`; `the_crop_box()` with `include/epix/cropping.h` and `crop_state`;
-  `eepic::set_fill_state`; `paint_state::clone`; `frac::reduce()` (no caller); commented-out code at
+  `eepic::set_fill_state`; `paint_state::clone`; commented-out code at
   `src/surface.cc:123` (9 blocks), `src/tikz.cc:162-168`, `src/length.cc:84-157`,
   `src/Color_CMYK.cc:53-57`.
 - Re-run each grep before deleting: "no caller in this repository" is not "no caller"; a public function
@@ -37,7 +37,11 @@ warning-free, and every sample's output is unchanged.
 2. The unreachable public pieces, one commit each, with the grep in the commit message.
 3. The comments.
 
-## Open questions
+## Options considered and what was decided
 
-1. `frac::reduce()` is public and has no caller here: (a) keep it, and fix it with the other `frac` bugs
-   (recommended); or (b) remove it.
+Decided by William Emerison Six <billsix@gmail.com>, 2026-11-30; each item lists every option that was on the table.
+
+1. **`frac::reduce()`** (public, no caller here):
+   - (a) Keep it, and fix it with the other `frac` bugs in `tasks/fix-upstream-correctness-bugs.md`.
+     **Chosen.** It is not removed by this task.
+   - (b) Remove it. Rejected.

@@ -1,6 +1,6 @@
 # Headers: compile on their own, guard the two unguarded ones, and resolve the declared-only functions
 
-**Status:** proposed — needs go-ahead
+**Status:** decided, ready to implement — needs go-ahead to start
 **Priority:** 4
 **Difficulty:** 4
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
@@ -45,7 +45,11 @@ is missing.
 5. Correct the misstated comments.
 6. Build, port sweep, output diff (no output should change).
 
-## Open questions
+## Options considered and what was decided
 
-1. `blackplot` and `whiteplot` are declared and never defined: define them or remove them? Recommended:
-   remove, unless the manual documents them (check `doc/` first).
+Decided by William Emerison Six <billsix@gmail.com>, 2026-11-30; each item lists every option that was on the table.
+
+1. **`blackplot` and `whiteplot`, declared and never defined:**
+   - (a) Remove the declarations, unless the manual documents them (check `doc/` first; if it does, define
+     them). **Chosen.**
+   - (b) Define them regardless. Rejected.

@@ -1,8 +1,9 @@
 # Notebooks: turn the bare ports into explained examples
 
-**Status:** proposed — needs go-ahead
+**Status:** decided, ready to implement — needs go-ahead to start
 **Priority:** 4
 **Difficulty:** 6
+**Depends on:** `tasks/source-notebook-grouping.md` (decision 1)
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
 **Source:** tasks/review/2026/11/30/repo-review.md §3.1, §3.2, §3.3, §3.4, §3.5 F18
 
@@ -50,10 +51,18 @@ manual-form notebooks call `epix.reset_state()`; and every port still matches it
    as each notebook is touched.
 4. After each pass: `make format`, the port sweep, and a look at the rendered notebook.
 
-## Open questions
+## Options considered and what was decided
 
-1. Do the folder grouping of `tasks/source-notebook-grouping.md` first, so the explanations can refer to
-   neighbours and build on each other? Recommended: yes, decide the grouping first; it is cheap and it
-   sets the order.
-2. How much mathematics per notebook: (a) a short paragraph naming the idea and the ePiX feature
-   (recommended); or (b) a fuller derivation where the figure illustrates a theorem.
+Decided by William Emerison Six <billsix@gmail.com>, 2026-11-30; each item lists every option that was on the table.
+
+1. **Folder grouping first?**
+   - (a) Yes: decide the grouping of `tasks/source-notebook-grouping.md` before writing, so the
+     explanations can refer to their neighbours and build on each other. **Chosen.**
+   - (b) Write the explanations in the current flat layout and group later. Rejected.
+2. **How much mathematics per notebook?**
+   - (a) A short paragraph naming the idea and the ePiX feature the figure demonstrates. **Chosen.**
+   - (b) A fuller derivation where the figure illustrates a theorem. Rejected.
+3. **Who writes them:** the agent, as the maintainer asked ("explanations would be great! please add them
+   yourself"). Leaving the notebooks as bare ports was the alternative, rejected.
+4. **The four manual-form notebooks** call `epix.reset_state()` (the review's recommendation, accepted);
+   leaving them as they are and documenting it was the alternative.

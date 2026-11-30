@@ -1,6 +1,6 @@
 # Fix the correctness bugs in the upstream C++, one per commit, with the changed output reviewed
 
-**Status:** proposed — needs go-ahead
+**Status:** decided, ready to implement — needs go-ahead to start
 **Priority:** 3
 **Difficulty:** 6
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
@@ -57,10 +57,15 @@ here". Done = every item of §4.1 is fixed, shown not to be a bug, or left with 
 2. One commit per bug; add each to "libepix bugs fixed here" in `CLAUDE.md`.
 3. Items 19 and 20: establish reachability or intent first; if it cannot be shown to matter, record that
    and leave the code.
-4. Item 1: decide between making the globals track the real values and removing them (they are marked
-   deprecated); removal means editing four manual examples.
+4. Item 1: make the globals references to the live values (decision 1).
 
-## Open questions
+## Options considered and what was decided
 
-1. The deprecated globals `x_min … y_size`: (a) make them references to the live values, keeping old
-   figures working (recommended); or (b) remove them and edit the four manual examples that read them.
+Decided by William Emerison Six <billsix@gmail.com>, 2026-11-30; each item lists every option that was on the table.
+
+1. **The deprecated globals `x_min … y_size`:**
+   - (a) Make them references to the live values, so old figures keep working. **Chosen.**
+   - (b) Remove them and edit the four manual examples that read them. Rejected.
+2. **`frac::reduce()`** (public, no caller in this repository; asked in
+   `tasks/remove-dead-code-and-stale-comments.md`): (a) keep it and fix it here with the other `frac` bugs,
+   **chosen**; (b) remove it, rejected.
