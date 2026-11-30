@@ -48,7 +48,7 @@ It is now the umbrella for the step tasks below. Done = every step is archived.
 6. `tasks/remove-dead-code-and-stale-comments.md`.
 7. `tasks/gates-warning-free-werror-and-python-type-check.md`, when the tree is clean.
 
-- [x] step 1  - [x] step 2  - [x] step 3  - [ ] step 4  - [ ] step 5  - [ ] step 6  - [ ] step 7
+- [x] step 1  - [x] step 2  - [x] step 3  - [x] step 4  - [ ] step 5  - [ ] step 6  - [ ] step 7
 
 ## Options considered and what was decided
 

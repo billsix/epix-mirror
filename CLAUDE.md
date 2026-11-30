@@ -473,6 +473,14 @@ Rough functional grouping:
   only needs to draw arbitrary line segments, set color, and place a LaTeX box
   at a point — adding a format is self-contained.
 
+**Ownership (since 2026-11-30).** `src/` and `include/epix/` contain no `new` and no `delete`. A
+polymorphic object is held in a `std::unique_ptr` and its `clone()` returns one, of the hierarchy's
+base (`tile`, `screen_mask`, `format`, `Color_Base`, `Lens`, `legend_item`); a concrete one is held by
+value (`std::list<facet>`, `std::list<d_bin>`); the global state objects are function-local statics.
+The only raw pointers kept are borrowed (`screen_broker::m_screens`). Keep it that way: the sanitizer
+gate runs LeakSanitizer and fails on a leak. History:
+`tasks/archive/2026/11/30/fix-leaks-and-move-ownership-to-unique-ptr.md`.
+
 ## Documentation & examples
 
 - `doc/` — the real manual: `manual.tex` (~195k), `epix.texi` / `epix.info`,
