@@ -113,7 +113,7 @@ std::list<edge3d>& clip_state::clip_loop(std::list<edge3d>& L) const {
 }
 
 clip_state& the_clip_box() {
-  static auto* the_clip_state(new clip_state());
-  return *the_clip_state;
+  static clip_state the_clip_state;
+  return the_clip_state;
 }
 }  // namespace ePiX

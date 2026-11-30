@@ -269,8 +269,8 @@ void Camera::adjust() {
 }
 
 Camera& cam() {
-  static auto* the_camera(new Camera());
-  return *the_camera;
+  static Camera the_camera;
+  return the_camera;
 }
 
 Camera& camera(cam());

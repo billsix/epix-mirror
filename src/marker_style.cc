@@ -63,7 +63,7 @@ double marker_sizes::dot_size() const { return the_dotsize; }
 double marker_sizes::tick_size() const { return the_ticksize; }
 
 marker_sizes& the_mark_size() {
-  static auto* the_mark_size(new marker_sizes());
-  return *the_mark_size;
+  static marker_sizes the_mark_size;
+  return the_mark_size;
 }
 }  // namespace ePiX

@@ -59,43 +59,43 @@ namespace ePiX {
 
 // static objects
 picture_data& the_picture() {
-  static auto* the_root_picture(new picture_data());
-  return *the_root_picture;
+  static picture_data the_root_picture;
+  return the_root_picture;
 }
 
 double& xmin() {
-  static auto* the_x_min(new double(0));
-  return *the_x_min;
+  static double the_x_min(0);
+  return the_x_min;
 }
 
 double& xmax() {
-  static auto* the_x_max(new double(0));
-  return *the_x_max;
+  static double the_x_max(0);
+  return the_x_max;
 }
 
 double& xsize() {
-  static auto* the_x_size(new double(0));
-  return *the_x_size;
+  static double the_x_size(0);
+  return the_x_size;
 }
 
 double& ymin() {
-  static auto* the_y_min(new double(0));
-  return *the_y_min;
+  static double the_y_min(0);
+  return the_y_min;
 }
 
 double& ymax() {
-  static auto* the_y_max(new double(0));
-  return *the_y_max;
+  static double the_y_max(0);
+  return the_y_max;
 }
 
 double& ysize() {
-  static auto* the_y_size(new double(0));
-  return *the_y_size;
+  static double the_y_size(0);
+  return the_y_size;
 }
 
 double& tix() {
-  static auto* the_tix(new double(0));
-  return *the_tix;
+  static double the_tix(0);
+  return the_tix;
 }
 
 void bounding_box(const P& arg1, const P& arg2) {

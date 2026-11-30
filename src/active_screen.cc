@@ -63,8 +63,8 @@ void screen_broker::reset() {
 }
 
 screen_broker& the_screen_stack() {
-  static auto* the_screen_broker(new screen_broker());
-  return *the_screen_broker;
+  static screen_broker the_screen_broker;
+  return the_screen_broker;
 }
 
 screen* active_screen() { return the_screen_stack().active(); }

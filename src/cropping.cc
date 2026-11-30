@@ -71,7 +71,7 @@ std::list<edge2d>& crop_state::crop_loop(std::list<edge2d>& L) const {
 
 crop_state& the_crop_box() {
   const pair M(EPIX_INFTY, EPIX_INFTY);
-  static auto* current_crop_box(new crop_state(mask_rectangle(-M, M)));
-  return *current_crop_box;
+  static crop_state current_crop_box(mask_rectangle(-M, M));
+  return current_crop_box;
 }
 }  // namespace ePiX
