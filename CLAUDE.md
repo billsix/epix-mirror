@@ -409,6 +409,8 @@ new fix adds its case first and watches it fail.
   two intersections that return a point (plane with segment, segment with segment) still warn and
   then divide by zero for parallel arguments: a `P` has no malformed state, so the warning and a
   non-finite point are the report (2026-11-30).
+- `Sphere::scale` took its factor by non-const reference, so `S.scale(2)` did not compile; it takes
+  a `double` now (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

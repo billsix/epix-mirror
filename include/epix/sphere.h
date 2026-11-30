@@ -66,7 +66,7 @@ class Sphere {
   Sphere& move_to(const P&);
 
   // scale radius
-  Sphere& scale(double&);
+  Sphere& scale(double);
 
   void draw() const;
 

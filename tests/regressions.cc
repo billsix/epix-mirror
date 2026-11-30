@@ -47,6 +47,7 @@ std::string __epix_coord_as_double(double x, unsigned int digits,
 #include "circle.h"
 #include "segment.h"
 #include "intersections.h"
+#include "sphere.h"
 
 namespace {
 
@@ -296,6 +297,13 @@ void circles_in_parallel_planes() {
         "unit circles in one plane, centers 0.5 apart, do");
 }
 
+// A sphere is scaled by a number, a literal included.
+void sphere_scale() {
+  ePiX::Sphere ball;
+  ball.scale(2);
+  check(ball.radius() == 2.0, "the unit sphere scaled by 2 has radius 2");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -317,6 +325,7 @@ const Case kCases[]{
     {"data_bins_edges", data_bins_edges},
     {"thousands_separators", thousands_separators},
     {"circles_in_parallel_planes", circles_in_parallel_planes},
+    {"sphere_scale", sphere_scale},
 };
 
 }  // namespace
