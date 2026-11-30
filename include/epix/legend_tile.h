@@ -32,6 +32,7 @@
 
 #ifndef EPIX_LEGEND_TILE
 #define EPIX_LEGEND_TILE
+#include <list>
 #include <string>
 
 #include "enums.h"

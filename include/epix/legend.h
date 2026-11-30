@@ -34,12 +34,14 @@
 #ifndef EPIX_LEGEND
 #define EPIX_LEGEND
 
+#include <list>
 #include <memory>
 #include <string>
 
 #include "enums.h"
 
 #include "Color.h"
+#include "triples.h"
 
 namespace ePiX {
 

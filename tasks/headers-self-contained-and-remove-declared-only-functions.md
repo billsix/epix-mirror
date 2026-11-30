@@ -1,55 +1,67 @@
-# Headers: compile on their own, guard the two unguarded ones, and resolve the declared-only functions
+# Headers: make each one compile alone, and define or remove the functions that are only declared
 
-**Status:** decided, ready to implement — needs go-ahead to start
-**Priority:** 4
-**Difficulty:** 4
-**Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
+**Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
 **Source:** tasks/review/2026/11/30/repo-review.md §4.3.1, §4.3.2, §4.3.3, §4.3.6, §5.1 F10 F15
+**Part of:** `tasks/apply-cpp-coding-standard.md` (step 5)
 
-## BLUF
+## What was asked
 
-Eleven public headers compile only because of the order in which `epix.h` is assembled, two have no
-include guard, and six declared functions have no definition, so a user who calls them gets a link
-error. Done = every header in `include/epix/` passes `g++ -std=c++20 -fsyntax-only` alone, a check does
-that for all of them, the six declarations are defined or removed, and `make_header` fails when a header
-is missing.
+Eleven public headers compiled only because of the order in which `epix.h` is assembled, two had no
+include guard, and six declared functions had no definition, so a user who called them got a link error.
+Done = every header in `include/epix/` passes `g++ -std=c++20 -fsyntax-only` alone, a check does that
+for all of them, the declarations are defined or removed, and `make_header` fails when a header is
+missing.
 
-## Context
+## What was done
 
-- **Part of:** `tasks/apply-cpp-coding-standard.md`. Policy: `CLAUDE.md`, "Conventions for working here" (the fork policy of 2026-11-30: upstream code and the API may change when there is a good reason; a correct fix wins over byte-identity with upstream's output; style alone is not a reason); removing a declaration that never
-  linked breaks no working caller.
-- **Not self-contained (§4.3.1):** `axis.h`, `crop_algorithms.h`, `data_file.h`, `intersections.h`,
-  `legend.h`, `legend_tile.h`, `markers.h`, `pen_arrow.h`, `pen_fill.h`, `plots.h`, `tikz.h`. Reproduce:
-  `cd include/epix && g++ -std=c++20 -fsyntax-only -I. -I.. <header>`.
-- **Declared, never defined (§4.3.2):** `axis::dec` (`axis.h:51`), `arrow_data::clip`
-  (`arrow_data.h:57`; `clip_to` is the defined one), `path::is_closed`, `path::is_filled`
-  (`path.h:101-102`), `blackplot`, `whiteplot` (`plots.h:169-177`). The review matched by name; an
-  undefined overload of a defined name would have been missed, so link a program that takes the address
-  of every declared function, or compare `nm` output with the headers.
-- **No include guard (§4.3.3):** `facet.h`, `surface.h`.
-- **`build-aux/make_header:35-40` (§5.1):** `cat $HEADERS | grep …` then `exit 0`: a missing header gives
-  a truncated `epix.h` and success; line 17 embeds the date; `meson.build:136` does not list the script in
-  `depend_files`. `make_header` strips every `#include`, so adding includes to the headers does not change
-  the umbrella header.
-- **Comments that misstate the interface (§4.3.6):** `domain.h:69`, `Color_Sep.h:71, 94, 117`,
-  `format.h:33-49`, `sphere.h:39-40`, the banners of `pen_arrow.h`, `pen_fill.h`, `spline_data.h`,
-  `mask_diamond.h`.
+- **`tools/check_headers.sh`, new, and part of `make test`.** It compiles each of the 87 headers alone
+  and requires an include guard in each. Its first run failed on the eleven headers the review named and
+  on the two without guards.
+- **Includes added** (three rounds, each showing the next missing name): `axis.h` ← `picture.h`;
+  `crop_algorithms.h` ← `edge_data.h`; `data_file.h` ← `<string>`, `triples.h`, `functions.h`;
+  `intersections.h`, `markers.h` ← `triples.h`; `legend.h` ← `<list>`, `triples.h`; `legend_tile.h` ←
+  `<list>`; `pen_arrow.h` ← `arrow_style.h`; `pen_fill.h` ← `pen_data.h`; `plots.h` ← `domain.h`;
+  `tikz.h` ← `format.h`, `Color.h`, `length.h`. **Guards added** to `facet.h` and `surface.h`.
+- **Declared and never defined.** `axis::dec()` is defined: the manual documents it (`doc/manual.tex`,
+  "`Ax.dec(); // decimals (default)`"), and `tests/regressions.cc` has a case for it. Removed, being in
+  no manual, sample or notebook: `blackplot` and `whiteplot` (two overloads each), `path::is_closed`,
+  `path::is_filled`, `arrow_data::clip`, and **`rect(const P&, const P&, bool)`, a seventh that the
+  review's search by name could not see** because the two-argument `rect` is defined.
+- **`build-aux/make_header`** exits 1 naming the header when one of its list is absent (it used to write
+  a shorter `epix.h` and exit 0), and its banner has no date and no path, so two runs give the same
+  file. Meson already regenerates `epix.h` when the script changes (done in the ownership task).
+- **Comments corrected:** `domain.h` (members are private), `Color_Sep.h` (each layer's `to_rgb`),
+  `format.h` (the `fmt_template` files are not in the repository; no count of virtual functions),
+  `sphere.h` (`shift` and `scale`, not operators), and the banners of `pen_arrow.h`, `pen_fill.h`,
+  `spline_data.h`, `mask_diamond.h`.
 
-## Plan
+## Decisions
 
-1. Add the missing includes and the two guards.
-2. A check script that compiles each header alone, wired into `make test` or `make format`'s gate.
-3. For each declared-only function: define it if the manual documents it, else remove the declaration;
-   list what was removed in `CLAUDE.md`.
-4. `make_header`: fail on a missing header, drop the date, add the script to `depend_files`.
-5. Correct the misstated comments.
-6. Build, port sweep, output diff (no output should change).
+- **Define what the manual documents, remove the rest** (the maintainer's rule for `blackplot` and
+  `whiteplot`, 2026-11-30, applied to all seven). Removing a declaration that never linked breaks no
+  program that built. `path::is_closed` and `is_filled` would have been one line each to define; they
+  were removed under the same rule, and can be added when something needs them.
+- **The check lives in `make test`**, not `make format`: it compiles, and `make test` is the gate that
+  already needs the compiler.
+- **Includes are added to the headers although `make_header` strips them** from `epix.h`: the headers
+  are also installed one by one and included directly by the library and the tests.
 
-## Options considered and what was decided
+## The wider search for declared-only functions
 
-Decided by William Emerison Six <billsix@gmail.com>, 2026-11-30; each item lists every option that was on the table.
+The review matched declarations to definitions by name. To catch an undefined overload of a defined
+name, `tasks/adhoc/headers-self-contained-and-remove-declared-only-functions/declared_not_defined.py`
+(removed with this task's archive commit) scanned every header for declarations without a body and
+compared each one's qualified name and parameter count with `nm -C --defined-only build/libepix.a`. It
+printed 56 lines; 55 were not functions (constants and vectors written with constructor syntax, and
+members that are pointers to functions) and one was `rect(const P&, const P&, bool)`. Its limit: two
+overloads with the same number of parameters and different types look the same to it.
 
-1. **`blackplot` and `whiteplot`, declared and never defined:**
-   - (a) Remove the declarations, unless the manual documents them (check `doc/` first; if it does, define
-     them). **Chosen.**
-   - (b) Define them regardless. Rejected.
+## Verification
+
+- `tools/check_headers.sh`: 87 of 87 headers compile alone and have a guard.
+- `make_header` with `Sline.h` moved away exits 1 and names it; run twice it writes identical files.
+- `make test` passed (79/79 ports, 62 regression checks, the stub current, 87 headers, 80/80 notebooks in
+  one process); `make sanitize` passed (109/109 under each sanitizer); `make format` was green and the
+  header check passed again after it.
+- No figure output changed: the port sweep compares every ported sample, and nothing in this task
+  changes generated code.

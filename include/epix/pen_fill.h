@@ -1,5 +1,5 @@
 /*
- * pen_fill.cc -- ePiX::pen_fill class, for filled screen elements
+ * pen_fill.h -- ePiX::pen_fill class, for filled screen elements
  *
  * This file is part of ePiX, a C++ library for creating high-quality
  * figures in LaTeX
@@ -43,6 +43,7 @@
 #include "Color.h"
 #include "path_style.h"
 #include "tile.h"
+#include "pen_data.h"
 
 namespace ePiX {
 

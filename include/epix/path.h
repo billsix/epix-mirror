@@ -99,9 +99,6 @@ class path {
   // concatenate, reversing second sequence
   path& operator-=(const path&);
 
-  bool is_closed() const;
-  bool is_filled() const;
-
   // set attributes
   path& close();
   path& fill(const bool arg = true);

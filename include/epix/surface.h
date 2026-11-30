@@ -31,6 +31,9 @@
  * along with ePiX; if not, write to the Free Software Foundation, Inc.,
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
+#ifndef EPIX_SURFACE
+#define EPIX_SURFACE
+
 #include <list>
 
 #include "triples.h"
@@ -181,3 +184,5 @@ void surface_rev(double f(double), double g(double), const domain& R,
                  P color(double, double), const frame& coords = frame(),
                  int cull = 0);
 }  // end of namespace ePiX
+
+#endif /* EPIX_SURFACE */

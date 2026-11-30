@@ -32,6 +32,9 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
+#ifndef EPIX_FACET
+#define EPIX_FACET
+
 #include "triples.h"
 #include "frame.h"
 
@@ -90,3 +93,5 @@ class by_distance {
   bool operator()(const facet&, const facet&);
 };
 }  // namespace ePiX
+
+#endif /* EPIX_FACET */

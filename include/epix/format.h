@@ -30,26 +30,16 @@
  */
 
 /*
- * This file defines ePiX's output interface. The fmt_template
- * files contain skeleton code for a new format. The command
- *
- *   for suff in cc h; do
- *       sed 's/fmt/foo/g' fmt_template.$suff > foo.$suff
- *   done
- *
- * (or manual search-and-replace) creates "blank" files containing
- * declarations and pseudocode. (The include guards should also be
- * changed.) Please consult pst.cc and eepic.cc for complete examples.
+ * This file defines ePiX's output interface. To add a format, derive a
+ * class from format; pst.cc, eepic.cc and tikz.cc are complete examples.
  *
  * The pure virtual functions in this file *must* be implemented by
  * derived classes. They are signified by the keyword "virtual" and
- * the definition "= 0" after their declaration. They are also found
- * in the skeleton class mentioned above.
+ * the definition "= 0" after their declaration.
  *
- * The seven ordinary virtual functions (the destructor, pic_header and
- * pic_footer, and four low-level functions for printing a palette, pair,
- * Color, or length) _may_ be overridden by derived classes, but will
- * not be (unless the format has unusual conventions).
+ * The other virtual functions have a default implementation and _may_ be
+ * overridden by derived classes, but need not be (unless the format has
+ * unusual conventions).
  *
  * No other functions should be re-implemented by derived classes.
  */

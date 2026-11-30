@@ -405,6 +405,17 @@ void zero_counts() {
         "a fractal of depth 0 is the segment between its ends");
 }
 
+// axis::dec() selects decimal labels again after another form was chosen.
+void axis_dec() {
+  const std::string labels{eepic_of([] {
+    ePiX::axis halves{ePiX::P(0, 0.5), ePiX::P(1, 0.5), 2, ePiX::P(0, 0),
+                      ePiX::epix_label_posn::c};
+    halves.frac().dec().draw_labels();
+  })};
+  check(count_of(labels, "$0.5$") == 1, "the middle label reads 0.5");
+  check(count_of(labels, "frac") == 0, "and no label is a fraction");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -432,6 +443,7 @@ const Case kCases[]{
     {"deprecated_globals", deprecated_globals},
     {"default_color", default_color},
     {"zero_counts", zero_counts},
+    {"axis_dec", axis_dec},
 };
 
 }  // namespace

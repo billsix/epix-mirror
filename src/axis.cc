@@ -116,6 +116,11 @@ axis::axis(const P& tail, const P& head, unsigned int n, const P& offset,
     epix_warning("Degenerate coordinate axis");
 }
 
+axis& axis::dec() {
+  m_rep = __epix_coord_as_double;
+  return *this;
+}
+
 axis& axis::frac() {
   m_rep = __epix_coord_as_frac;
   return *this;

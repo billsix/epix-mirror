@@ -54,7 +54,6 @@ class arrow_data {
   arrow_data(const std::vector<P>&, const P& base, const P& tip,
              double scale = 1);
 
-  arrow_data& clip();
   arrow_data& clip_to(const halfspace&);
 
   void photo(screen&, const Camera&, const pen_data&, const pen_data&) const;

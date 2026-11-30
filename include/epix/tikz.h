@@ -36,6 +36,9 @@
 #include <string>
 
 #include "edge_data.h"
+#include "format.h"
+#include "Color.h"
+#include "length.h"
 
 namespace ePiX {
 

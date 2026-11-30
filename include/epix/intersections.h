@@ -34,6 +34,8 @@
 #ifndef EPIX_INTERSECTIONS
 #define EPIX_INTERSECTIONS
 
+#include "triples.h"
+
 namespace ePiX {
 
 class Circle;

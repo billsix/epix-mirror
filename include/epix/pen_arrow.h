@@ -1,5 +1,5 @@
 /*
- * pen_arrow.cc -- ePiX::pen_arrow class
+ * pen_arrow.h -- ePiX::pen_arrow class
  *
  * This file is part of ePiX, a C++ library for creating high-quality
  * figures in LaTeX
@@ -42,6 +42,7 @@
 #include "path_style.h"
 #include "pen_data.h"
 #include "tile.h"
+#include "arrow_style.h"
 
 namespace ePiX {
 

@@ -1,5 +1,5 @@
 /*
- * mask_diamond.h -- ePiX:: rectangular screen_mask for cropping
+ * mask_diamond.h -- ePiX:: diamond-shaped screen_mask for cropping
  *
  * This file is part of ePiX, a C++ library for creating high-quality
  * figures in LaTeX

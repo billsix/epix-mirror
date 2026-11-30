@@ -45,7 +45,7 @@ class Cyan_Layer : public Color_Base {
   Cyan_Layer& filter(const Color_Base&) override;
 
   std::unique_ptr<Color_Base> clone() const override;
-  RGB_Densities to_rgb() const override;  // returns RGB(0,1,1)
+  RGB_Densities to_rgb() const override;  // RGB(1-d,1,1), d the density
 
   std::string model() const override;
   std::string name() const override;
@@ -68,7 +68,7 @@ class Magenta_Layer : public Color_Base {
   Magenta_Layer& filter(const Color_Base&) override;
 
   std::unique_ptr<Color_Base> clone() const override;
-  RGB_Densities to_rgb() const override;  // returns RGB(0,1,1)
+  RGB_Densities to_rgb() const override;  // RGB(1,1-d,1), d the density
 
   std::string model() const override;
   std::string name() const override;
@@ -91,7 +91,7 @@ class Yellow_Layer : public Color_Base {
   Yellow_Layer& filter(const Color_Base&) override;
 
   std::unique_ptr<Color_Base> clone() const override;
-  RGB_Densities to_rgb() const override;  // returns RGB(0,1,1)
+  RGB_Densities to_rgb() const override;  // RGB(1,1,1-d), d the density
 
   std::string model() const override;
   std::string name() const override;
@@ -114,7 +114,7 @@ class Black_Layer : public Color_Base {
   Black_Layer& filter(const Color_Base&) override;
 
   std::unique_ptr<Color_Base> clone() const override;
-  RGB_Densities to_rgb() const override;  // returns RGB(0,1,1)
+  RGB_Densities to_rgb() const override;  // RGB(1-d,1-d,1-d), d the density
 
   std::string model() const override;
   std::string name() const override;

@@ -34,10 +34,13 @@
 #ifndef EPIX_DATA_FILE
 #define EPIX_DATA_FILE
 
+#include <string>
 #include <vector>
 #include <list>
 
 #include "enums.h"
+#include "triples.h"
+#include "functions.h"
 
 namespace ePiX {
 
