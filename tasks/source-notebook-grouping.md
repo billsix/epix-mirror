@@ -1,11 +1,26 @@
 # Task: Evaluate grouping the notebooks + source figures into a folder structure
 
-**Status:** proposed — **DEFERRED until the port is complete.** Analyze + propose a
-grouping first; reorganize only on the maintainer's go-ahead.
-**Priority:** 8
+**Status:** proposed — needs go-ahead. Analyze and propose a grouping first; reorganize only on the
+maintainer's go-ahead. (It was deferred until the port was complete; the port is done, 79 of 81.)
+**Priority:** 5
 **Difficulty:** 3
-**Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>)
+**Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>); refreshed 2026-11-30
+**Source:** tasks/review/2026/11/30/repo-review.md §9.3, §9.4 F17
 **Owner:** the maintainer (via the agent)
+
+## BLUF
+
+Propose a folder grouping for the 81 notebooks and the 86 sample files, and apply it once the maintainer
+agrees. Done = a written proposal, and after the go-ahead the files moved with every path that names
+them updated and the port sweep passing.
+
+## Context
+
+- The priority rose on 2026-11-30: `tasks/notebooks-explained-examples.md` will write explanations into
+  every notebook, and the grouping sets the order they are read in, so this should be decided first.
+- The sweep's runner and port list (`tasks/verification-same-libepix-saved-port-sweep-and-make-test.md`)
+  derive names from the tree; a move must keep notebook and sample names paired.
+- The set is stable: 79 ports, plus `build` and `hello`; `histogram` has no port.
 
 ## Goal
 
@@ -18,8 +33,7 @@ proposed grouping; on confirmation, apply it.
 ## Why deferred
 
 Reorganizing mid-port would churn the paths the active loop depends on
-(`verify_ports.py`, `make notebooks`) for no immediate benefit. Do it once the set
-is stable (81/81), as a single deliberate pass.
+(`verify_ports.py`, `make notebooks`) for no immediate benefit. The set is stable now (79 of 81 ported), so it can be done as a single deliberate pass.
 
 ## Key tension to settle FIRST: `samples/` is an upstream mirror
 
@@ -67,7 +81,8 @@ Cross-reference `samples/README`'s existing per-sample annotations.
 
 ## Relationship to other tasks
 
-- Deferred behind `python-bindings-and-notebooks.md` (81/81).
+- It was deferred behind the bindings task, now archived at
+  `tasks/archive/2026/06/11/python-bindings-and-notebooks.md`.
 - There was a prior **`normalize-repo-structure.md`** (referenced in the bindings
   task — it set up the `include/epix/` layout; likely archived). Check it for
   precedent/intent before proposing demo-dir changes.

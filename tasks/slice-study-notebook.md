@@ -5,8 +5,21 @@ below answered). Investigation/demo-survey can proceed; the notebook itself wait
 for confirmation.
 **Priority:** 6
 **Difficulty:** 4
-**Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>)
+**Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>); refreshed 2026-11-30
+**Source:** tasks/review/2026/11/30/repo-review.md §9.3, §9.4 F17
 **Owner:** the maintainer (via the agent)
+
+## BLUF
+
+A new notebook, not a port: a surface cut by planes of constant x and y, with a 2D inset plotting the
+cuts. Done = the notebook renders in the container and reads as an explained example in the style
+`tasks/notebooks-explained-examples.md` sets.
+
+## Context
+
+- The code sketches below predate the Pythonic rename of the binding (CapWords types, snake_case
+  functions, keyword arguments): read `python/epix/_epix.pyi` for the current names before copying one.
+- All the notebooks this task cites as models exist, `dataplot.py` included.
 
 ## Goal
 
@@ -86,7 +99,7 @@ independently-framed plot inside the main figure:
   2-D plot).
 - **`layout.py` / `layout2.py` / `wheel.py`** — general multi-panel composition via
   `screen` + `activate`/`inset`/`deactivate`.
-- **`dataplot.py`** (not yet ported) — superimposes a `screen raw` via
+- **`dataplot.py`** — superimposes a `screen raw` via
   `activate`/`inset`.
 
 ### Synthesis (the recipe the new notebook will follow)

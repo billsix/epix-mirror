@@ -1,11 +1,28 @@
-# Task: Distro packaging — Debian, Fedora 44, Gentoo ebuild
+# Task: Distro packaging — Debian, Fedora, Gentoo ebuild
 
-**Status:** proposed — **DEFERRED until the port is complete.** Draft the files,
-build-test where feasible, then the maintainer verifies actual installs.
+**Status:** proposed — needs go-ahead. Draft the files, build-test where feasible, then the maintainer
+verifies actual installs. (It was deferred until the Python port was complete; the port is done, 79 of 81
+samples, per `CLAUDE.md`.)
 **Priority:** 8
 **Difficulty:** 6
-**Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>)
+**Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>); refreshed 2026-11-30
+**Source:** tasks/review/2026/11/30/repo-review.md §9.3, §9.4 F17
 **Owner:** the maintainer (via the agent)
+
+## BLUF
+
+Write the packaging files that build and install ePiX on Debian, Fedora and Gentoo. Done = each builds a
+package in a clean container and the maintainer has verified an install.
+
+## Context
+
+- The container base is Fedora 45 (`Dockerfile`), and the package lists are in
+  `entrypoint/01-install-base.sh` and `entrypoint/02-install-render.sh`: start the `.spec` from those.
+- `tasks/meson-python-option.md` decides how the Python layer is built by Meson, which a package of the
+  bindings needs; package the C++ library and scripts first if that task has not run.
+- Under the fork policy (`CLAUDE.md`, "Conventions for working here") the packaged version is this
+  fork's, which now differs from upstream 1.2.22 in output (arrowheads, and each fix of
+  `tasks/fix-upstream-correctness-bugs.md`): decide the version string before packaging.
 
 ## Goal
 
@@ -13,7 +30,7 @@ After porting is complete, create the packaging files to build/install ePiX on:
 
 - **Debian** — a `debian/` dir (`control`, `rules`, `changelog`, `copyright`,
   `compat`/source-format, install lists, maybe `watch`).
-- **Fedora 44** — an RPM `epix.spec` (the maintainer's host is Fedora 44).
+- **Fedora** — an RPM `epix.spec` (the container base is Fedora 45).
 - **Gentoo** — an `epix-<ver>.ebuild`.
 
 ## Why deferred
@@ -44,8 +61,8 @@ wrapper scripts **compile the user's `.xp` figure on the fly**:
 - **bash** (the wrapper scripts), **TeX/LaTeX** (texlive: `latex`, `eepic`,
   `dvips`, `pstricks`, `pgf`), **ghostscript** (`ps2epsi`/`ps2eps`/`ps2pdf`),
   **ImageMagick** (`convert`, for `flix` png/mng/gif).
-- Map to each distro's package names. **The `Dockerfile` already enumerates the
-  exact Fedora 44 build+runtime set** — reuse it as the authoritative starting
+- Map to each distro's package names. **`entrypoint/01-install-base.sh` and `02-install-render.sh` already enumerate the
+  exact Fedora build+runtime set** — reuse it as the authoritative starting
   point for the `.spec`, and translate to Debian (`g++`, `texlive-*`,
   `ghostscript`, `imagemagick`) and Gentoo (`sys-devel/gcc`, `app-text/texlive`,
   `app-text/ghostscript-gpl`, `media-gfx/imagemagick`).

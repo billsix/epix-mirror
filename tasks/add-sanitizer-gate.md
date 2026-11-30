@@ -1,9 +1,33 @@
 # Add an ASan + UBSan(trap) build gate to the image
 
 **Status:** proposed — needs go-ahead
-**Priority:** 5
+**Priority:** 4
 **Difficulty:** 4
-**Created:** 2026-06-16
+**Created:** 2026-06-16 (William Emerison Six <billsix@gmail.com>); premises corrected 2026-11-30
+**Source:** tasks/review/2026/11/30/repo-review.md §9.2, §9.6 F9
+**Part of:** `tasks/apply-cpp-coding-standard.md` (step 2; run before `tasks/fix-leaks-and-move-ownership-to-unique-ptr.md`)
+
+## BLUF
+
+Build libepix and the sample corpus under AddressSanitizer and UndefinedBehaviorSanitizer (trap mode) as a
+gate, so memory errors and undefined behaviour fail a build instead of being noticed by chance. Done = the
+"Acceptance" section below holds, and the gate runs before the ownership migration starts.
+
+## Context
+
+- The deep review of 2026-11-30 found, by reading, leaks on every figure (`src/screen_data.cc`,
+  `src/picture_data.cc:109`), a constructor that takes a pointer from a temporary (`src/Color.cc:57`) and
+  several signed/unsigned and out-of-range cases (record §4.1, §4.2). Expect this gate to fail on some of
+  them at first; fixing those is `tasks/fix-upstream-correctness-bugs.md` and
+  `tasks/fix-leaks-and-move-ownership-to-unique-ptr.md`, so the gate may need an allow-list that those
+  tasks empty.
+- Facts that changed since this task was written, applied in the text below: every sample runs as a C++
+  oracle except `histogram` (the `.flx` that were broken are fixed, and `build-aux/verify_ports.py` has no
+  exclusion list); `reset_state()` is public; the dev-only ASan tooling is kept pending this task
+  (`CLAUDE.md`, "Sanitizer tooling"); `samples/std_F.xp` needs its sibling `samples/std_F.cc` compiled
+  with it.
+- The gate should link the same libepix the rest of verification uses
+  (`tasks/verification-same-libepix-saved-port-sweep-and-make-test.md`).
 
 ## Goal
 
@@ -12,7 +36,7 @@ Gate the container image build on an **AddressSanitizer (ASan)** + **UndefinedBe
 both sanitizers and **fails the image on any memory error or undefined
 behavior**. This makes the bug class that ASan already caught here once
 (`screen::screen()` left its pimpl `m_screen` uninitialized — latent UB,
-found via ASan; see `CLAUDE.md` "A libepix bug fixed here") a build-breaker
+found via ASan; see `CLAUDE.md` "libepix bugs fixed here") a build-breaker
 going forward, not a thing someone happens to notice.
 
 This is the eePiX analogue of the gate the sibling **spimulator** project just
@@ -21,7 +45,7 @@ what ASan/UBSan are, why UB is dangerous even when the program "works," why
 **trap mode is the reliable gate** (diagnostic UBSan *under-reports*), and how
 the gate was wired into `Dockerfile`/`Makefile` behind a `RUN_SANITIZERS`
 build-arg:
-`/billopt/spimulator/tasks/archive/2026/06/16/ubsan-sweep.md`
+github.com/billsix/spimulator, `tasks/archive/2026/06/16/ubsan-sweep.md`
 (+ search `RUN_SANITIZERS` in spimulator's `Dockerfile`/`Makefile` for the
 exact wiring this should mirror).
 
@@ -49,8 +73,8 @@ suite:
    `build-aux/asan_smoke.cc`): one hand-written `main()` that deliberately
    touches the whole bound-API surface, built `-Db_sanitize=address` and run.
    This *already is* a single-binary ASan gate — it's just (a) ASan-only, (b)
-   not UBSan, (c) not wired into the image build, and (d) **marked for removal**
-   when the bindings task closes (`CLAUDE.md` cleanup checklist).
+   not UBSan, (c) not wired into the image build, and (d) dev-only, **kept pending this task**
+    (`CLAUDE.md`, "Sanitizer tooling").
 
 **Recommendation — gate on the samples corpus, not (only) the smoke.** Building
 each `samples/*.xp` (and `doc/*.xp`) under sanitizers and running it gives far
@@ -151,9 +175,9 @@ Notes:
   linking the *sanitized* `libepix.a` instead of the installed one. Consider
   factoring a tiny driver script (`entrypoint/sanitizer_gate.sh`) that loops the
   corpus, rather than open-coding a long `RUN` in the Dockerfile.
-- The **three `.flx` broken upstream** and the `histogram` sample that can't even
-  compile/run as a C++ oracle (see `CLAUDE.md`) must be **excluded** from the
-  loop, exactly as they're excluded from the port verification — otherwise the
+- The `histogram` sample, which needs a data file the repository does not ship,
+  must be **excluded** from the loop, and `std_F.xp` must be compiled together
+  with `samples/std_F.cc` — otherwise the
   gate fails on pre-existing non-sanitizer breakage. Enumerate the runnable set
   the same way the port does.
 - Run **UBSan-trap as the authoritative pass/fail gate** (no runtime to link in
@@ -163,9 +187,8 @@ Notes:
 
 ## ASan leak note (LSan default-off)
 
-libepix accumulates global state with **no public reset** (the color palette
-`picture_data::m_palette`, etc. — see `CLAUDE.md` "Animations must `fork()` per
-frame") and the `.xp` programs exit without tearing it down, so LeakSanitizer
+libepix accumulates global state (the color palette `picture_data::m_palette`, etc.; `reset_state()` restores it
+between figures, see `CLAUDE.md`) and the `.xp` programs exit without tearing it down, so LeakSanitizer
 (bundled in ASan) will report **intentional exit-time leaks** that are not the
 corruption bugs we're gating on. `entrypoint/asan_check.sh` already sidesteps
 this with `ASAN_OPTIONS=detect_leaks=0`.
@@ -214,8 +237,8 @@ add clang; pick one and note it.
 ## Relationship to the existing DEV-ONLY ASan tooling
 
 `make asan` + `entrypoint/asan_check.sh` + `build-aux/asan_smoke.cc` + the
-`libasan` Dockerfile line are currently **marked for removal** when the bindings
-task closes (`CLAUDE.md`; the bindings task doc cleanup checklist). This gate
+`libasan` install line (`entrypoint/01-install-base.sh`) are dev-only and **kept
+pending this task** (`CLAUDE.md`, "Sanitizer tooling"). This gate
 **supersedes and generalizes** that tooling (ASan→ASan+UBSan, one curated
 `main()`→the whole samples corpus, dev-only→image gate). Decide explicitly:
 - **promote**: keep `libasan` (now permanent, not dev-only), retire/replace the
@@ -232,8 +255,8 @@ so it doesn't say "remove libasan" while the gate depends on it.
   sanitized `libepix.a` twice (UBSan-trap + ASan), compiles the runnable
   samples/doc corpus against each, runs them, and **fails the image** on any
   SIGILL (UB) or ASan abort. `make image RUN_SANITIZERS=0` skips it.
-- The corpus excludes the known-unrunnable demos (the 3 broken `.flx`,
-  `histogram`) the same way port verification does — the gate fails only on
+- The corpus excludes the one unrunnable demo (`histogram`) and handles
+  `std_F.xp`'s sibling source — the gate fails only on
   *sanitizer* findings, not pre-existing breakage.
 - LSan defaulted off (corruption-only gate); the rationale recorded here.
 - Any UB/memory site the first run surfaces is fixed smallest-diff-first
@@ -247,11 +270,11 @@ so it doesn't say "remove libasan" while the gate depends on it.
 
 ## References
 
-- spimulator gate (template): `/billopt/spimulator/tasks/archive/2026/06/16/ubsan-sweep.md`
+- spimulator gate (template): github.com/billsix/spimulator, `tasks/archive/2026/06/16/ubsan-sweep.md`
   + `RUN_SANITIZERS` in spimulator's `Dockerfile`/`Makefile`.
 - epix verification method (the corpus + compile recipe this gate reuses):
   `tasks/reference/verification-and-container-method.md`, `build-aux/verify_ports.py`.
 - Existing dev ASan tooling: `entrypoint/asan_check.sh`, `build-aux/asan_smoke.cc`,
-  `make asan`, the `libasan` line in `Dockerfile` (all marked DEV-ONLY today).
+  `make asan`, the `libasan` line in `entrypoint/01-install-base.sh` (all marked DEV-ONLY today).
 - The libepix bug ASan already caught: `screen.h` `m_screen` initializer
-  (`CLAUDE.md`, "A libepix bug fixed here").
+  (`CLAUDE.md`, "libepix bugs fixed here").

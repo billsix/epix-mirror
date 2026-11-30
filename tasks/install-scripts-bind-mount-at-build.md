@@ -68,7 +68,6 @@ Makefile, script or workflow in the repo does. A script that is only *mentioned*
       Docker, check its first run after the change (Docker 29.9.3 built the plain mount form and
       keyed its cache on the script's content in the research).
 
-## Notes / decisions
-
-
 ## Open questions
+
+None.

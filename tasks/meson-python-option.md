@@ -4,8 +4,24 @@
 build-file changes wait for confirmation.)
 **Priority:** 7
 **Difficulty:** 5
-**Requested:** 2026-06-11 (William Emerison Six <billsix@gmail.com>)
+**Requested:** 2026-06-11 (William Emerison Six <billsix@gmail.com>); refreshed 2026-11-30
+**Source:** tasks/review/2026/11/30/repo-review.md §9.3, §9.4, §4.4.2 F17
 **Owner:** the maintainer (via the agent)
+
+## BLUF
+
+Build the Python extension and install the `epix` package from Meson, behind an option that is off by
+default. Done = `meson setup -Dpython=enabled` builds and installs an importable package, the default
+build is unchanged, and the container's `entrypoint/build_py.sh` either uses it or is retired.
+
+## Context
+
+- Today the extension is compiled by `entrypoint/build_py.sh` and the package is installed editable from
+  the tree; a non-editable install ships no extension
+  (`tasks/python-surface-render-errors-and-installable-package.md`). This task is the proper fix for that.
+- The package has two files the sketch below must install as well: `python/epix/py.typed` and
+  `python/epix/_epix.pyi`.
+- `tasks/distro-packaging.md` needs this to package the bindings.
 
 ## Goal
 
@@ -64,7 +80,8 @@ py.extension_module('_epix',
 )
 
 py.install_sources(
-  ['python/epix/__init__.py', 'python/epix/figure.py', 'python/epix/render.py'],
+  ['python/epix/__init__.py', 'python/epix/figure.py', 'python/epix/render.py',
+   'python/epix/py.typed', 'python/epix/_epix.pyi'],
   subdir: 'epix',
 )
 ```

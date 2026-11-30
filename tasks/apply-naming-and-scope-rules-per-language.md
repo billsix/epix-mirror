@@ -2,7 +2,7 @@
 
 **Status:** proposed — needs go-ahead
 **Priority:** 7 (a readability sweep with no deadline)
-**Difficulty:** 7 (190 tracked files in the languages below; the judgment is in which leads to leave alone)
+**Difficulty:** 3 (re-rated 2026-11-30: upstream `src/` and `include/` are out of scope, see "Scope in this repository")
 **Created:** 2026-11-25 (William Emerison Six <billsix@gmail.com>: "make a task in all of my repos for my projects in /mnt/sda1 to apply them, per language", and the same day "make a task for all of them, but only start work on hanoi and spimulator").
 **Source:** github.com/billsix/towersofhanoi `tasks/apply-naming-and-scope-rules-per-language-across-repositories.md` (the fleet task that wrote this one).
 
@@ -31,6 +31,19 @@ Five naming and scope rules are written for every language in the shared coding 
 **The survey tool.** `python3 ~/.claude/reference/survey_names_and_scope.py [--language rust] [--exclude REGEX]` (canonical in github.com/billsix/runClaudeInContainer `tasks/reference/`; Crush: `~/.config/crush/reference/`) lists functions named exactly twice and locals named exactly twice inside their function, for Rust, C++, C, Haskell, bash and JavaScript. Its counts are textual: a callback passed by name, a trait method and a name repeated in a comment are miscounted, so read every lead. For Python, `python3 ~/.claude/reference/nest_one_caller.py --dry-run FILE ...` lists the one-caller helpers and why it would skip each.
 
 **The `entrypoint/*.sh` scripts are done** (2026-11-26, in the fleet-wide pass recorded in github.com/billsix/runClaudeInContainer `tasks/archive/2026/11/26/survey-entrypoint-template-scripts-naming-and-scope.md`): one change: in `entrypoint/build_py.sh` the single-use `NBSRC` was inlined into the `g++` command. This task keeps the repository's other shell scripts.
+
+## Scope in this repository (William Emerison Six <billsix@gmail.com>, 2026-11-30)
+
+The deep review (`tasks/review/2026/11/30/repo-review.md` §9.1, §9.4, F17) and the fork policy in `CLAUDE.md` settle the first plan step:
+
+- **In scope, the maintainer's own code:** `python/epix/_epix.cc` (the one C++ file written here),
+  `python/epix/*.py`, `notebooks/*.py`, `build-aux/verify_ports.py`, `tools/*.py`, and the bash in
+  `build-aux/`, `tools/` and `scripts/` that was written here (5 files; `entrypoint/` is done).
+- **Out of scope:** `src/` and `include/epix/`, which are upstream's. Renaming locals and nesting helpers
+  there is style alone, which the fork policy says is not a reason to change upstream code. The table
+  above counts the 87 headers under "C"; they are C++ headers, and they are out of scope either way.
+  `samples/` and `doc/` are upstream's examples.
+- With that scope the task is small: re-rate it Priority 7, Difficulty 3.
 
 ## Plan
 
