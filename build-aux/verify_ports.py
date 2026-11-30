@@ -80,8 +80,11 @@ def run_notebook(name: str) -> Any:
         RuntimeError: the notebook bound neither `fig` nor `anim`.
     """
     namespace: dict[str, Any] = {}
-    source: str = (NOTEBOOKS / f"{name}.py").read_text()
-    exec(compile(source, f"{name}.py", "exec"), namespace)  # noqa: S102
+    # the notebook's source, compiled under its own file name for tracebacks
+    exec(  # noqa: S102
+        compile((NOTEBOOKS / f"{name}.py").read_text(), f"{name}.py", "exec"),
+        namespace,
+    )
     result: Any = namespace.get("fig") or namespace.get("anim")
     if result is None:
         raise RuntimeError("notebook defined neither `fig` nor `anim`")

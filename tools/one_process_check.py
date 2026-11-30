@@ -119,8 +119,8 @@ def main() -> int:
                 )
             failures: int = 0
             for name in names:
-                together: str = SEPARATOR.join(eepics(name))
-                ok: bool = together == alone[name]
+                # drawn here, after every notebook before it, against drawn alone
+                ok: bool = SEPARATOR.join(eepics(name)) == alone[name]
                 failures += 0 if ok else 1
                 print(f"{name}: {'PASS' if ok else 'FAIL'}", flush=True)
             print(f"{len(names) - failures}/{len(names)} identical in one process")

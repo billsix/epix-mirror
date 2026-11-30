@@ -1,58 +1,57 @@
 # Apply the naming and scope rules, per language (C++, C, bash)
 
-**Status:** proposed — needs go-ahead
-**Priority:** 7 (a readability sweep with no deadline)
-**Difficulty:** 3 (re-rated 2026-11-30: upstream `src/` and `include/` are out of scope, see "Scope in this repository")
-**Created:** 2026-11-25 (William Emerison Six <billsix@gmail.com>: "make a task in all of my repos for my projects in /mnt/sda1 to apply them, per language", and the same day "make a task for all of them, but only start work on hanoi and spimulator").
+**Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+**Created:** 2026-11-25 (William Emerison Six <billsix@gmail.com>)
 **Source:** github.com/billsix/towersofhanoi `tasks/apply-naming-and-scope-rules-per-language-across-repositories.md` (the fleet task that wrote this one).
 
-## BLUF
+## What was asked
 
-Five naming and scope rules are written for every language in the shared coding standards. This task applies them to the code in github.com/billsix/epix-mirror that the maintainer wrote: survey for leads, apply by discretion, record what was left alone and why, and pass the repository's own gate. Done means each language in the table has been surveyed and either changed or recorded as left alone, with the gate green.
+Apply the five naming and scope rules of the shared coding standards (inline a binding used once; two
+uses do not automatically earn a name; declare at the point of use; nest a one-caller helper; shadow
+deliberately when nesting) to the code in this repository that the maintainer wrote: survey for leads,
+apply by discretion, record what was left alone and why, and pass the gate.
 
-## Context
+## Scope
 
-**The five rules:** inline a binding used once (a comment above the expression names it); a binding used twice does not automatically earn a name; declare a name at the point of use; nest a helper with one caller inside that caller, where the language has a nested function; shadow deliberately when nesting, where the language allows it. Each language's standard says how the rule reads there and which bindings must stay.
+Settled 2026-11-30 by the fork policy and the deep review: **in scope** is the code written here,
+`python/epix/_epix.cc`, `tests/regressions.cc`, `build-aux/asan_smoke.cc`, `python/epix/*.py`,
+`notebooks/*.py`, `build-aux/verify_ports.py`, `tools/*.py`, and the bash in `build-aux/` and `tools/`.
+**Out of scope** are `src/` and `include/epix/` (upstream's; renaming locals there is style alone),
+`samples/` and `doc/` (upstream's examples), and `scripts/` (upstream's driver templates). The
+`entrypoint/*.sh` scripts were done on 2026-11-26 in the fleet-wide pass (github.com/billsix/runClaudeInContainer
+`tasks/archive/2026/11/26/survey-entrypoint-template-scripts-naming-and-scope.md`).
 
-**Languages here** (tracked files, counted 2026-11-25 with `git ls-files`; paths matching `elpa/|/imgui/|doctest/|vendor|third_party|node_modules|^builddir/` left out; a `.h` file counts as C even in a C++ tree):
+## What was done
 
-| Language | Files | Where (top-level directory, files) | Section in github.com/billsix/runClaudeInContainer `tasks/reference/` | What differs from Python |
-|---|---|---|---|---|
-| C++ | 83 | `src` 78, `samples` 2, `build-aux` 1, `doc` 1, `python` 1 | `cpp-coding-standard.md`, "Locals and helpers" | a one-caller helper stays a named function directly above its caller, never a lambda; no shadowing |
-| C | 90 | `include` 87, `samples` 2, `doc` 1 | `c-coding-standard.md`, "Locals and helpers" | a one-caller helper is `static`, directly above its caller; no shadowing (`-Wshadow`) |
-| bash | 17 | `entrypoint` 12, `build-aux` 2, `tools` 2, `scripts` 1 | `shell-and-gate-scripts.md`, "Names and scope in bash" | rule 4 does not apply (functions are global); `local` at the point of use |
+Two bindings were inlined, each with a comment that keeps the name's information:
 
-**Read first:** this repository's `CLAUDE.md` if it has one (its gate, its vendored and generated trees, whose code each tree is), then the standard's section for each language above.
+- `build-aux/verify_ports.py`, `run_notebook`: `source`, read once by `compile`.
+- `tools/one_process_check.py`: `together`, read once in the comparison on the next line.
 
-**Whose code.** The cross-project rule is to sweep code the maintainer wrote and to leave another author's code alone: book examples, a game's original source, a vendored library and generated files are out of scope even when tracked. The first plan step settles this per tree.
+## What the surveys reported and why the rest stays
 
-**The pattern to copy** is the Python batch of 2026-11-25, github.com/billsix/towersofhanoi `tasks/archive/2026/11/25/apply-2026-11-06-naming-and-scope-rules.md`: it surveyed first, applied by discretion, left GUI and GL construction blocks and tests alone, kept helpers that a test imports or that name a step of a teaching method, and recorded each group it left with the reason.
+- **C++** (`survey_names_and_scope.py --language c++`, 3 files, 160 scopes): 120 of its 125 lines are
+  the binding's `g_fn = f; ...; g_fn = nb::callable();` pairs, which are a global slot set and cleared
+  around a call, not a local. Kept: `double r = ...` between the two (a value computed before the slot
+  is cleared); the test inputs of `tests/regressions.cc` and `build-aux/asan_smoke.cc`; the one-caller
+  functions `tramp_d2`, `add_c`, `color2`, `diagonal_point` and `constant_field`, which are callbacks
+  passed by name. **Tried and reverted:** inlining `sig` and `params` in `callable_takes_two` does not
+  compile (`nb::len` is ambiguous for the attribute accessor the chained call yields); the named
+  `nb::object` is what converts it.
+- **bash** (`--language bash`, `entrypoint/` excluded): three leads. `started=$SECONDS` in
+  `tools/test.sh` is read after the value it copies has moved on; `srcdir="$1"` in
+  `build-aux/build_manual.sh` names a positional parameter; `scripts/epix-lib.sh` is upstream's.
+- **Python** (`nest_one_caller.py --dry-run`, and a count of locals bound once and read once): the tool
+  would nest `run_notebook` and `compile_oracle` of `verify_ports.py` into `main`; each is called from
+  two functions inside `main`, so each has two callers and stays at module level. The other single-use
+  locals are loop and `with` targets, unpacked pairs, a value read after its file is closed (`data` in
+  `render.py`), and names that say what a number is (`box_width`, `box_height`, `ported`, `built`).
+- **The notebooks** got no change: they are ports that keep the C++ sample's names so a reader can line
+  the two up, and the survey tool nests nothing in them.
 
-**The survey tool.** `python3 ~/.claude/reference/survey_names_and_scope.py [--language rust] [--exclude REGEX]` (canonical in github.com/billsix/runClaudeInContainer `tasks/reference/`; Crush: `~/.config/crush/reference/`) lists functions named exactly twice and locals named exactly twice inside their function, for Rust, C++, C, Haskell, bash and JavaScript. Its counts are textual: a callback passed by name, a trait method and a name repeated in a comment are miscounted, so read every lead. For Python, `python3 ~/.claude/reference/nest_one_caller.py --dry-run FILE ...` lists the one-caller helpers and why it would skip each.
+## Verification
 
-**The `entrypoint/*.sh` scripts are done** (2026-11-26, in the fleet-wide pass recorded in github.com/billsix/runClaudeInContainer `tasks/archive/2026/11/26/survey-entrypoint-template-scripts-naming-and-scope.md`): one change: in `entrypoint/build_py.sh` the single-use `NBSRC` was inlined into the `g++` command. This task keeps the repository's other shell scripts.
-
-## Scope in this repository (William Emerison Six <billsix@gmail.com>, 2026-11-30)
-
-The deep review (`tasks/review/2026/11/30/repo-review.md` §9.1, §9.4, F17) and the fork policy in `CLAUDE.md` settle the first plan step:
-
-- **In scope, the maintainer's own code:** `python/epix/_epix.cc` (the one C++ file written here),
-  `python/epix/*.py`, `notebooks/*.py`, `build-aux/verify_ports.py`, `tools/*.py`, and the bash in
-  `build-aux/`, `tools/` and `scripts/` that was written here (5 files; `entrypoint/` is done).
-- **Out of scope:** `src/` and `include/epix/`, which are upstream's. Renaming locals and nesting helpers
-  there is style alone, which the fork policy says is not a reason to change upstream code. The table
-  above counts the 87 headers under "C"; they are C++ headers, and they are out of scope either way.
-  `samples/` and `doc/` are upstream's examples.
-- With that scope the task is small: re-rate it Priority 7, Difficulty 3.
-
-## Plan
-
-- [ ] Settle scope: list the trees that are the maintainer's own code, and write the excluded ones here with the reason.
-- [ ] Per language: run the survey, save its output under `tasks/adhoc/apply-naming-and-scope-rules-per-language/data/`, and read the leads.
-- [ ] Per language: apply the rules by discretion, one commit-sized unit per language, keeping the bindings the standard lists (guards and RAII objects, out-parameter targets, values read before their source changes, calls made for a side effect, test inputs and case tables, names that carry the lesson in teaching code).
-- [ ] Run the formatter on the changed files only, then the repository's gate (format, type-check or build, tests), and record the result.
-- [ ] Write the done-record: what changed, what was left alone and why, per language.
-
-## Open questions
-
-None recorded. Scope (the first plan step) is the executor's call under the whose-code rule; ask only if a tree's authorship is unclear.
+`make format`; `make test` (79/79 ports, 62 regression checks, the stub current, 86 headers, the type
+check, 81/81 notebooks in one process); `make sanitize` (109/109 under each sanitizer); `make format`
+again, unchanged. The survey outputs were under `tasks/adhoc/apply-naming-and-scope-rules-per-language/data/`
+and are removed with this task's archive commit.

@@ -1,0 +1,6 @@
+== bash: 7 files, 18 scopes
+-- functions named exactly twice (definition and one call)
+-- locals named exactly twice inside their function
+scripts/epix-lib.sh:140: TMP_PKGS=$(grep "%% usepackages " $1)
+build-aux/build_manual.sh:11: srcdir="$1"
+tools/test.sh:76: started=$SECONDS

@@ -1,0 +1,95 @@
+python/epix/__init__.py
+python/epix/figure.py
+  skip  figure.py: render -> figure: named in another file
+  skip  figure.py: fit_bounds -> figure_around: named in another file
+python/epix/render.py
+  skip  render.py: imagemagick -> _render_via_elaps: named in another file
+tools/one_process_check.py
+build-aux/verify_ports.py
+  skip  verify_ports.py: strip -> main: named in another file
+  nest  verify_ports.py: run_notebook -> main
+  skip  verify_ports.py: strip -> main: named in another file
+  nest  verify_ports.py: compile_oracle -> main
+  skip  verify_ports.py: strip -> main: named in another file
+notebooks/R_demo.py
+notebooks/S2_harmonics.py
+notebooks/artifacts.py
+notebooks/bowl.py
+notebooks/build.py
+notebooks/butterfly.py
+notebooks/calculus.py
+notebooks/clipping.py
+notebooks/color_sep.py
+notebooks/conic.py
+notebooks/contour.py
+notebooks/coord_tricks.py
+notebooks/cropplot.py
+notebooks/cube.py
+notebooks/cubic_cutaway.py
+notebooks/dataplot.py
+notebooks/decorate.py
+notebooks/demoivre.py
+notebooks/denom.py
+notebooks/densityplot.py
+notebooks/dipole.py
+notebooks/extract.py
+notebooks/geomsum.py
+notebooks/golden_rect.py
+notebooks/helicoid.py
+notebooks/hello.py
+notebooks/house.py
+notebooks/hyperboloid.py
+notebooks/inverse.py
+notebooks/koch.py
+notebooks/label_debug.py
+notebooks/layout.py
+notebooks/layout2.py
+notebooks/legend.py
+notebooks/levelset.py
+notebooks/levelset2.py
+notebooks/levelset3.py
+notebooks/lighting.py
+notebooks/line_debug.py
+notebooks/lissajous.py
+notebooks/log.py
+notebooks/log_grid_and_splines.py
+notebooks/lorenz.py
+notebooks/medians.py
+notebooks/minkowski.py
+notebooks/mirrorball.py
+notebooks/newton.py
+notebooks/objects.py
+notebooks/oscillator.py
+notebooks/parabola.py
+notebooks/pascal.py
+notebooks/pendulum.py
+notebooks/planes.py
+notebooks/plotting.py
+notebooks/plotting2.py
+notebooks/plotting3.py
+notebooks/polar.py
+notebooks/pole.py
+notebooks/polyhedra.py
+notebooks/riemann.py
+notebooks/saddle.py
+notebooks/semicirc.py
+notebooks/shadeplot.py
+notebooks/slopefield.py
+notebooks/sphere.py
+notebooks/spherical.py
+notebooks/sqrt.py
+notebooks/sqrt2.py
+notebooks/std_F.py
+notebooks/steiner.py
+notebooks/steiner2.py
+notebooks/stereo_proj.py
+notebooks/surface_shade.py
+notebooks/symmetries.py
+notebooks/tori.py
+notebooks/torus.py
+notebooks/trig.py
+notebooks/twisted_cubic.py
+notebooks/uppersum.py
+notebooks/vfield.py
+notebooks/weierstrass.py
+notebooks/wheel.py
