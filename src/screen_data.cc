@@ -84,40 +84,6 @@ screen_data::screen_data(const screen_data& scr)
   for (auto m_tile : scr.m_tiles) add_tile(m_tile);
 }
 
-// copy assignment
-screen_data& screen_data::operator=(const screen_data& scr) {
-  if (this != &scr) {
-    // copy scr's tiles before freeing ours
-    std::list<tile*> tmp;
-    for (auto m_tile : scr.m_tiles) add_tile(m_tile);
-
-    screen_mask* tmp_mask(scr.m_mask->clone());
-
-    pen_line* tmp_border(scr.m_border->clone());
-    pen_fill* tmp_backing(scr.m_backing->clone());
-
-    // okay, safe to muck with our data
-    m_bl = scr.m_bl;
-    m_tr = scr.m_tr;
-
-    delete m_mask;
-    m_mask = tmp_mask;
-
-    delete m_border;
-    m_border = tmp_border;
-
-    delete m_backing;
-    m_backing = tmp_backing;
-
-    for (auto p = m_tiles.begin(); p != m_tiles.end(); ++p) delete *p;
-
-    swap(m_tiles, tmp);
-
-    m_crop = scr.m_crop;
-  }
-  return *this;
-}  // end of copy assignment
-
 screen_data::~screen_data() {
   delete m_mask;
   delete m_border;
@@ -144,19 +110,22 @@ screen_data& screen_data::paste(const screen_data& child,
     if (!child.m_backing->is_empty()) {
       // child is const, so must copy tile
       pen_fill* temp(child.m_backing->clone());
-      add_tile(temp->map_by(af));
+      add_tile(temp->map_by(af));  // adds its own copy
+      delete temp;
     }
 
     // tiles
     for (auto m_tile : child.m_tiles) {
       tile* temp(m_tile->clone());
-      add_tile(temp->map_by(af));
+      add_tile(temp->map_by(af));  // adds its own copy
+      delete temp;
     }
 
     // border
     if (!child.m_border->is_empty()) {
       pen_line* temp(child.m_border->clone());
-      add_tile(temp->map_by(af));
+      add_tile(temp->map_by(af));  // adds its own copy
+      delete temp;
     }
   }
 
@@ -176,20 +145,22 @@ screen_data& screen_data::paste(const screen_data& child) {
     if (!child.m_backing->is_empty()) {
       // child is const, so must copy tile
       pen_fill* temp(child.m_backing->clone());
-
-      add_tile(temp->map_by(af));
+      add_tile(temp->map_by(af));  // adds its own copy
+      delete temp;
     }
 
     // tiles
     for (auto m_tile : child.m_tiles) {
       tile* temp(m_tile->clone());
-      add_tile(temp->map_by(af));
+      add_tile(temp->map_by(af));  // adds its own copy
+      delete temp;
     }
 
     // border
     if (!child.m_border->is_empty()) {
       pen_line* temp(child.m_border->clone());
-      add_tile(temp->map_by(af));
+      add_tile(temp->map_by(af));  // adds its own copy
+      delete temp;
     }
   }
 
@@ -200,6 +171,7 @@ screen_data& screen_data::clear() {
   delete m_border;
   m_border = new pen_line();
 
+  for (tile* owned : m_tiles) delete owned;
   m_tiles.clear();
 
   delete m_backing;
@@ -219,7 +191,10 @@ screen_data& screen_data::crop_to(const screen_mask& mask) {
   for (auto curr = m_tiles.begin(); curr != m_tiles.end(); ++curr) {
     (*curr)->crop_to(mask);
 
-    if (!(*curr)->is_empty()) visibles.push_back(*curr);
+    if (!(*curr)->is_empty())
+      visibles.push_back(*curr);
+    else
+      delete *curr;  // cropped away entirely
   }
 
   swap(m_tiles, visibles);
@@ -308,14 +283,20 @@ void screen_data::add_tile(const tile& T) {
   tile* tmp(T.clone());
   if (m_crop) tmp->crop_to(*m_mask);
 
-  if (!tmp->is_empty()) m_tiles.push_back(tmp);
+  if (!tmp->is_empty())
+    m_tiles.push_back(tmp);
+  else
+    delete tmp;  // nothing left of it to keep
 }
 
 void screen_data::add_tile(tile* Tp) {
   tile* tmp(Tp->clone());
   if (m_crop) tmp->crop_to(*m_mask);
 
-  if (!tmp->is_empty()) m_tiles.push_back(tmp);
+  if (!tmp->is_empty())
+    m_tiles.push_back(tmp);
+  else
+    delete tmp;  // nothing left of it to keep
 }
 
 // affine operations on contents (not border, backing)

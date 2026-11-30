@@ -60,7 +60,8 @@ class screen_data {
   screen_data(const pair&, const pair&);
 
   screen_data(const screen_data&);
-  screen_data& operator=(const screen_data&);
+  // Not assignable: a screen is replaced by cloning (screen::operator=).
+  screen_data& operator=(const screen_data&) = delete;
   ~screen_data();
 
   screen_data* clone() const;
