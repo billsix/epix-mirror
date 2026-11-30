@@ -389,6 +389,10 @@ new fix adds its case first and watches it fail.
   (2026-11-30).
 - `path_data` built from a vector: an empty vector threw (`size() - 1` wrapped), and `data()`
   returned the points without the first one (2026-11-30).
+- The natural spline through a vector of points (`n_spline`, `spline(std::vector<P>)`): its right
+  end was not natural (the last second derivative was a copy of the one before it, not zero); two
+  points gave NaN coefficients; none or one threw; zero points per segment divided by zero. No
+  sample uses it (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

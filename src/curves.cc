@@ -296,6 +296,8 @@ void spline(const P& p1, const P& p2, const P& p3, const P& p4) {
 
 // natural spline through points
 void spline(const std::vector<P>& data, unsigned int num_pts) {
+  if (data.size() < 2) return;  // no segment to draw
+
   n_spline tmp(data, data.at(0) == data.at(data.size() - 1));
   path trace(tmp.data(num_pts));
 

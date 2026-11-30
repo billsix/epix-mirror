@@ -34,6 +34,8 @@
 #include "enums.h"
 #include "length.h"
 #include "path_data.h"
+#include "spline.h"
+#include "path.h"
 
 namespace {
 
@@ -190,6 +192,28 @@ void path_points() {
         "a path built from no points is empty");
 }
 
+// A natural spline has zero second derivative at both ends: through two points
+// it is the segment between them, and through a symmetric set it is symmetric.
+// Fewer than two points make an empty curve.
+void natural_spline() {
+  using ePiX::P;
+  const std::vector<P> segment{
+      ePiX::n_spline({P(0, 0), P(1, 2)}).data(2).data()};
+  check(segment.size() == 3 && std::fabs(segment.at(1).x2() - 1.0) < 1e-12,
+        "through (0,0) and (1,2) the midpoint is (0.5,1)");
+  const std::vector<P> arch{
+      ePiX::n_spline({P(0, 0), P(1, 1), P(2, 0)}).data(2).data()};
+  check(
+      arch.size() == 6 && std::fabs(arch.at(1).x2() - arch.at(4).x2()) < 1e-12,
+      "through (0,0), (1,1), (2,0) the heights at 0.5 and 1.5 agree");
+  check(ePiX::n_spline({P(0, 0)}).data(2).data().empty(),
+        "one point makes an empty curve");
+  check(ePiX::n_spline(std::vector<P>{}).data(2).data().empty(),
+        "no points make an empty curve");
+  check(ePiX::n_spline({P(0, 0), P(1, 2)}).data(0).data().empty(),
+        "zero points per segment make an empty curve");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -206,6 +230,7 @@ const Case kCases[]{
     {"log_axis_label_count", log_axis_label_count},
     {"size_without_units", size_without_units},
     {"path_points", path_points},
+    {"natural_spline", natural_spline},
 };
 
 }  // namespace
