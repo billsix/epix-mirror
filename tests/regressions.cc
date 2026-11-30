@@ -17,6 +17,7 @@
 #include "affine.h"
 #include "pairs.h"
 #include "Complex.h"
+#include "functions.h"
 
 namespace {
 
@@ -73,6 +74,14 @@ void complex_sinh() {
         "TanhC(1) is tanh(1)");
 }
 
+// acsch is odd and defined for every nonzero argument: acsch(x) = asinh(1/x).
+void acsch_negative() {
+  check(std::fabs(ePiX::acsch(-2.0) - std::asinh(-0.5)) < 1e-12,
+        "acsch(-2) is asinh(-1/2)");
+  check(std::fabs(ePiX::acsch(2.0) - std::asinh(0.5)) < 1e-12,
+        "acsch(2) is asinh(1/2)");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -83,6 +92,7 @@ const Case kCases[]{
     {"frac_signs", frac_signs},
     {"affine_invert", affine_invert},
     {"complex_sinh", complex_sinh},
+    {"acsch_negative", acsch_negative},
 };
 
 }  // namespace
