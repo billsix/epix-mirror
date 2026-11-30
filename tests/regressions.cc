@@ -36,6 +36,7 @@
 #include "path_data.h"
 #include "spline.h"
 #include "path.h"
+#include "data_file.h"
 
 namespace {
 
@@ -214,6 +215,34 @@ void natural_spline() {
         "zero points per segment make an empty curve");
 }
 
+// A data file reads a delimiter of any length, takes column 0 as a bad index
+// rather than a crash, and a missing file is an empty data set that every
+// operation accepts.
+void data_file_edges() {
+  char path[]{"/tmp/epix-regression-XXXXXX"};
+  const int descriptor{mkstemp(path)};
+  if (descriptor == -1) throw std::runtime_error{"no scratch file"};
+  close(descriptor);
+  std::ofstream{path} << "1::2\n3::4\n5::6\n";
+  ePiX::data_file rows{path, "::", "%"};
+  std::remove(path);
+  check(rows.column(2) == std::vector<double>{2, 4, 6},
+        "with the delimiter \"::\" the second column is 2, 4, 6");
+  rows.prune(2.0, 10.0, 1);
+  check(rows.column(1) == std::vector<double>{3, 5},
+        "pruning column 1 to [2,10] keeps the rows 3 and 5");
+  check(rows.dot(0, 1) == 0.0, "a dot product with column 0 is 0");
+  check(rows.avg(0) == 0.0, "the mean of column 0 is 0");
+
+  const ePiX::data_file missing{"/nonexistent/epix-regression"};
+  check(missing.avg(1) == 0.0, "the mean of a missing file's column is 0");
+  check(missing.var(1) == 0.0, "its variance is 0");
+  check(missing.column(std::sqrt, 1).size() == 1,
+        "a mapped column of it is the one-element error value");
+  missing.write(path);
+  std::remove(path);
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -231,6 +260,7 @@ const Case kCases[]{
     {"size_without_units", size_without_units},
     {"path_points", path_points},
     {"natural_spline", natural_spline},
+    {"data_file_edges", data_file_edges},
 };
 
 }  // namespace

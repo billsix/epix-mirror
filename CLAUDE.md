@@ -393,6 +393,11 @@ new fix adds its case first and watches it fail.
   end was not natural (the last second derivative was a copy of the one before it, not zero); two
   points gave NaN coefficients; none or one threw; zero points per segment divided by zero. No
   sample uses it (2026-11-30).
+- `data_file`: a delimiter longer than one character left its tail in the next field; `prune`
+  kept using iterators that `erase` had invalidated; column index 0 wrapped and threw; and a missing
+  or empty file threw from every function that read the row count (`avg`, `var`, `write`, `plot`,
+  `transform`, the mapped `column`). An empty data set is now accepted everywhere, and `avg` of a
+  bad column or of no rows is 0 with a warning (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of
