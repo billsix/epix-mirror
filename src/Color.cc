@@ -54,7 +54,9 @@
 
 namespace ePiX {
 
-Color::Color() : m_color(Neutral().m_color), m_alpha(1) {}
+// A copy of the neutral color: the temporary Neutral() deletes its own when
+// this expression ends.
+Color::Color() : m_color(Neutral().m_color->clone()), m_alpha(1) {}
 
 Color::Color(const Color_Base& col) : m_color(col.clone()), m_alpha(1) {}
 

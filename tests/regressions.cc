@@ -51,6 +51,7 @@ std::string __epix_coord_as_double(double x, unsigned int digits,
 #include "screen.h"
 #include "surface.h"
 #include "domain.h"
+#include "Color.h"
 
 namespace {
 
@@ -367,6 +368,14 @@ void deprecated_globals() {
         "after bounding_box((0,0), (1,2)): x_max is 1 and y_size is 2");
 }
 
+// A default-constructed Color owns its own neutral color: it can be made,
+// copied and destroyed.
+void default_color() {
+  const ePiX::Color unset;
+  const ePiX::Color copy{unset};
+  check(unset.is_unset() && copy.is_unset(), "a default Color is unset");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -392,6 +401,7 @@ const Case kCases[]{
     {"screen_copy", screen_copy},
     {"scenery_cull", scenery_cull},
     {"deprecated_globals", deprecated_globals},
+    {"default_color", default_color},
 };
 
 }  // namespace

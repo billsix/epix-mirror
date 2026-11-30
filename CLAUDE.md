@@ -421,6 +421,9 @@ new fix adds its case first and watches it fail.
   are references to `xmin()` … `ysize()` now. **This changed output on purpose:** `doc/basepoint.xp`,
   `doc/cb.xp`, `doc/sgn.xp` and `doc/sinx.xp` read them, and now draw what the manual shows
   (2026-11-30).
+- `Color::Color()` took the pointer out of a temporary `Neutral()`, whose destructor then deleted it:
+  every default-constructed `Color` held a dangling pointer and freed it a second time. It clones
+  the neutral color now (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of
