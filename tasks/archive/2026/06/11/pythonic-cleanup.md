@@ -3,22 +3,22 @@
 **Status:** DONE (2026-06-11; archived). The original header follows for the record:
 **Status at filing:** proposed — **effectively unblocked** (the port reached 80/81 on
 2026-06-10; only `histogram` is left, hard-blocked by a missing data file, so the
-binding surface is stable). Analyze + suggest first; only edit on Bill's explicit
+binding surface is stable). Analyze + suggest first; only edit on the maintainer's explicit
 go-ahead.
-**Requested:** 2026-06-10 (Bill)
-**Owner:** Bill (via Claude)
+**Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
 
 ## Goal
 
 Once the porting effort is finished, review the Python code and make it **more
 Pythonic / readable** — clearer variable names, better idioms, consistent style —
-**without changing any output.** Bill's prompting example: several variable names
+**without changing any output.** The maintainer's prompting example: several variable names
 are currently unclear *because they were deliberately kept matching the original
 C++ source* during porting (e.g. `pt1`…`pt8`, `N1`/`N2`, `du`/`dv`, `db05`, `DF`).
 That fidelity was the right call while porting; post-completion it can be improved.
 
 **This extends to the *bindings'* public names, not just notebook-local variables
-(Bill, 2026-06-10).** The binding exposes the C++ `P` type to Python *also* as `P`;
+(William Emerison Six <billsix@gmail.com>, 2026-06-10).** The binding exposes the C++ `P` type to Python *also* as `P`;
 it could expose it as `Point` (and likewise rename free functions / `nb::arg`
 names), then update every notebook's `from epix import P` + `P(...)` accordingly.
 See the dedicated section below — the short answer is that this is **just as
@@ -53,7 +53,7 @@ harness over every notebook when done.
 
 ## Renaming the bindings themselves (e.g. `P` → `Point`) — and why it's byte-identity-safe
 
-**Bill's question (2026-06-10):** the C++ type is `P` and the binding also exposes
+**the maintainer's question (2026-06-10):** the C++ type is `P` and the binding also exposes
 it as `P` (`nb::class_<P>(m, "P")` in `_epix.cc`); could it expose it as `Point`
 instead, with every notebook updated from `P` to `Point`? **Does that affect the
 bit-identical ports?**
@@ -84,7 +84,7 @@ unchanged.)
 - Re-verify the whole set with `verify_ports.py`, then `make format`.
 
 **Still a deliberate naming *decision*, not automatic.** Trade-offs to weigh
-(Bill's call, pedagogy-first):
+(the maintainer's call, pedagogy-first):
 - `P` matches the C++/ePiX and the math convention (P = point / ordered triple) and
   keeps the Python reading **close to the `.xp` samples** — which has teaching value
   (students can compare the Python and C++ side by side). `Point` is more
@@ -99,7 +99,7 @@ unchanged.)
 touch (types: `P`, `Color`, `pair`, `domain`, `mesh`, `path`, `screen`, `axis`,
 `legend`, `affine`, `Sphere`/`Circle`/`frame`, `Complex`, `scenery`, `data_file`/
 `data_bins`, the `MarkType`/`LabelPos` enums; ~150 free functions), and propose a
-naming scheme + the per-name before→after, for Bill to approve before any edit.
+naming scheme + the per-name before→after, for the maintainer to approve before any edit.
 
 ## Scope
 
@@ -114,13 +114,13 @@ naming scheme + the per-name before→after, for Bill to approve before any edit
   safe under the harness. Decide the scheme deliberately and coordinate the arg
   names with `notebook-keyword-args.md`.
 
-## Process (the workflow Bill asked for)
+## Process (the workflow the maintainer asked for)
 
 1. **Analyze.** Read all the ported notebooks (+ the package), and catalog the
    issues — unclear names, un-Pythonic idioms, inconsistencies — grouped by kind,
    with concrete before→after examples.
 2. **Suggest.** Present the catalog (in this doc or a findings list) and **stop for
-   Bill's confirmation.** Do not edit yet.
+   the maintainer's confirmation.** Do not edit yet.
 3. **On confirmation, apply.** Make the changes, **re-verify every notebook** with
    `verify_ports.py`, then `make format`. Prefer per-notebook (or per-group)
    commits-worth of changes so each stays reviewable and harness-checkable.
@@ -135,7 +135,7 @@ naming scheme + the per-name before→after, for Bill to approve before any edit
 - **Idioms:** comprehensions where natural (already used in some), `enumerate`,
   `@dataclass` for the small carrier classes instead of `__new__`/classmethod
   constructors, f-strings, etc.
-- **Consistency across notebooks** so they teach a *uniform* style — Bill teaches
+- **Consistency across notebooks** so they teach a *uniform* style — the maintainer teaches
   from these, so readability is **pedagogical**, not just cosmetic. Names may want
   to optimize for matching the math notation in his lectures over generic Python
   conventions (confirm).
@@ -148,13 +148,13 @@ naming scheme + the per-name before→after, for Bill to approve before any edit
   settle the keyword convention there, do naming/idioms here), and apply a single
   consistent style.
 - **`python-bindings-and-notebooks.md`** is the blocker — this pass starts only
-  once it's at 81/81 (or Bill calls the port "done enough").
+  once it's at 81/81 (or the maintainer calls the port "done enough").
 
 ## Open questions
 
 - One big pass vs per-notebook? (Per-notebook keeps diffs reviewable and lets the
   harness gate each increment.)
-- Pedagogy vs. generic Python conventions for naming — Bill's call (he's the
+- Pedagogy vs. generic Python conventions for naming — the maintainer's call (he's the
   teacher and these are lecture artifacts).
 
 ---
@@ -184,7 +184,7 @@ positional.** Concretely, always keyword these (binding arg name in parens):
 
 **Open binding-name issue:** `grid(...)`, `mesh(...)`, `polar_grid(...)` use
 `n1`/`n2`/`n3` — keywording them (`grid(n1=8, n2=8)`) is only marginally clearer.
-Two choices (Bill's call, §decision 2): (a) leave grid/mesh counts positional, or
+Two choices (the maintainer's call, §decision 2): (a) leave grid/mesh counts positional, or
 (b) rename the bindings `n1`/`n2`→`nx`/`ny` (a deliberate API change, byte-safe)
 and then keyword them. **Note:** keyword args must use the *binding's* actual
 names, not invented ones (`nx`/`ny` only work if we rename the binding first).
@@ -252,7 +252,7 @@ never the math expression it holds):
 4. **Sequencing** — per-notebook increments (harness-gated each step;
    recommended), vs. one big pass then verify all.
 
-## DECISIONS MADE (Bill, 2026-06-11)
+## DECISIONS MADE (William Emerison Six <billsix@gmail.com>, 2026-06-11)
 
 1. **Rename the public API to Pythonic names** (P→Point, …).
 2. **Also rename grid/mesh `n1`/`n2`/`n3` → `nx`/`ny`/`nz`** at the binding, then
@@ -260,7 +260,7 @@ never the math expression it holds):
 3. **Convert carrier classes to `@dataclass` + drop `m_` prefixes.**
 4. **One big pass, verify the whole suite at the end.**
 
-## PROPOSED NAMING SCHEME (per-name map) — needs Bill's nod on the §Exceptions
+## PROPOSED NAMING SCHEME (per-name map) — needs the maintainer's nod on the §Exceptions
 
 **Types → CapWords** (Python class convention; the lowercase-named bound classes
 get capitalized):
@@ -311,7 +311,7 @@ and avoids collisions, while everything *else* goes Pythonic. The alternative
 (force-lowercase) requires renaming the pen-setters to `set_red()`/`set_rgb()` etc.
 to free the names — more churn and arguably less clear. **Confirm which.**
 
-**Bill chose: force everything lowercase.** Resolution applied:
+**the maintainer chose: force everything lowercase.** Resolution applied:
 - Color factories take the lowercase names (`Red`→`red`, `RGB`→`rgb`, …); the
   pen-setters become `set_red()`/`set_rgb()`/…/`set_gray()`.
 - ePiX trig lowercased (`Sin`→`sin`, …) — **no alias needed**: every notebook calls

@@ -3,8 +3,8 @@
 **Status:** complete
 **Completed:** 2026-06-09
 **Summary:** C++20 + Tier 1/2 modernization + enum-class fix, output identical
-**Requested:** 2026-06-09 (Bill)
-**Owner:** Bill (via Claude)
+**Requested:** 2026-06-09 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
 
 ## Decisions (2026-06-09)
 
@@ -158,7 +158,7 @@ render **96/97** (eepic) with byte-similar output, plus the PDF/manual paths.
 Turning **`warning_level` up** during the work (currently 0) surfaces
 modernization targets the compiler can flag (e.g. `-Wsuggest-override`).
 
-## Decisions for Bill
+## Decisions for the maintainer
 
 1. **Target standard** — C++17 (recommended) / C++20 / C++23?
 2. **Scope** — Tier 1 only (safe sweep), or also Tier 2 (loops/`auto`)? Tier 3

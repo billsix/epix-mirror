@@ -9,21 +9,21 @@ Phase-2 / Phase-1 intros — not ports, plus the known-blocked `histogram`). B3
   paired notebooks). **B2** extraction — DONE (`color_sep` → `separation()` helper;
   `tori`/`coord_tricks` deliberately `with`-only, too heterogeneous to extract).
   **B4** enum — DONE (`log.py` `PatchKind`). See EXECUTION LOG for detail.
-**Requested:** 2026-06-11 (Bill)
-**Owner:** Bill (via Claude)
+**Requested:** 2026-06-11 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
 
 ## Goal
 
 The Pythonic-cleanup + keyword-args pass is done (names, idioms, `@dataclass`,
 `tasks/archive/2026/06/11/pythonic-cleanup.md`). This is the **next layer**, two
-parts Bill asked for:
+parts the maintainer asked for:
 
 1. **Structure** — look at how each notebook is built and decide what should be
    *extracted into Python functions / shared helpers*, and where to use **Python
    constructs C++ doesn't have** (context managers, comprehensions, enums,
    generators, decorators) to make the figures read better and teach Python.
 2. **Type hints** — add type annotations to notebook **functions** (params +
-   returns) and **local variables**. Bill explicitly wants "more Python types."
+   returns) and **local variables**. The maintainer explicitly wants "more Python types."
 
 These are lecture artifacts; the bar is *teaching clarity*, and showing off the
 Python concepts C++ lacks is part of the point.
@@ -139,7 +139,7 @@ B1/B2 helpers can live either (a) in the **`epix` package** (e.g.
 `epix.activated`) — reusable, discoverable, part of the teaching API; or (b) a
 local `notebooks/_helpers.py`. **Recommend (a)** for `activated()` (broadly useful,
 and "ePiX gives you a Python context manager" is a nice story); keep figure-specific
-one-offs local. Bill's call.
+one-offs local. The maintainer's call.
 
 ### B6. Other Python-isms to showcase (lower priority)
 
@@ -165,7 +165,7 @@ one-offs local. Bill's call.
   real type, draw-only `-> None`, dataclass methods) and annotated object-typed
   locals (`panel: epix.Screen`, `R: epix.Domain`, legends/meshes/lists). Scalars and
   lambdas left bare. Annotations don't execute, so byte-identity is automatic.
-- **Point() constructors keyworded (Bill, 2026-06-11): DONE, 79/79 PASS.** All 1149
+- **Point() constructors keyworded (William Emerison Six <billsix@gmail.com>, 2026-06-11): DONE, 79/79 PASS.** All 1149
   `Point(a, b[, c])` → `Point(x=a, y=b[, z=c])` via a paren/comment/string-aware
   parser (`/tmp/kw_point.py`). Lesson: the parser MUST skip `#` comments — an
   apostrophe/quote in a comment (`# the cube's edges`) otherwise flips it into

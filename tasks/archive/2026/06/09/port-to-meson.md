@@ -2,8 +2,8 @@
 
 **Status:** complete
 **Completed:** 2026-06-09
-**Requested:** 2026-06-09 (Bill)
-**Owner:** Bill (via Claude)
+**Requested:** 2026-06-09 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
 
 ## Phase 1 — DONE (2026-06-09)
 

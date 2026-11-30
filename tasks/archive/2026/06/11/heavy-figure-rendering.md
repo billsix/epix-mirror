@@ -1,13 +1,13 @@
 # Task: Fix "Pending"-instead-of-figure for heavy notebooks (LaTeX main_memory)
 
 **Status:** DONE (2026-06-11). Fixed via **runtime env vars passed to the `elaps`
-subprocess in `render.py`** — NOT a Dockerfile/`texmf.cnf` edit (Bill pushed back on
+subprocess in `render.py`** — NOT a Dockerfile/`texmf.cnf` edit (the maintainer pushed back on
 modifying a distro-managed config; a cleaner runtime override exists). All 5
 affected figures now render, and **byte-identity is preserved** (the change touches
 only the PNG render subprocess, not `print_eepic`). So we keep eepic everywhere +
-byte-identical *and* everything renders — the outcome Bill preferred.
-**Requested:** 2026-06-11 (Bill)
-**Owner:** Bill (via Claude)
+byte-identical *and* everything renders — the outcome the maintainer preferred.
+**Requested:** 2026-06-11 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
 
 ## RESOLUTION (2026-06-11)
 
@@ -137,7 +137,7 @@ main_memory fix, but it converts a confusing state into an explained one.)
 
 The survey + re-survey are **automated** (they check whether `fig.png` is empty
 bytes — no visual inspection), so Claude can run them in the container end to end.
-Bill's eyeball is only needed if we want to confirm the *rendered images look right*
+The maintainer's eyeball is only needed if we want to confirm the *rendered images look right*
 (separate from "the PNG is now non-empty").
 
 ## Relationship to other tasks

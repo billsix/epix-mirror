@@ -2,8 +2,8 @@
 
 **Status:** DONE (2026-06-11) — applied together with `pythonic-cleanup.md` in one
 pass; see that doc's execution log. All 79 ports verified byte-identical.
-**Requested:** 2026-06-10 (Bill)
-**Owner:** Bill (via Claude)
+**Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
 
 ## Outcome (2026-06-11)
 

@@ -2,14 +2,14 @@
 
 **Status:** DONE (2026-06-11) — convention A applied; cryptic arg names renamed;
 all 79 ports verified byte-identical.
-**Requested:** 2026-06-11 (Bill)
-**Owner:** Bill (via Claude)
+**Requested:** 2026-06-11 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
 
 ## Outcome (2026-06-11)
 
 **Convention A** chosen and applied. First the cryptic *binding* arg names were
-renamed (Bill: "I have no idea what sw and ne mean") so the keywords actually teach:
-- `sw`/`ne` → **`lower_left`/`upper_right`** (box corners; Bill's pick)
+renamed (the maintainer: "I have no idea what sw and ne mean") so the keywords actually teach:
+- `sw`/`ne` → **`lower_left`/`upper_right`** (box corners; the maintainer's pick)
 - `ctr`/`rad` → **`center`/`radius`** (unifies with the free `circle()` already using them)
 - `perp` → **`normal`**
 (in `_epix.cc` `nb::arg(...)` + the `figure()` context-manager params in `figure.py`;
@@ -27,13 +27,13 @@ domain `R`, colors, and `viewpoint`/`camera.at` coords. **Full harness: 79/79 PA
 
 The first keyword-args pass (done, `tasks/archive/2026/06/11/notebook-keyword-args.md`)
 deliberately kept **points and colors positional** — only the "unclear trailing
-scalar/flag/enum" args got names. Bill wants to **go further**: name the *structural*
+scalar/flag/enum" args got names. The maintainer wants to **go further**: name the *structural*
 arguments too — including the `Point` args — because for a teaching audience the
 **role** of each argument is exactly the context a reader needs. The order of two
 bare points (which is `sw` vs `ne`? `tail` vs `head`? `loc` vs `offset`?) is *not*
 obvious, and naming it is the whole point.
 
-Bill's examples (current → proposed):
+The maintainer's examples (current → proposed):
 
 ```python
 L.draw(Point(4, 0.35), Point(0, 0), epix.LabelPos.tr)
@@ -69,7 +69,7 @@ How far to go — the two reasonable lines (decide before the pass):
   lone anchor point and the function arg — maximal self-documentation, more verbose.
 
 **Lean (A)** for signal-to-noise (name what's ambiguous; a single point or `f` is
-already clear), but Bill's framing ("so much could be added to give the reader
+already clear), but the maintainer's framing ("so much could be added to give the reader
 context") leans toward aggressive — **confirm A vs B**, and whether `f`/colors
 should be named too.
 

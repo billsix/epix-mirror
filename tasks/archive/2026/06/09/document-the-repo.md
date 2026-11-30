@@ -2,11 +2,11 @@
 
 **Status:** complete
 **Completed:** 2026-06-09
-Owner: Bill (via Claude)
+Owner: The maintainer (via Claude)
 
 ## Goal
 
-This `/epix` checkout is a mirror of an upstream project that is no longer
+This checkout is a mirror of an upstream project that is no longer
 actively maintained. Get (re)acquainted with it and leave behind durable
 orientation docs:
 
@@ -80,7 +80,7 @@ GPL-2+.
       stays consistent with the rename (note: generated `Makefile.in` still
       says `README` until automake is re-run — expected for a mirror).
 
-## Open questions / notes for Bill
+## Open questions / notes for the maintainer
 
 - I left `NEWS`, `BUGS`, `INSTALL`, `THANKS`, `AUTHORS`, `ChangeLog` as-is
   (plain text, upstream-owned). Only `README` was converted, per the request.

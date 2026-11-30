@@ -1,6 +1,6 @@
 # Archive: rewrite the June task docs into done-records and resolve twelve dangling commit ids
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress: the commit ids, the stamps, the `.keep` files and the superseded notes are done (2026-11-30, see "Done so far"); the rewrites of 16 plan-shaped docs remain
 **Priority:** 7
 **Difficulty:** 4
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
@@ -22,9 +22,9 @@ conventions' `.keep` files exist.
   under `2026/10/06/` are partly rewritten. **Superseded with no note:**
   `tasks/archive/2026/06/11/python-bindings-and-notebooks.md` (80/81; ASan tooling "must be removed"; "no
   public reset") and `tasks/archive/2026/06/09/container-build-tooling.md` (autotools, `Makefile.docker`).
-- **§10.1:** in `tasks/archive/2026/06/10/merge-cvs-and-debian-histories.md`, `git cat-file -e` fails for
-  `e2f5431 3e61d13 9190483 aabe942 a5a91a5 864cd83 001b05f adbf6c2 4514c84 80261db 67790ef b70de71`; the
-  `backup/master-pre-graft` tag is gone. Find replacements by subject and date with `git log`.
+- **§10.1:** `tasks/archive/2026/06/10/merge-cvs-and-debian-histories.md` cited twelve commits that no
+  longer exist (listed in the record's §10.1) and a tag that is gone. Find replacements by subject and
+  date with `git log`.
 - **§10.4:** 81 bare "Bill" stamps in the June docs; sandbox paths in
   `tasks/archive/2026/06/09/container-build-tooling.md:51`; `.keep` missing from `tasks/archive/`,
   `tasks/reference/` and `tools/`.
@@ -42,3 +42,31 @@ conventions' `.keep` files exist.
 ## Open questions
 
 None.
+
+## Done so far (2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day)
+
+- **Commit ids.** `tasks/archive/2026/06/10/merge-cvs-and-debian-histories.md` is rewritten as a
+  done-record. The twelve ids named commits that the history rewrite it describes removed by design
+  (the old tip, the old branch tips, the three Debian imports), so most have no replacement; the record
+  now cites the commits that exist: the graft commit `fdf2165`, the first and last topic merges
+  `9ed4373` and `c70fa80`, and the two ends of the CVS history. A scan of every 7 to 40 digit hex token
+  under `tasks/` (the frozen review record excepted) finds none that fails `git cat-file -e`.
+- **Stamps.** 71 bare first names in the June docs: a dated stamp or a `Requested:` line carries the
+  full name and email; prose says "the maintainer". `git grep -w Bill -- tasks/archive` is empty.
+- **Sandbox paths.** `/gacalc/Makefile` is the `Makefile` of github.com/billsix/geometricalgebra, and
+  two "this `/epix` mirror" phrases lose the path. Paths that are part of a command the doc records
+  (`-v /epix:/epix`, `cd /epix`) stay.
+- **Superseded notes** at the top of `tasks/archive/2026/06/09/container-build-tooling.md` and
+  `tasks/archive/2026/06/11/python-bindings-and-notebooks.md`, each naming what replaced it.
+- **`.keep`** in `tasks/archive/`, `tasks/reference/` and `tools/`.
+
+## Remaining
+
+The done-record rewrite of the plan-shaped docs (3,033 lines in 16 files): the five under
+`tasks/archive/2026/06/09/`, the seven under `2026/06/11/`, `2026/06/16/image-export-import-targets.md`,
+and the three under `2026/10/06/`. The decisions they hold that are still in force were harvested into
+`CLAUDE.md` and `tasks/reference/porting-samples-to-python.md` on 2026-11-30
+(`tasks/archive/2026/11/30/docs-fix-claude-md-and-readme-and-harvest-archive-decisions.md`), so a
+rewrite can drop plans, checklists and open questions without losing the only copy. It was put after
+the tasks that change code: it is the largest piece of reading in the backlog and changes nothing a
+build or a reader of `CLAUDE.md` sees.

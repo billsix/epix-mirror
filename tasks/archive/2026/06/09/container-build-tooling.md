@@ -2,8 +2,13 @@
 
 **Status:** complete
 **Completed:** 2026-06-09
-**Requested:** 2026-06-09 (Bill)
-**Owner:** Bill (via Claude)
+**Requested:** 2026-06-09 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
+**Superseded in part:** this describes the container of the autotools era. The build is Meson now
+(`tasks/archive/2026/06/09/port-to-meson.md`), `Makefile.docker` became `Makefile`
+(`tasks/archive/2026/06/09/normalize-repo-structure.md`), and the image follows the standard template
+(`tasks/archive/2026/10/06/dockerfile-to-standard-template.md`). The current state is `CLAUDE.md`,
+"Containerized build".
 
 ## Implementation notes & bugs found while testing (2026-06-09)
 
@@ -46,16 +51,16 @@ tooling gap. Host source tree stays clean across runs; artifacts land in
 
 ## Goal
 
-Give this `/epix` mirror a self-contained, reproducible build environment that
-follows **Bill's standard container-dev pattern** (canonical example:
-`/gacalc/Makefile` + `Dockerfile` + `entrypoint/`). The host stays clean; all
+Give this mirror a self-contained, reproducible build environment that
+follows **the maintainer's standard container-dev pattern** (canonical example:
+the `Makefile`, `Dockerfile` and `entrypoint/` of github.com/billsix/geometricalgebra). The host stays clean; all
 toolchain lives in a pinned Fedora OCI image; the Makefile is a thin UX layer
 wrapping `podman run`. **No Emacs** machinery this time (gacalc's vendored
 elpa tree / `USE_EMACS` / `update-emacs-packages` are all omitted).
 
 ## Requirements (from the request)
 
-From the Makefile, Bill wants to be able to:
+From the Makefile, the maintainer wants to be able to:
 
 1. **Build the image** (`make image`).
 2. **Get a shell** in an ephemeral container (`make shell`).
@@ -125,14 +130,14 @@ without an image rebuild — exactly the gacalc approach.
 
 ## Nested-podman handling (we're podman-in-podman)
 
-This repo's tooling will be run **both** on Bill's host **and** nested inside
+This repo's tooling will be run **both** on the maintainer's host **and** nested inside
 the claudecontainer sandbox. Per the global CLAUDE.md, every inner `podman run`
 needs `--cgroups=disabled` when nested, but that flag should **not** be baked
 into the committed Makefile (it's a no-op-to-undesirable on a normal host).
 
 **Plan:** thread an empty-by-default variable through every `podman run`/`build`,
 e.g. `PODMAN_RUN_FLAGS ?=`, so:
-- Host (Bill): `make examples` — flag absent, normal behavior.
+- Host (the maintainer): `make examples` — flag absent, normal behavior.
 - Nested (Claude testing here): `make examples PODMAN_RUN_FLAGS=--cgroups=disabled`.
 
 Also confirm nested support before relying on it: `test -e /dev/fuse && podman
@@ -170,7 +175,7 @@ planned later — `Makefile.docker` is the interim wrapper.
 2. `make build …` — confirm `libepix.a` + `epix`/`elaps` scripts are produced.
 3. `make examples …` — confirm artifacts land in host `./output/`.
 4. `make shell …` — sanity-check the interactive environment.
-   (Bill verifies anything needing a real display; these are headless renders so
+   (the maintainer verifies anything needing a real display; these are headless renders so
    Claude can run them — see the build-vs-runtime split.)
 
 ## Out of scope

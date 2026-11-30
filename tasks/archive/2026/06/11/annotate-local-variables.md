@@ -4,8 +4,8 @@
 annotated `python/epix/{figure,render}.py`. Full byte-identity regression
 **79/79 ports PASS**; ruff introduced **zero** new lint (the 5 notebook + 9
 `__init__.py` errors are all pre-existing, project-tolerated). Import smoke OK.
-**Requested:** 2026-06-11 (Bill)
-**Owner:** Bill (via Claude)
+**Requested:** 2026-06-11 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
 
 ## Execution (2026-06-11)
 
@@ -34,7 +34,7 @@ annotated `python/epix/{figure,render}.py`. Full byte-identity regression
 
 Add type annotations to **local variables** throughout the Python code
 (`notebooks/*.py` + `python/epix/*.py`) — the scalars and intermediate values the
-earlier type-hints pass deliberately left bare. Bill's examples:
+earlier type-hints pass deliberately left bare. The maintainer's examples:
 
 ```python
 def Phi12(t: float) -> epix.Point:
@@ -54,7 +54,7 @@ visible type" is part of the point.
 `tasks/archive/2026/06/11/notebook-structure-and-types.md` Part A annotated `def`
 params/returns and **object-typed** locals (`panel: epix.Screen`, `R:
 epix.Domain`, lists) but **explicitly left "obvious scalars (t, i, x) bare —
-annotating those is noise."** Bill now wants those scalars typed too. So this task
+annotating those is noise."** The maintainer now wants those scalars typed too. So this task
 picks up exactly what Part A skipped, plus any object-typed locals Part A's
 "representative subset" missed.
 
@@ -70,7 +70,7 @@ picks up exactly what Part A skipped, plus any object-typed locals Part A's
 ## Scope (measured 2026-06-11, via AST)
 
 **262 untyped `name = …` assignments across 59 files.**
-- **90 inside `def` bodies** (Bill's example case).
+- **90 inside `def` bodies** (the maintainer's example case).
 - **172 at cell / `with` / `for`-block level** (the notebook drawing code inside
   `with epix.figure(...)`).
 
@@ -141,7 +141,7 @@ Top files: `lighting` (18), `helicoid` (15), `log` (15), `figure.py` (12),
 ## Open questions
 
 - **Aggressiveness:** annotate *every* untyped local (all 262, including trivial
-  `i = 0` cell constants), or skip the truly self-evident literals? Bill's ask
+  `i = 0` cell constants), or skip the truly self-evident literals? The maintainer's ask
   reads as "as many as possible" → lean **all**, but confirm the trivial-literal
   cell vars are wanted (they're the bulk of the 172 cell-level ones).
 - **int vs float judgement:** match runtime type precisely (preferred), or default

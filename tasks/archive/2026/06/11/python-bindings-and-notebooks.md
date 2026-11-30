@@ -1,8 +1,14 @@
 # Task: Feasibility — Python bindings + percent-format notebooks for ePiX
 
 **Status:** DONE (2026-06-11) — port effectively complete at 80/81; `histogram` won't-fix (blocked by a data file the repo doesn't ship). Re-verified byte-exact 2026-06-11. Follow-ups split into their own task docs.
-**Requested:** 2026-06-09 (Bill)
-**Owner:** Bill (via Claude)
+**Requested:** 2026-06-09 (William Emerison Six <billsix@gmail.com>)
+**Owner:** The maintainer (via Claude)
+**Superseded in part:** three statements below are no longer true. The count is 79 of 81 ports
+(`hello.py` is a display demo, not a port; recounted 2026-11-04). The ASan tooling this calls dev-only
+and to be removed became the sanitizer gate (`tasks/archive/2026/11/30/add-sanitizer-gate.md`). And
+libepix does have a public reset, `reset_state()`
+(`tasks/archive/2026/11/04/reset-global-state-between-figures.md`). The current state is `CLAUDE.md`,
+"Python bindings + notebooks".
 
 ## Closeout (2026-06-11)
 
@@ -79,11 +85,11 @@ most demos), then widen by tier as demos are ported. Next: the notebook +
 How feasible is it to (a) give ePiX **Python bindings** so you write a figure in
 Python the way the `.xp` example programs are written in C++, and (b) build
 **percent-format notebooks** that render those figures inline — the
-jupytext/`# %%` + display-helper + containerized-jupyter pattern Bill already
+jupytext/`# %%` + display-helper + containerized-jupyter pattern the maintainer already
 uses in his geometric-algebra project? This task is the feasibility read, not
 the implementation.
 
-## Target scope (clarified by Bill)
+## Target scope (clarified by the maintainer)
 
 The end goal is **every existing demo ported to a notebook** — all **~70
 `samples/*.xp` + 11 `samples/*.flx`** (≈81 demos), each as a percent-format
@@ -93,7 +99,7 @@ full demo set is both the **coverage spec** (the bindings must cover the union
 of API features the demos use) and the **test oracle** (each ported notebook
 must reproduce its original figure).
 
-**This is purely ADDITIVE (clarified by Bill 2026-06-09).** Nothing is removed
+**This is purely ADDITIVE (clarified by William Emerison Six <billsix@gmail.com>, 2026-06-09).** Nothing is removed
 or migrated: the existing `samples/*.xp` / `.flx` and the whole C++/eepic
 workflow stay exactly as they are. The Python notebooks are net-new artifacts
 *alongside* them. Consequence: the C++ samples + their rendered figures are the
@@ -168,7 +174,7 @@ fastest to a working demo, "works like the example programs" literally (it
 drifts from the library. **Not recommended** (Pyepix already shows the cost, and
 it went stale).
 
-**DECIDED (Bill, 2026-06-09): Approach A — real C++ bindings over `libepix`,
+**DECIDED (William Emerison Six <billsix@gmail.com>, 2026-06-09): Approach A — real C++ bindings over `libepix`,
 using nanobind.** (B and C are off the table; kept above only as rationale.)
 Choosing nanobind implies A — it's a C++↔Python binding generator, so the
 codegen/emit path doesn't apply. nanobind needs ≥C++17 and the library is now
@@ -179,13 +185,13 @@ the A/B choice.
 
 ## The notebook + inline-render layer (independent of A/B/C)
 
-This is the high-feasibility half and mirrors the pattern Bill uses elsewhere:
+This is the high-feasibility half and mirrors the pattern the maintainer uses elsewhere:
 
 - **Notebooks as jupytext percent files** — `# ---` jupytext header + `# %%`
   cells, kept as `.py` in a `notebooks/` dir, converted to `.ipynb` by a small
   `percentToIpynb` script (the existing pattern). Diff-friendly, git-friendly.
 - **Inline figure display.** Wrap the Python figure object with a `_repr_png_`
-  / `_repr_svg_` (analogous to the `_repr_latex_` Bill's GA objects expose) that
+  / `_repr_svg_` (analogous to the `_repr_latex_` the maintainer's GA objects expose) that
   renders the figure to an image via the **existing `elaps` pipeline**
   (eepic → latex → dvips → ps → png/svg) and returns the bytes. The renderer is
   the one genuinely new piece; it reuses logic the repo already ships.
@@ -229,8 +235,8 @@ Net: a working *pipeline* (bindings/emit + render + one ported notebook) is
 
 ## Decisions
 
-1. **Binding approach** — ✅ **A, real C++ bindings over `libepix`** (Bill, 2026-06-09).
-2. **Binding tech** — ✅ **nanobind** (Bill, 2026-06-09).
+1. **Binding approach** — ✅ **A, real C++ bindings over `libepix`** (William Emerison Six <billsix@gmail.com>, 2026-06-09).
+2. **Binding tech** — ✅ **nanobind** (William Emerison Six <billsix@gmail.com>, 2026-06-09).
 3. **Scope** — *open.* Core-subset MVP first (recommended) vs aim broad. (The
    all-81-demos goal means it grows to the full demo-audited surface regardless;
    the question is just the starting increment.)
@@ -282,7 +288,7 @@ couplings that were open when this was written:
   **Verified:** `epix.show("samples/hello.xp")` → valid 318×152 PNG;
   `make notebooks` converts to `.ipynb`; JupyterLab launches at :8888.
   (Decisions taken: inline = **PNG** for now, SVG an easy follow-on; container
-  jupyter scaffolding mirrored. The interactive UI is Bill-verified per the
+  jupyter scaffolding mirrored. The interactive UI is the maintainer-verified per the
   build-vs-runtime split.) Sibling-`#include` samples (`-I.`) + raw-eepic input
   (Phase 2 output) are small follow-ons in the render helper.
 - **Phase 2 — nanobind bindings** — first increment ✅ DONE (2026-06-09):
@@ -398,7 +404,7 @@ couplings that were open when this was written:
       `animate()` does the same: it **`fork()`s per frame**, building the scene +
       `print_eepic` in the child (fresh copy of the parent's clean state), then
       the parent renders each eepic→png. Result: byte-identical frames. *(Caveat:
-      `fork()` inside a threaded Jupyter kernel is a runtime detail Bill should
+      `fork()` inside a threaded Jupyter kernel is a runtime detail the maintainer should
       sanity-check; the mechanism itself is proven.)*
     - Bindings added on demand: coordinate ctors (`xyz`/`polar`/`sph`/`cyl`),
       `label_angle`, `red(d)`, 2-arg `ellipse`, `plot(f(x,y,z), domain)` (3-var
