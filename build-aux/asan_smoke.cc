@@ -1,9 +1,7 @@
 // asan_smoke.cc -- exercises the libepix surface the Python bindings cover, so
-// `make asan` (AddressSanitizer) catches latent memory bugs in that surface as
-// the bound API grows. Mirror new bindings here when you add them.
-//
-// DEV-ONLY (paired with libasan in the image + the `asan` Makefile target).
-// REMOVE in the final cleanup phase -- see the python-bindings task doc.
+// the sanitizer gate (entrypoint/sanitizer_gate.sh, which runs this beside the
+// samples) catches undefined behaviour and memory errors in that surface as the
+// bound API grows. Mirror new bindings here when you add them.
 #include "epix.h"
 using namespace ePiX;
 

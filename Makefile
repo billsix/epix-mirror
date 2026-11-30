@@ -20,8 +20,8 @@ CONTAINER_NAME = epix
 # Optional-feature flags. Full image by default; a LEAN image is opt-in with
 # MINIMAL_IMAGE=1, which flips each feature OFF -- `make image MINIMAL_IMAGE=1` drops the
 # TeX-Live/ghostscript/ImageMagick rendering stack (BUILD_DOCS) and JupyterLab (USE_JUPYTER),
-# neither of which the gates need (`make build`, `make asan`, the byte-identity harness run on
-# g++ + libepix + nanobind). MINIMAL_IMAGE is a BUILD-CONTENT signal and is deliberately
+# neither of which the gates need (`make test` and `make sanitize` run on g++ + libepix +
+# nanobind). MINIMAL_IMAGE is a BUILD-CONTENT signal and is deliberately
 # SEPARATE from NESTED_PODMAN (a RUN-capability signal, used only by PODMAN_RUN_FLAGS below):
 # the sandbox does NOT auto-set MINIMAL_IMAGE, so a nested `make image` builds the full image
 # unless you ask for lean. Override a single flag too (`make image MINIMAL_IMAGE=1 BUILD_DOCS=1`).
@@ -29,6 +29,11 @@ CONTAINER_NAME = epix
 # Convention: runClaudeInContainer tasks/reference/minimal-nested-images.md.
 BUILD_DOCS  ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
 USE_JUPYTER ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
+
+# The sanitizer gate (entrypoint/sanitizer_gate.sh: every figure under UBSan in trap mode
+# and under ASan) runs during `make image`, which fails on any finding; RUN_SANITIZERS=0
+# skips it. A bare `podman build` skips it too (the Dockerfile ARG defaults to 0).
+RUN_SANITIZERS ?= 1
 
 # Host folder for rendered examples; bind-mounted into the container at /output.
 OUTPUT_DIR ?= $(CURDIR)/output
@@ -91,6 +96,7 @@ image: ## Build the OCI image (full; MINIMAL_IMAGE=1 for lean -- see the flag bl
 	$(CONTAINER_CMD) build $(PODMAN_BUILD_FLAGS) \
 		--build-arg BUILD_DOCS=$(BUILD_DOCS) \
 		--build-arg USE_JUPYTER=$(USE_JUPYTER) \
+		--build-arg RUN_SANITIZERS=$(RUN_SANITIZERS) \
 		-t $(CONTAINER_NAME) .
 
 .PHONY: shell
@@ -143,12 +149,11 @@ py-ext: ## Build the nanobind extension (_epix*.so); links build/libepix.a if pr
 		-v $(CURDIR)/entrypoint/build_py.sh:/build_py.sh:Z \
 		$(CONTAINER_NAME) /build_py.sh
 
-.PHONY: asan
-asan: ## [dev] AddressSanitizer smoke over the bound libepix surface (fate: tasks/add-sanitizer-gate.md)
+.PHONY: sanitize
+sanitize: ## Sanitizer gate on the live tree: every samples/ + doc/ figure under UBSan (trap) and ASan
 	$(RUN) \
 		$(SRC_MOUNT) \
-		-v $(CURDIR)/entrypoint/asan_check.sh:/asan_check.sh:Z \
-		$(CONTAINER_NAME) /asan_check.sh
+		$(CONTAINER_NAME) $(REPO_MOUNT)/entrypoint/sanitizer_gate.sh
 
 .PHONY: jupyter
 jupyter: py-ext ## Launch JupyterLab (:8888) with the epix package; builds the extension first

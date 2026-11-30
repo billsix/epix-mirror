@@ -6,7 +6,7 @@ FROM registry.fedoraproject.org/fedora:45
 #                 `make examples`/`examples-anim` and the notebooks' inline PNGs.
 #   USE_JUPYTER -- JupyterLab + jupytext + ipykernel: `make jupyter`/`notebooks`.
 # Neither is needed to build libepix, the drivers, or the Python extension, nor by the
-# gates (`make build`, `make asan`, the byte-identity harness).
+# gates (`make test`, `make sanitize`).
 ARG BUILD_DOCS=0
 ARG USE_JUPYTER=0
 
@@ -79,6 +79,15 @@ RUN cd /epix && \
     meson setup /tmp/build --prefix=/usr/local && \
     meson install -C /tmp/build && \
     rm -rf /tmp/build
+
+# Sanitizer gate (RUN_SANITIZERS=1; `make image` sets it, a bare `podman build` skips
+# it). entrypoint/sanitizer_gate.sh builds libepix twice more in scratch directories,
+# under UBSan in trap mode and under ASan, and runs every figure of samples/ and doc/
+# against each; undefined behaviour or a memory error in any of them fails the image.
+# The libepix installed above is not instrumented. After the install, so a failure
+# here is plainly the gate's.
+ARG RUN_SANITIZERS=0
+RUN if [ "$RUN_SANITIZERS" = "1" ]; then /epix/entrypoint/sanitizer_gate.sh /epix ; fi
 
 # The project's own Python package, installed EDITABLE into the venv, offline,
 # from the fixed path /epix/python. At runtime the bind mount shadows this copy at

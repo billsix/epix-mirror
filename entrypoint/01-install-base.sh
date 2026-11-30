@@ -11,9 +11,9 @@
 # What is here and why:
 #   Build (Meson): meson + ninja + gcc-c++ + binutils (ar/ranlib for the static lib);
 #     bash/sed/findutils/which/diffutils for make_header + the driver scripts.
-#   libasan: runtime for AddressSanitizer builds (`make asan`), which catch latent
-#     libepix memory bugs. Dev-only for now; tasks/add-sanitizer-gate.md decides whether
-#     it becomes a permanent image-build gate or is removed.
+#   libasan: runtime for the AddressSanitizer half of the sanitizer gate
+#     (entrypoint/sanitizer_gate.sh; `make image`, `make sanitize`). The UBSan half
+#     runs in trap mode and needs no runtime.
 #   clang-tools-extra: clang-format + clang-tidy for `make format` and `run-clang-tidy`
 #     (pairs with .clang-format / .clang-tidy).
 #   Python: the interpreter + headers (python3-devel, for the nanobind extension),

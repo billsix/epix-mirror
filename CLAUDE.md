@@ -96,7 +96,7 @@ and fails if any failed); and for the Python layer:
 when present, else the installed copy; skips relinking when the `.so` is
 up-to-date, `FORCE=1` to override), `jupyter` (JupyterLab on :8888 — **depends on
 `py-ext`**, so it always builds the extension first),
-`notebooks` (jupytext → `.ipynb`), `asan` (**dev-only** sanitizer smoke),
+`notebooks` (jupytext → `.ipynb`), `sanitize` (the sanitizer gate, below),
 `format` (clang-format C++ + ruff Python via `entrypoint/format.sh`, which exits
 nonzero if any step failed — it also runs when you `exit` a `make shell`, through the
 hook in `entrypoint/dotfiles/.extrabashrc`).
@@ -132,7 +132,7 @@ session, so each session starts with one `make image`.
 ghostscript / ImageMagick rendering stack (`BUILD_DOCS=0`) and without JupyterLab /
 jupytext / ipykernel (`USE_JUPYTER=0`): **1.13 GB vs 2.49 GB** full (measured
 2026-10-06; 194 vs 1392 rpms). Everything the gates need stays — `make build`,
-`make asan`, the byte-identity harness and `tools/verify_image.sh`'s harness
+`make sanitize`, the byte-identity harness and `tools/verify_image.sh`'s harness
 sample all pass on it; `make examples*`, `make jupyter` and `make notebooks` exit 2
 with a message naming the flag to re-enable (`make image MINIMAL_IMAGE=1 BUILD_DOCS=1`
 re-enables one group). A plain `make image`, host or nested, is the full image —
@@ -365,13 +365,15 @@ How it works:
   `the_clip_range`, deletes the old lens, and guards self-assignment. No sample
   assigns a camera; found writing `reset_state()` (2026-11-04), which does.
 
-**Sanitizer tooling — kept pending `tasks/add-sanitizer-gate.md`:** `libasan`
-(`entrypoint/01-install-base.sh`), `entrypoint/asan_check.sh`, `build-aux/asan_smoke.cc`, the `asan`
-Makefile target. They were added as dev-only aids during the bindings work and
-stay until that task decides whether they become a permanent image-build gate
-(ASan + trap-UBSan) or are removed. `make asan` builds an ASan libepix and runs
-the smoke test (which mirrors the bound surface); keep mirroring new bindings
-into `asan_smoke.cc` meanwhile.
+**Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
+UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of
+`samples/` and `doc/` plus `build-aux/asan_smoke.cc` (which mirrors the bound surface) against each,
+two frames per `.flx`. Undefined behaviour traps and a memory error aborts; either fails the gate.
+It runs in `make image` (`RUN_SANITIZERS=1` by default; `make image RUN_SANITIZERS=0` skips it) and
+as `make sanitize` against the live tree. `samples/histogram.xp` is skipped (its data file is
+absent). The installed libepix and the Python extension are not instrumented. Keep mirroring new
+bindings into `asan_smoke.cc`. Design and what it found:
+`tasks/archive/2026/11/30/add-sanitizer-gate.md`.
 
 ## Code layout
 
