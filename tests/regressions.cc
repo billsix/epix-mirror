@@ -39,6 +39,12 @@
 #include "data_file.h"
 #include "data_bins.h"
 
+namespace ePiX {
+// Defined in src/axis.cc; see thousands_separators below.
+std::string __epix_coord_as_double(double x, unsigned int digits,
+                                   unsigned int base);
+}  // namespace ePiX
+
 namespace {
 
 int checks{0};
@@ -53,15 +59,17 @@ void check(const bool holds, const std::string& what) {
   }
 }
 
-// The eepic text of a figure on the unit square, one inch a side: reset the
-// library's state, run `draw` between begin() and print_eepic(), read it back.
-std::string eepic_of(void (*draw)()) {
+// The eepic text of a figure one inch a side, on the unit square unless corners
+// are given: reset the library's state, run `draw` between begin() and
+// print_eepic(), read it back.
+std::string eepic_of(void (*draw)(), const ePiX::P& lower_left = ePiX::P(0, 0),
+                     const ePiX::P& upper_right = ePiX::P(1, 1)) {
   char path[]{"/tmp/epix-regression-XXXXXX"};
   const int descriptor{mkstemp(path)};
   if (descriptor == -1) throw std::runtime_error{"no scratch file"};
   close(descriptor);
   ePiX::reset_state();
-  ePiX::picture(ePiX::P(0, 0), ePiX::P(1, 1), "1x1in");
+  ePiX::picture(lower_left, upper_right, "1x1in");
   ePiX::begin();
   draw();
   ePiX::print_eepic(path);
@@ -260,6 +268,19 @@ void data_bins_edges() {
   check(point.pop() == 2, "bins over [1,1] count the two data they are given");
 }
 
+// A large axis label gets a comma every three digits, counted from the first
+// digit: the minus sign of a negative number is not a digit. The formatter is
+// called directly (it is defined in axis.cc and declared in no header): a
+// figure clips labels at coordinates this large.
+void thousands_separators() {
+  check(ePiX::__epix_coord_as_double(-123456, 6, 10) == "$-123,456$",
+        "-123456 prints as -123,456");
+  check(ePiX::__epix_coord_as_double(1234567, 9, 10) == "$1,234,567$",
+        "1234567 prints as 1,234,567");
+  check(ePiX::__epix_coord_as_double(-999, 6, 10) == "$-999$",
+        "-999 prints without a comma");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -279,6 +300,7 @@ const Case kCases[]{
     {"natural_spline", natural_spline},
     {"data_file_edges", data_file_edges},
     {"data_bins_edges", data_bins_edges},
+    {"thousands_separators", thousands_separators},
 };
 
 }  // namespace

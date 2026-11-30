@@ -401,6 +401,9 @@ new fix adds its case first and watches it fail.
 - `data_bins`: unit-width bins (`n = 0`) over a range shorter than one unit divided by a zero count,
   so the only cut was NaN and nothing was binned; and inserting into bins of zero width dereferenced
   an empty list (2026-11-30).
+- Axis labels of a negative number with six or more digits had a comma after the minus sign
+  (`$-,123,456$`): the separators were counted from the start of the string, not from the first
+  digit (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

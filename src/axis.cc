@@ -695,7 +695,11 @@ std::string __epix_coord_as_double(double x, unsigned int digits,
 
   if (i == std::string::npos) i = val.size() - 1;
 
-  while (4 < i) {
+  // A comma goes before each group of three digits that has a digit to its
+  // left; the "$" and a minus sign before the first digit are not digits.
+  const std::string::size_type first_digit(val.find_first_of("0123456789"));
+
+  while (first_digit + 3 < i) {
     i -= 3;
     val.insert(i, ",");
   }
