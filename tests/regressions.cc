@@ -37,6 +37,7 @@
 #include "spline.h"
 #include "path.h"
 #include "data_file.h"
+#include "data_bins.h"
 
 namespace {
 
@@ -243,6 +244,22 @@ void data_file_edges() {
   std::remove(path);
 }
 
+// Bins of unit width over a range shorter than one unit are a single bin, and a
+// range of zero width holds no bins but still counts what it is given.
+void data_bins_edges() {
+  const std::string narrow{eepic_of([] {
+    ePiX::data_bins bins{0, 0.5, 0};
+    bins.read({0.25});
+    bins.histogram();
+  })};
+  check(count_of(narrow, "nan") == 0,
+        "unit bins over [0,0.5] draw a histogram without NaN");
+  check(count_of(narrow, "\\path(") > 0, "and the histogram has a bar");
+  ePiX::data_bins point{1, 1, 1};
+  point.read({1.0, 2.0});
+  check(point.pop() == 2, "bins over [1,1] count the two data they are given");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -261,6 +278,7 @@ const Case kCases[]{
     {"path_points", path_points},
     {"natural_spline", natural_spline},
     {"data_file_edges", data_file_edges},
+    {"data_bins_edges", data_bins_edges},
 };
 
 }  // namespace

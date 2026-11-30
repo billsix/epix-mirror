@@ -144,8 +144,10 @@ data_bins::data_bins(double lo, double hi, unsigned int n)
       m_pop(0),
       m_cut_hits(0),
       m_cuts_locked(false) {
-  // divide [lo, hi] into n pieces (n>0), or into unit pieces (n=0)
+  // divide [lo, hi] into n pieces (n>0), or into unit pieces (n=0); a range
+  // shorter than one unit is one piece
   unsigned int ct(n > 0 ? n : (unsigned int)(m_hi_val - m_lo_val));
+  if (ct == 0) ct = 1;
   const double dx((m_hi_val - m_lo_val) / ct);
 
   for (unsigned int i = 0; i <= ct; ++i) m_cuts.push_back(m_lo_val + i * dx);
@@ -303,6 +305,10 @@ void data_bins::initialize() {
 // cut contributes 1/2 to the population of each adjacent bin.
 void data_bins::insert(double x) {
   ++m_pop;
+
+  // A range of zero width has no bins: the datum is counted and belongs to
+  // none.
+  if (m_bins.empty()) return;
 
   auto p(m_bins.begin());
 

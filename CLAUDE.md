@@ -398,6 +398,9 @@ new fix adds its case first and watches it fail.
   or empty file threw from every function that read the row count (`avg`, `var`, `write`, `plot`,
   `transform`, the mapped `column`). An empty data set is now accepted everywhere, and `avg` of a
   bad column or of no rows is 0 with a warning (2026-11-30).
+- `data_bins`: unit-width bins (`n = 0`) over a range shorter than one unit divided by a zero count,
+  so the only cut was NaN and nothing was binned; and inserting into bins of zero width dereferenced
+  an empty list (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of
