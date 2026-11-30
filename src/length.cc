@@ -223,7 +223,9 @@ void get_lengths(std::string sz, length& length1, length& length2) {
     len2 = strtod(tmp, &arg);
     sz = arg;
     i = sz.find_first_not_of(" ");
-    units2 = sz.substr(i, 2);
+    // Nothing after the height: no units, which length's constructor reads as
+    // pt.
+    if (i != std::string::npos) units2 = sz.substr(i, 2);
   }
 
   if (units1 == "")  // e.g. sz = "4x6in"

@@ -31,6 +31,7 @@
 #include "triples.h"
 #include "axis.h"
 #include "enums.h"
+#include "length.h"
 
 namespace {
 
@@ -162,6 +163,15 @@ void log_axis_label_count() {
   check(count_of(none, "\\put(") == 0, "no integer in range gives no label");
 }
 
+// A size string with no unit is in points, as a single length without one is.
+void size_without_units() {
+  ePiX::length width{0.0};
+  ePiX::length height{0.0};
+  ePiX::get_lengths("4x6", width, height);
+  check(width == ePiX::length("4pt"), "the width of \"4x6\" is 4pt");
+  check(height == ePiX::length("6pt"), "the height of \"4x6\" is 6pt");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -176,6 +186,7 @@ const Case kCases[]{
     {"interval_endpoints", interval_endpoints},
     {"log_grid_edges", log_grid_edges},
     {"log_axis_label_count", log_axis_label_count},
+    {"size_without_units", size_without_units},
 };
 
 }  // namespace
