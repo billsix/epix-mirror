@@ -69,7 +69,11 @@ Options (`meson_options.txt`): `epix_el`, `bash_path`, `runtime_compiler`,
 `cpp_std=c++20` and **`warning_level=3`** (`-Wall -Wextra -Wpedantic`), and the
 library builds warning-free at that level with no suppressions — keep it that way
 (an unused parameter is spelled `/*name*/`; see
-`tasks/archive/2026/10/06/raise-meson-warning-level.md` for the sweep). Needs a C++ compiler
+`tasks/archive/2026/10/06/raise-meson-warning-level.md` for the sweep). **In the
+container a warning is an error:** `entrypoint/build.sh` and the `Dockerfile` pass
+`-Dwerror=true`, and `make py-ext` compiles `python/epix/_epix.cc` with the same warning
+flags and `-Werror`. `meson.build` itself does not set `werror`, so a user's newer
+compiler only warns. Needs a C++ compiler
 (`g++`); the tools expect `bash`, `latex`, and `ps2epsi`/`ps2eps` at runtime.
 Meson is **out-of-source** — everything lands in `build/`, nothing in the tree.
 The printable manual builds from `manual.tex` + the **committed** `doc/*.eepic`
@@ -91,7 +95,9 @@ extension reflects edited C++ sources),
 in the script's `EXPECTED_FAILURES`),
 `examples-anim` (`.flx` → `./output/anim`; fails if any animation does), `clean`, **`test`** (the gate: `make build`, then
 `tools/test.sh` runs every port against its C++ sample, `tests/regressions.cc`, the stub check, the
-header check and the one-process check, and fails if any failed); and for the Python layer:
+header check, the Python type check and the one-process check, and fails if any failed),
+`type-check` (`ty check` over `python/`, `notebooks/`, `tools/` and `build-aux/`; `ty` is a Fedora
+package in `entrypoint/01-install-base.sh`); and for the Python layer:
 `py-ext` (build the nanobind extension — links the bind-mounted `build/libepix.a`
 when present, else the installed copy; skips relinking when the `.so` is
 up-to-date, `FORCE=1` to override), `jupyter` (JupyterLab on :8888 — **depends on

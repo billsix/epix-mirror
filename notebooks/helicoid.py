@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import epix
@@ -47,7 +48,7 @@ dv: float = 4.0 / n_lat
 # facet-like class with light reflection
 @dataclass
 class Element:
-    f: object
+    f: Callable[[float, float], Point]
     u0: float
     v0: float
     pt1: Point = field(init=False)

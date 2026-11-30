@@ -124,6 +124,11 @@ test: build ## Run every check: all ports against their C++ samples, the type st
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh \
 		-c 'cd $(REPO_MOUNT) && exec bash tools/test.sh'
 
+.PHONY: type-check
+type-check: ## Type-check the Python (ty): the package, the notebooks, tools/ and build-aux/
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh \
+		-c 'cd $(REPO_MOUNT) && ty check python notebooks tools build-aux'
+
 .PHONY: examples
 examples: ## Render samples/+doc/ figures -> $(OUTPUT_DIR) (.eepic; add RENDER=pdf for PDF)
 	mkdir -p $(OUTPUT_DIR)
@@ -147,6 +152,7 @@ py-ext: ## Build the nanobind extension (_epix*.so); links build/libepix.a if pr
 	$(RUN) \
 		$(SRC_MOUNT) \
 		-v $(CURDIR)/entrypoint/build_py.sh:/build_py.sh:Z \
+		-e EPIX_WERROR=1 \
 		$(CONTAINER_NAME) /build_py.sh
 
 .PHONY: sanitize

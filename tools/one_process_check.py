@@ -33,6 +33,7 @@ import pathlib
 import subprocess
 import sys
 import types
+from typing import Any
 
 REPO: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
 NOTEBOOKS: pathlib.Path = REPO / "notebooks"
@@ -67,7 +68,9 @@ def main() -> int:
         sys.modules[module.__name__] = module
         # Run the notebook as Python, as build-aux/verify_ports.py does.
         exec(compile(source, f"{name}.py", "exec"), module.__dict__)  # noqa: S102
-        result: object = module.__dict__.get("fig") or module.__dict__.get("anim")
+        # Any: a notebook's `fig` is whatever its figure helper returned; only its
+        # `eepic` attribute is used.
+        result: Any = module.__dict__.get("fig") or module.__dict__.get("anim")
         match result:
             case None:
                 raise RuntimeError(f"{name}: notebook defined neither `fig` nor `anim`")
@@ -86,8 +89,10 @@ def main() -> int:
                 import epix
 
                 # Stub the binding that figure()/animate() call; fresh runs keep it.
-                epix._epix.reset_state = lambda: None
-                epix.reset_state = lambda: None
+                # (ty: a lambda is not the bound function's own type; replacing it is
+                # the point of this control run.)
+                epix._epix.reset_state = lambda: None  # ty: ignore[invalid-assignment]
+                epix.reset_state = lambda: None  # ty: ignore[invalid-assignment]
             names: list[str] = sorted(
                 p.stem for p in NOTEBOOKS.glob("*.py") if p.stem not in SKIP
             )

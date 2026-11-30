@@ -22,6 +22,7 @@
 # %%
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import epix
@@ -51,7 +52,7 @@ def F(u: float, v: float) -> epix.Point:
 # "line field" and orientation-dependent colors)
 @dataclass
 class MeshQuad:
-    f: object
+    f: Callable[[float, float], Point]
     u0: float
     v0: float
     pt1: Point = field(init=False)

@@ -12,6 +12,10 @@ cd /epix
 if [ ! -d build ]; then
     meson setup build --prefix=/usr/local
 fi
+# Warnings are errors here, in the container, where the compiler is pinned by the
+# image. meson.build does not set this: a user building with a newer compiler should
+# get that compiler's new warnings as warnings.
+meson configure build -Dwerror=true
 meson compile -C build
 
 echo

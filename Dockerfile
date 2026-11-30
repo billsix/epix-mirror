@@ -76,7 +76,7 @@ COPY . /epix
 # manual stays off by default (-Dmanual), so it is NOT built here.  Out-of-source
 # build in /tmp/build; nothing is left in /epix.
 RUN cd /epix && \
-    meson setup /tmp/build --prefix=/usr/local && \
+    meson setup /tmp/build --prefix=/usr/local -Dwerror=true && \
     meson install -C /tmp/build && \
     rm -rf /tmp/build
 

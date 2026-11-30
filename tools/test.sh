@@ -4,14 +4,15 @@
 #
 #   make shell-exec SCRIPT=tools/test.sh
 #
-# Five checks, each run whatever the others did; exit is nonzero if any failed:
+# Six checks, each run whatever the others did; exit is nonzero if any failed:
 #   1. every port: build-aux/verify_ports.py NAME, one process per port (run in
 #      parallel), for each notebook that has a sample of the same name;
 #   2. tests/regressions.cc, one case per bug fixed in libepix, compiled against the
 #      library the ports were checked with;
 #   3. tools/check_stub.sh: the committed type stub matches the built extension;
 #   4. tools/check_headers.sh: every header of include/epix/ compiles on its own;
-#   5. tools/one_process_check.py all: every notebook drawn in one process matches
+#   5. ty check: the Python of python/, notebooks/, tools/ and build-aux/ type-checks;
+#   6. tools/one_process_check.py all: every notebook drawn in one process matches
 #      the same notebook drawn alone.
 # Needs g++, libepix and the extension only, so it runs on the lean image too.
 set -u
@@ -68,6 +69,9 @@ bash tools/check_stub.sh || status=1
 
 echo "## headers (each compiles alone)"
 bash tools/check_headers.sh || status=1
+
+echo "## Python types"
+ty check python notebooks tools build-aux || status=1
 
 started=$SECONDS
 echo "## one process (reset_state covers all global state)"
