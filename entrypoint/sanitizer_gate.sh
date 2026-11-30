@@ -33,8 +33,11 @@ one_figure() {
     case $source in
         *.xp | *.flx) [ -f "${source%.*}.cc" ] && extra=("${source%.*}.cc") ;;
     esac
+    # $build has the generated epix.h; include/epix is for tests/regressions.cc, which
+    # includes the library's own headers.
     # shellcheck disable=SC2086  # $flags is a list of compiler flags
     if ! g++ -std=c++20 -g $flags -DEPIX_FMT_EEPIC -I"$build" -I"$(dirname "$source")" \
+        -I"$SRC/include/epix" \
         -x c++ "$source" "${extra[@]}" -x none "$build/libepix.a" -lm \
         -o "$scratch/bin" 2>"$scratch/compile.log"; then
         echo "FAIL $mode $name (does not compile)"

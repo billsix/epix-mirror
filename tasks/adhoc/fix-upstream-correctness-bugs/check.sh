@@ -9,6 +9,7 @@
 #      under build/snapshots/current/ (two frames per .flx);
 #   4. with the argument `baseline`, copy that to build/snapshots/baseline/; otherwise
 #      list the figures whose eepic differs from the baseline.
+# With the argument `quick`, stop after step 2.
 #
 # Exit is nonzero if the library does not build or a regression case fails. A changed
 # figure is reported, not failed: a bug fix may change output on purpose.
@@ -19,8 +20,10 @@ SNAP=build/snapshots
 
 meson compile -C build >build/compile.log 2>&1 || { tail -30 build/compile.log; exit 1; }
 
-g++ -std=c++20 -g -Wall -Wextra -Ibuild tests/regressions.cc build/libepix.a -lm -o build/regressions \
+g++ -std=c++20 -g -Wall -Wextra -Iinclude/epix tests/regressions.cc build/libepix.a -lm -o build/regressions \
     && ./build/regressions || status=1
+
+[ "${1:-}" = quick ] && exit "$status"
 
 # one_figure SOURCE: write SOURCE's eepic (timestamp lines removed) under $SNAP/current.
 one_figure() {

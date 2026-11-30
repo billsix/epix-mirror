@@ -366,6 +366,9 @@ new fix adds its case first and watches it fail.
   camera had the wrong near-clip plane) and leaked the old lens. It now copies
   `the_clip_range`, deletes the old lens, and guards self-assignment. No sample
   assigns a camera; found writing `reset_state()` (2026-11-04), which does.
+- `frac`: dividing by a negative fraction set the numerator to -1; `<`, `>`, `<=`, `>=` multiplied
+  an `int` by an `unsigned` and so ranked every negative fraction above every positive one; and
+  `reduce()` divided the numerator as unsigned. All three keep the sign now (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

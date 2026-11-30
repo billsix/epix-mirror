@@ -47,15 +47,16 @@ if [ "${#ports[@]}" -eq 0 ]; then
 fi
 
 echo "## regressions (one case per bug fixed in libepix)"
-# The library entrypoint/build_py.sh links the extension against.
+# The library entrypoint/build_py.sh links the extension against; the headers are the
+# tree's own, since the cases reach classes the installed epix.h leaves out.
 if [ -f build/libepix.a ] && [ -f build/epix.h ]; then
-    include=build library=build/libepix.a
+    library=build/libepix.a
 else
-    include=/usr/local/include library=/usr/local/lib64/epix/libepix.a
+    library=/usr/local/lib64/epix/libepix.a
 fi
 regressions=$(mktemp) || exit 2
 trap 'rm -f "$results" "$regressions"' EXIT
-if g++ -std=c++20 -I"$include" tests/regressions.cc "$library" -lm -o "$regressions"; then
+if g++ -std=c++20 -Iinclude/epix tests/regressions.cc "$library" -lm -o "$regressions"; then
     "$regressions" || status=1
 else
     status=1

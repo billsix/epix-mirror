@@ -4,14 +4,16 @@
 // runs it too.
 //
 // A case is a function that calls check() for each fact it asserts, and a row
-// in kCases. A case that throws fails.
+// in kCases. A case that throws fails. The cases include the library's own
+// headers (include/epix/), not the installed epix.h, because some of the fixed
+// code (frac, interval) is not part of the public header.
 #include <cmath>
 #include <cstdlib>
 #include <exception>
 #include <iostream>
 #include <string>
 
-#include "epix.h"
+#include "frac.h"
 
 namespace {
 
@@ -27,6 +29,21 @@ void check(const bool holds, const std::string& what) {
   }
 }
 
+// A fraction divided by a negative one keeps its magnitude, comparisons order
+// negative fractions below positive ones, and reduce() keeps the sign.
+void frac_signs() {
+  using ePiX::frac;
+  const frac quotient{frac(1, 2) / frac(-1, 3)};
+  check(quotient == frac(-3, 2), "1/2 divided by -1/3 is -3/2");
+  check(frac(-1, 2) < frac(1, 2), "-1/2 < 1/2");
+  check(!(frac(-1, 2) > frac(1, 2)), "-1/2 is not > 1/2");
+  check(frac(-1, 2) <= frac(1, 2), "-1/2 <= 1/2");
+  check(!(frac(-1, 2) >= frac(1, 2)), "-1/2 is not >= 1/2");
+  frac reduced{-2, 4};
+  reduced.reduce();
+  check(reduced.num() == -1 && reduced.denom() == 2, "-2/4 reduces to -1/2");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -34,6 +51,7 @@ struct Case {
 
 const Case kCases[]{
     {"harness", [] { check(true, "a passing check is counted"); }},
+    {"frac_signs", frac_signs},
 };
 
 }  // namespace
