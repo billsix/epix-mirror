@@ -1,7 +1,7 @@
 # Task: Evaluate grouping the notebooks + source figures into a folder structure
 
-**Status:** proposed — needs go-ahead. Analyze and propose a grouping first; reorganize only on the
-maintainer's go-ahead. (It was deferred until the port was complete; the port is done, 79 of 81.)
+**Status:** the proposal is written (2026-11-30, "Proposal" below); nothing has moved; waits on the
+maintainer's answers to open questions 1 and 2
 **Priority:** 5
 **Difficulty:** 3
 **Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>); refreshed 2026-11-30
@@ -88,3 +88,61 @@ Cross-reference `samples/README`'s existing per-sample annotations.
   precedent/intent before proposing demo-dir changes.
 - Coordinate with `pythonic-cleanup.md` / `notebook-keyword-args.md` — all three
   touch `notebooks/`; sequence them so the churn doesn't overlap.
+
+## Proposal (2026-11-30, written in the batch William Emerison Six <billsix@gmail.com> authorized that day)
+
+### Which of the three options
+
+**Recommended: (c), keep both directories flat and add an index**, as `notebooks/README.md`: the groups
+below, in reading order, each notebook with one line saying what it shows.
+
+- What the explanations task needs from this one is an **order to read the notebooks in**, and an index
+  gives that.
+- Six tools pair a notebook with its sample by a flat path and a shared base name:
+  `build-aux/verify_ports.py`, `tools/test.sh`, `tools/one_process_check.py`,
+  `entrypoint/percentToIpynb.sh`, the `ty check notebooks` step, and `ruff`'s per-file rules for
+  `notebooks/*.py`. Folders (option (a)) mean changing all six for a gain that is only visible in a file
+  browser.
+- Option (b) also moves `samples/`, which is the oracle, upstream's own index (`samples/README`), and
+  what `meson.build` installs. Under the fork policy that is drift without a defect to justify it.
+
+### The groups, in reading order
+
+Twelve groups, 82 notebooks. Each notebook was placed by upstream's one-line description in
+`samples/README` and by its name, not by reading its code; expect a few to move once they are read for
+the explanations.
+
+1. **First figures (7):** `hello`, `build`, `parabola`, `plotting`, `semicirc`, `golden_rect`, `objects`.
+2. **Plotting functions (11):** `plotting3`, `polar`, `lissajous`, `trig`, `cropplot`, `pole`,
+   `calculus`, `shadeplot`, `uppersum`, `legend`, `log_grid_and_splines`.
+3. **Loops and recursion (6):** `newton`, `geomsum`, `denom`, `demoivre`, `weierstrass`, `koch`.
+4. **Plane geometry and affine maps (7):** `medians`, `pascal`, `conic`, `symmetries`, `inverse`,
+   `contour`, `std_F`.
+5. **Page layout and insets (7):** `layout`, `layout2`, `coord_tricks`, `extract`, `wheel`,
+   `oscillator`, `twisted_cubic`.
+6. **Vector fields and differential equations (5):** `slopefield`, `dipole`, `vfield`, `lorenz`,
+   `pendulum`.
+7. **Data and color (5):** `dataplot`, `R_demo`, `densityplot`, `color_sep`, `house`.
+8. **Curves and wireframes in space (9):** `sphere`, `torus`, `tori`, `sqrt`, `sqrt2`, `riemann`,
+   `plotting2`, `saddle`, `minkowski`.
+9. **Shaded surfaces (11):** `bowl`, `artifacts`, `surface_shade`, `S2_harmonics`, `spherical`,
+   `butterfly`, `decorate`, `cubic_cutaway`, `lighting`, `helicoid`, `log`.
+10. **Clipping and hidden parts (7):** `clipping`, `hyperboloid`, `planes`, `levelset`, `levelset2`,
+    `levelset3`, `polyhedra`.
+11. **Animations in space (5):** `cube`, `mirrorball`, `steiner`, `steiner2`, `stereo_proj`. (The other
+    six animations, `trig`, `pendulum`, `house`, `riemann`, `lighting` and `helicoid`, sit with their
+    subject.)
+12. **Format tests (2):** `label_debug`, `line_debug`.
+
+### If folders are chosen after all
+
+The same twelve groups become directory names under `notebooks/`, and the six tools above change to
+walk subdirectories, still pairing by base name (every name is unique today). `samples/` stays flat.
+
+## Open questions
+
+1. **Index or folders?** (a) group `notebooks/` into the twelve folders and change the six tools; (b)
+   group `notebooks/` and `samples/` both; or (c) keep both flat and add `notebooks/README.md` as the
+   index. Recommended: (c).
+2. **Are the twelve groups and their order right as a starting point?** Recommended: yes, with
+   notebooks moved between groups as the explanations task reads them.
