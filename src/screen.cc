@@ -60,11 +60,13 @@ screen::screen(const P& arg1, const P& arg2)
     : m_screen(new screen_data(pair(arg1.x1(), arg1.x2()),
                                pair(arg2.x1(), arg2.x2()))) {}
 
-screen::screen(const screen& sc) : m_screen(sc.m_screen->clone()) {}
+// A default-constructed screen holds no data, and its copy holds none either.
+screen::screen(const screen& sc)
+    : m_screen(sc.m_screen ? sc.m_screen->clone() : nullptr) {}
 
 screen& screen::operator=(const screen& sc) {
   if (this != &sc) {
-    screen_data* tmp(sc.m_screen->clone());
+    screen_data* tmp(sc.m_screen ? sc.m_screen->clone() : nullptr);
 
     delete m_screen;
     m_screen = tmp;

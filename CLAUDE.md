@@ -411,6 +411,8 @@ new fix adds its case first and watches it fail.
   non-finite point are the report (2026-11-30).
 - `Sphere::scale` took its factor by non-const reference, so `S.scale(2)` did not compile; it takes
   a `double` now (2026-11-30).
+- Copying or assigning from a default-constructed `screen` dereferenced its null data pointer; the
+  copy is now empty too (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of

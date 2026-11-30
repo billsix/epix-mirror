@@ -48,6 +48,7 @@ std::string __epix_coord_as_double(double x, unsigned int digits,
 #include "segment.h"
 #include "intersections.h"
 #include "sphere.h"
+#include "screen.h"
 
 namespace {
 
@@ -304,6 +305,15 @@ void sphere_scale() {
   check(ball.radius() == 2.0, "the unit sphere scaled by 2 has radius 2");
 }
 
+// A screen that was never given corners can be copied and assigned.
+void screen_copy() {
+  const ePiX::screen blank;
+  const ePiX::screen copy{blank};
+  ePiX::screen assigned{ePiX::P(0, 0), ePiX::P(1, 1)};
+  assigned = blank;
+  check(true, "copying and assigning a default screen returns");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -326,6 +336,7 @@ const Case kCases[]{
     {"thousands_separators", thousands_separators},
     {"circles_in_parallel_planes", circles_in_parallel_planes},
     {"sphere_scale", sphere_scale},
+    {"screen_copy", screen_copy},
 };
 
 }  // namespace
