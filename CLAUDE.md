@@ -429,6 +429,8 @@ code/ChangeLog wins:
   there is no `make tidy` target.)
 - `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone: the file
   lists the 2026-06-09 tree-wide reformat commit so `git blame` skips it.
+- Latest deep review: `tasks/review/2026/11/30/repo-review.md` (a frozen snapshot; re-check a finding
+  against the tree before acting on it).
 - The maintainer commits; Claude does not (see global CLAUDE.md). Non-trivial work gets a
   `tasks/<slug>.md` doc — see `tasks/` for in-flight items and
   `tasks/archive/` for finished ones.
