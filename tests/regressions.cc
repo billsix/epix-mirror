@@ -16,6 +16,7 @@
 #include <iterator>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 #include <unistd.h>
 
@@ -32,6 +33,7 @@
 #include "axis.h"
 #include "enums.h"
 #include "length.h"
+#include "path_data.h"
 
 namespace {
 
@@ -172,6 +174,22 @@ void size_without_units() {
   check(height == ePiX::length("6pt"), "the height of \"4x6\" is 6pt");
 }
 
+// A path gives back the points it was built from, however it was built, and an
+// empty vector makes an empty path.
+void path_points() {
+  using ePiX::P;
+  const std::vector<P> corners{P(0, 0), P(1, 0), P(1, 1)};
+  const std::vector<P> from_vector{
+      ePiX::path_data(corners, false, false).data()};
+  check(from_vector.size() == 3 && from_vector.front() == P(0, 0),
+        "a path built from three points has those three, the first included");
+  ePiX::path_data appended;
+  appended.pt(P(0, 0)).pt(P(1, 0));
+  check(appended.data().size() == 2, "a path built by pt() twice has two");
+  check(ePiX::path_data(std::vector<P>{}, false, false).data().empty(),
+        "a path built from no points is empty");
+}
+
 struct Case {
   const char* name;
   void (*run)();
@@ -187,6 +205,7 @@ const Case kCases[]{
     {"log_grid_edges", log_grid_edges},
     {"log_axis_label_count", log_axis_label_count},
     {"size_without_units", size_without_units},
+    {"path_points", path_points},
 };
 
 }  // namespace

@@ -387,6 +387,8 @@ new fix adds its case first and watches it fail.
 - A picture size with no unit after the height (`"4x6"`) threw `std::out_of_range` from
   `get_lengths`; it is now read as points, with the warning a single unitless length gives
   (2026-11-30).
+- `path_data` built from a vector: an empty vector threw (`size() - 1` wrapped), and `data()`
+  returned the points without the first one (2026-11-30).
 
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories under
 UBSan in trap mode and under ASan (g++; leak detection off), then compiles and runs every figure of
