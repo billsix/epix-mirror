@@ -418,6 +418,13 @@ code/ChangeLog wins:
 ## Conventions for working here
 
 - Don't "fix" generated files (above) — change the source they're built from.
+- **This checkout is in effect a fork** (William Emerison Six <billsix@gmail.com>, 2026-11-30). Upstream is
+  not maintained, so compatibility with it is no longer a goal, but the code should not drift far from it
+  either. The C++ in `src/` and `include/`, and the public API, may be changed **when there is a good
+  reason**: a bug, a leak, a header that does not compile on its own, an interface that cannot be used
+  correctly. Style alone is not a reason to rewrite upstream code. A correct fix wins over byte-identity
+  with upstream's output: fix one bug per commit, review the changed output, and add the fix to "libepix
+  bugs fixed here". Answers to the open questions of `tasks/review/2026/11/30/repo-review.md`.
 - This is a faithful mirror; keep upstream-authored prose (`NEWS`, `BUGS`,
   `THANKS`, `AUTHORS`, `ChangeLog`) intact unless asked otherwise. **Exception
   (William Emerison Six <billsix@gmail.com>, 2026-06-10): code formatting.** `make format` / `entrypoint/format.sh`

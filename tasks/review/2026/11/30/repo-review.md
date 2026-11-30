@@ -463,3 +463,14 @@ Optional:
    Recommended: call it; a re-run cell should give the same figure.
 5. Should the manual in `doc/` get its own review? Recommended: only if the manual is going to be built
    and shipped; it is upstream text.
+
+### Answers (William Emerison Six <billsix@gmail.com>, 2026-11-30; a dated note, the record above is unchanged)
+
+1. Upstream code is in scope. The checkout is in effect a fork: compatibility with upstream is no longer
+   a goal, hard drift is not wanted, and the code and the API may change only where there is a good
+   reason. The reviewer reads that as: correctness, ownership and header hygiene yes; style-only rewrites
+   of upstream code no. Written into `CLAUDE.md`, "Conventions for working here".
+2. The fix wins over byte-identity with upstream (answered by 1).
+3. The notebooks should become explained examples, written by the agent.
+4. The four manual-form notebooks call `epix.reset_state()` (the reviewer's recommendation, accepted).
+5. No review of the manual in `doc/`. Follow-up F24 is dropped.
