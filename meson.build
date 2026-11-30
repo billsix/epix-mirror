@@ -133,7 +133,8 @@ gen_header = find_program('build-aux/gen_header.sh')
 epix_h = custom_target('epix-header',
   output: 'epix.h',
   command: [gen_header, meson.current_source_dir(), '@OUTPUT@'],
-  depend_files: epix_headers,
+  # the generator too: its header list and its #include lines are part of the output
+  depend_files: [epix_headers, files('build-aux/make_header')],
   build_by_default: true,
   install: true,
   install_dir: rel_includedir)

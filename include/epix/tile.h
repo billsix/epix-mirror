@@ -32,6 +32,7 @@
 #ifndef EPIX_TILE
 #define EPIX_TILE
 
+#include <memory>
 #include <string>
 
 namespace ePiX {
@@ -46,7 +47,7 @@ class tile {
  public:
   virtual ~tile();
 
-  virtual tile* clone() const = 0;
+  virtual std::unique_ptr<tile> clone() const = 0;
   virtual tile& map_by(const affine&) = 0;
   virtual tile& crop_to(const screen_mask&) = 0;
 

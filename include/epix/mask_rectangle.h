@@ -56,7 +56,7 @@ class mask_rectangle : public screen_mask {
   // mask_rectangle() { }
   mask_rectangle(const pair& arg1, const pair& arg2);
 
-  mask_rectangle* clone() const override;
+  std::unique_ptr<screen_mask> clone() const override;
   double h_min() const override;
   double h_max() const override;
   double h_size() const override;

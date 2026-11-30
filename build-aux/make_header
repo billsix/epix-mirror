@@ -20,6 +20,7 @@ cat <<HEADER_HEADER > $HEADER_FILE
 #include <iostream>
 #include <vector>
 #include <list>
+#include <memory>
 #include <set>
 #include <algorithm>
 #include <string>

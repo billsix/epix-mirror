@@ -126,7 +126,9 @@ legend_tile& legend_tile::crop_to(const screen_mask& /*M*/) {
   return *this;
 }
 
-legend_tile* legend_tile::clone() const { return new legend_tile(*this); }
+std::unique_ptr<tile> legend_tile::clone() const {
+  return std::make_unique<legend_tile>(*this);
+}
 
 bool legend_tile::is_empty() const { return false; }
 

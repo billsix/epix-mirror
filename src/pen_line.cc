@@ -63,7 +63,9 @@ pen_line::pen_line(const pen_data& line, const pen_data& base,
                    const std::list<edge2d>& data)
     : m_line(line), m_base(base), m_style(the_path_style()), m_border(data) {}
 
-pen_line* pen_line::clone() const { return new pen_line(*this); }
+std::unique_ptr<tile> pen_line::clone() const {
+  return std::make_unique<pen_line>(*this);
+}
 
 pen_line& pen_line::map_by(const affine& f) {
   if (m_border.size() == 0) return *this;

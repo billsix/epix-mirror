@@ -58,7 +58,7 @@ class pen_fill : public tile {
   pen_fill(const Color&, const pen_data&, double theta,
            const std::list<edge2d>&);
 
-  pen_fill* clone() const override;
+  std::unique_ptr<tile> clone() const override;
 
   pen_fill& map_by(const affine&) override;
   pen_fill& crop_to(const screen_mask&) override;

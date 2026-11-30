@@ -53,16 +53,13 @@ crop_state::crop_state(const crop_state& cs)
 
 crop_state& crop_state::operator=(const crop_state& cs) {
   if (this != &cs) {
-    screen_mask* tmp(cs.crop_state_mask->clone());
-
-    delete crop_state_mask;
-    crop_state_mask = tmp;
+    crop_state_mask = cs.crop_state_mask->clone();
   }
 
   return *this;
 }
 
-crop_state::~crop_state() { delete crop_state_mask; }
+crop_state::~crop_state() = default;
 
 std::list<edge2d>& crop_state::crop_path(std::list<edge2d>& L) const {
   return crop_state_mask->crop_path(L);

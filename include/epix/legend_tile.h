@@ -65,7 +65,7 @@ class legend_tile : public tile {
   legend_tile& map_by(const affine&) override;
   legend_tile& crop_to(const screen_mask&) override;
 
-  legend_tile* clone() const override;
+  std::unique_ptr<tile> clone() const override;
 
   bool is_empty() const override;
 

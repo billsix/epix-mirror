@@ -75,7 +75,9 @@ mask_ellipse::mask_ellipse(const pair& arg1, const pair& arg2)
         true));
 }
 
-mask_ellipse* mask_ellipse::clone() const { return new mask_ellipse(*this); }
+std::unique_ptr<screen_mask> mask_ellipse::clone() const {
+  return std::make_unique<mask_ellipse>(*this);
+}
 
 // corners and midpoints
 double mask_ellipse::h_min() const { return m_hmin; }

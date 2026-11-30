@@ -69,7 +69,9 @@ pen_arrow::pen_arrow(const pair& tail, const pair& head, const pen_data& line,
       m_style(the_arrowhead_style()),
       m_path_style(the_path_style()) {}
 
-pen_arrow* pen_arrow::clone() const { return new pen_arrow(*this); }
+std::unique_ptr<tile> pen_arrow::clone() const {
+  return std::make_unique<pen_arrow>(*this);
+}
 
 pen_arrow& pen_arrow::map_by(const affine& f) {
   m_shaft = edge2d(f(m_shaft.tail()), f(m_shaft.head()), m_shaft.is_seen());

@@ -56,6 +56,7 @@
 #ifndef EPIX_SCREEN
 #define EPIX_SCREEN
 
+#include <memory>
 #include <string>
 
 #include "triples.h"
@@ -166,13 +167,9 @@ class screen {
   double v_avg() const;
 
  private:
-  // Default member initializer: the default ctor (`= default`) and the old
-  // empty `{}` ctor both leave this raw pointer indeterminate. A default
-  // screen (e.g. picture_data::the_canvas before picture() assigns it) then
-  // gets `delete`d in operator=, which is UB on garbage — it only "worked"
-  // when the object lived in zero-initialized static storage. nullptr makes
-  // `delete m_screen` a safe no-op deterministically.
-  screen_data* m_screen = nullptr;
+  // Null in a default-constructed screen (picture_data::the_canvas before
+  // picture() assigns it); every other constructor allocates it.
+  std::unique_ptr<screen_data> m_screen;
 
 };  // end of class screen
 

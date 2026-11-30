@@ -62,15 +62,13 @@
 
 namespace ePiX {
 
-using Tp = std::list<tile*>::const_iterator;
-
 // constructor
 screen_data::screen_data(const pair& arg1, const pair& arg2)
     : m_bl(pair(min(arg1.x1(), arg2.x1()), min(arg1.x2(), arg2.x2()))),
       m_tr(pair(max(arg1.x1(), arg2.x1()), max(arg1.x2(), arg2.x2()))),
-      m_mask(new mask_rectangle(m_bl, m_tr)),
-      m_border(new pen_line()),
-      m_backing(new pen_fill()),
+      m_mask(std::make_unique<mask_rectangle>(m_bl, m_tr)),
+      m_border(std::make_unique<pen_line>()),
+      m_backing(std::make_unique<pen_fill>()),
       m_crop(false) {}
 
 // copy constructor
@@ -78,21 +76,17 @@ screen_data::screen_data(const screen_data& scr)
     : m_bl(scr.m_bl),
       m_tr(scr.m_tr),
       m_mask(scr.m_mask->clone()),
-      m_border(scr.m_border->clone()),
-      m_backing(scr.m_backing->clone()),
+      m_border(std::make_unique<pen_line>(*scr.m_border)),
+      m_backing(std::make_unique<pen_fill>(*scr.m_backing)),
       m_crop(scr.m_crop) {
-  for (auto m_tile : scr.m_tiles) add_tile(m_tile);
+  for (const auto& owned : scr.m_tiles) add_tile(*owned);
 }
 
-screen_data::~screen_data() {
-  delete m_mask;
-  delete m_border;
-  delete m_backing;
+screen_data::~screen_data() = default;
 
-  for (auto p = m_tiles.begin(); p != m_tiles.end(); ++p) delete *p;
+std::unique_ptr<screen_data> screen_data::clone() const {
+  return std::make_unique<screen_data>(*this);
 }
-
-screen_data* screen_data::clone() const { return new screen_data(*this); }
 
 // superimpose a layer by affine scaling
 // map child to inset (inset defaults to m_mask)
@@ -109,23 +103,20 @@ screen_data& screen_data::paste(const screen_data& child,
     // backing
     if (!child.m_backing->is_empty()) {
       // child is const, so must copy tile
-      pen_fill* temp(child.m_backing->clone());
-      add_tile(temp->map_by(af));  // adds its own copy
-      delete temp;
+      pen_fill temp(*child.m_backing);
+      add_tile(temp.map_by(af));
     }
 
     // tiles
-    for (auto m_tile : child.m_tiles) {
-      tile* temp(m_tile->clone());
-      add_tile(temp->map_by(af));  // adds its own copy
-      delete temp;
+    for (const auto& owned : child.m_tiles) {
+      const std::unique_ptr<tile> temp(owned->clone());
+      add_tile(temp->map_by(af));
     }
 
     // border
     if (!child.m_border->is_empty()) {
-      pen_line* temp(child.m_border->clone());
-      add_tile(temp->map_by(af));  // adds its own copy
-      delete temp;
+      pen_line temp(*child.m_border);
+      add_tile(temp.map_by(af));
     }
   }
 
@@ -144,23 +135,20 @@ screen_data& screen_data::paste(const screen_data& child) {
     // backing
     if (!child.m_backing->is_empty()) {
       // child is const, so must copy tile
-      pen_fill* temp(child.m_backing->clone());
-      add_tile(temp->map_by(af));  // adds its own copy
-      delete temp;
+      pen_fill temp(*child.m_backing);
+      add_tile(temp.map_by(af));
     }
 
     // tiles
-    for (auto m_tile : child.m_tiles) {
-      tile* temp(m_tile->clone());
-      add_tile(temp->map_by(af));  // adds its own copy
-      delete temp;
+    for (const auto& owned : child.m_tiles) {
+      const std::unique_ptr<tile> temp(owned->clone());
+      add_tile(temp->map_by(af));
     }
 
     // border
     if (!child.m_border->is_empty()) {
-      pen_line* temp(child.m_border->clone());
-      add_tile(temp->map_by(af));  // adds its own copy
-      delete temp;
+      pen_line temp(*child.m_border);
+      add_tile(temp.map_by(af));
     }
   }
 
@@ -168,43 +156,30 @@ screen_data& screen_data::paste(const screen_data& child) {
 }
 
 screen_data& screen_data::clear() {
-  delete m_border;
-  m_border = new pen_line();
-
-  for (tile* owned : m_tiles) delete owned;
+  m_border = std::make_unique<pen_line>();
   m_tiles.clear();
-
-  delete m_backing;
-  m_backing = new pen_fill();
+  m_backing = std::make_unique<pen_fill>();
 
   m_crop = false;
   return *this;
 }
 
 screen_data& screen_data::crop_to(const screen_mask& mask) {
-  std::list<tile*> visibles;
-
   if (!m_border->is_empty()) m_border->crop_to(mask);
 
   if (!m_backing->is_empty()) m_backing->crop_to(mask);
 
-  for (auto curr = m_tiles.begin(); curr != m_tiles.end(); ++curr) {
-    (*curr)->crop_to(mask);
+  for (const auto& owned : m_tiles) owned->crop_to(mask);
 
-    if (!(*curr)->is_empty())
-      visibles.push_back(*curr);
-    else
-      delete *curr;  // cropped away entirely
-  }
-
-  swap(m_tiles, visibles);
+  // keep what the crop left something of
+  m_tiles.remove_if(
+      [](const std::unique_ptr<tile>& owned) { return owned->is_empty(); });
   return *this;
 }
 
 screen_data& screen_data::crop() { return crop_to(*m_mask); }
 
 screen_data& screen_data::set_mask(const screen_mask& mask) {
-  delete m_mask;
   m_mask = mask.clone();
 
   return *this;
@@ -219,7 +194,7 @@ screen_data screen_data::extract(const pair& arg1, const pair& arg2) const {
   screen_data value(arg1, arg2);
   value.set_crop(true);
 
-  for (auto m_tile : m_tiles) value.add_tile(m_tile);
+  for (const auto& owned : m_tiles) value.add_tile(*owned);
 
   return value;
 }
@@ -230,7 +205,7 @@ screen_data screen_data::extract_diamond(const pair& arg1,
 
   value.set_mask(mask_diamond(arg1, arg2)).set_crop(true);
 
-  for (auto m_tile : m_tiles) value.add_tile(m_tile);
+  for (const auto& owned : m_tiles) value.add_tile(*owned);
 
   return value;
 }
@@ -241,68 +216,50 @@ screen_data screen_data::extract_ellipse(const pair& arg1,
 
   value.set_mask(mask_ellipse(arg1, arg2)).set_crop(true);
 
-  for (auto m_tile : m_tiles) value.add_tile(m_tile);
+  for (const auto& owned : m_tiles) value.add_tile(*owned);
 
   return value;
 }
 
 screen_data& screen_data::border(const Color& col, const std::string& len) {
-  delete m_border;
-  m_border = new pen_line(m_mask->border(cam()(col), len));
+  m_border = std::make_unique<pen_line>(m_mask->border(cam()(col), len));
   m_crop = true;
 
   return *this;
 }
 
 screen_data& screen_data::backing(const Color& col) {
-  delete m_backing;
-  m_backing = new pen_fill(m_mask->backing(cam()(col)));
+  m_backing = std::make_unique<pen_fill>(m_mask->backing(cam()(col)));
   m_crop = true;
 
   return *this;
 }
 
 screen_data& screen_data::border() {
-  delete m_border;
-  m_border = new pen_line(m_mask->border());
+  m_border = std::make_unique<pen_line>(m_mask->border());
   m_crop = true;
 
   return *this;
 }
 
 screen_data& screen_data::backing() {
-  delete m_backing;
-  m_backing = new pen_fill(m_mask->backing());
+  m_backing = std::make_unique<pen_fill>(m_mask->backing());
   m_crop = true;
 
   return *this;
 }
 
-// screen cropping done in these two functions
+// screen cropping done here
 void screen_data::add_tile(const tile& T) {
-  tile* tmp(T.clone());
+  std::unique_ptr<tile> tmp(T.clone());
   if (m_crop) tmp->crop_to(*m_mask);
 
-  if (!tmp->is_empty())
-    m_tiles.push_back(tmp);
-  else
-    delete tmp;  // nothing left of it to keep
-}
-
-void screen_data::add_tile(tile* Tp) {
-  tile* tmp(Tp->clone());
-  if (m_crop) tmp->crop_to(*m_mask);
-
-  if (!tmp->is_empty())
-    m_tiles.push_back(tmp);
-  else
-    delete tmp;  // nothing left of it to keep
+  if (!tmp->is_empty()) m_tiles.push_back(std::move(tmp));
 }
 
 // affine operations on contents (not border, backing)
 void screen_data::apply(const affine& af) {
-  for (auto curr = m_tiles.begin(); curr != m_tiles.end(); ++curr)
-    (*curr)->map_by(af);
+  for (const auto& owned : m_tiles) owned->map_by(af);
 }
 
 void screen_data::shift(const pair& arg) {
@@ -416,7 +373,7 @@ std::string screen_data::print_to(const format& fmt, const length& len,
     obuf << m_backing->print_to(fmt, len.units());
   }
 
-  for (auto m_tile : m_tiles) {
+  for (const auto& m_tile : m_tiles) {
     m_tile->add_to_palette();
 
     obuf << m_tile->print_to(fmt, len.units());

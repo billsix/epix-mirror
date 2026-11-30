@@ -35,6 +35,7 @@
 #ifndef EPIX_SCREEN_MASK
 #define EPIX_SCREEN_MASK
 
+#include <memory>
 #include <list>
 #include <string>
 
@@ -54,7 +55,7 @@ class screen_mask {
  public:
   virtual ~screen_mask() = default;
 
-  virtual screen_mask* clone() const = 0;
+  virtual std::unique_ptr<screen_mask> clone() const = 0;
 
   // alignment points
   pair tr() const;

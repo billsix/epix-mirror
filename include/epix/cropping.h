@@ -39,6 +39,7 @@
 #ifndef EPIX_CROPPING
 #define EPIX_CROPPING
 
+#include <memory>
 #include <string>
 
 #include "edge_data.h"
@@ -58,7 +59,7 @@ class crop_state {
   std::list<edge2d>& crop_loop(std::list<edge2d>&) const;
 
  private:
-  screen_mask* crop_state_mask;
+  std::unique_ptr<screen_mask> crop_state_mask;
 
 };  // end of class crop_state
 

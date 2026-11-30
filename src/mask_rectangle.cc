@@ -67,8 +67,8 @@ mask_rectangle::mask_rectangle(const pair& arg1, const pair& arg2)
   m_border.push_back(edge2d(bl(), br(), true));
 }
 
-mask_rectangle* mask_rectangle::clone() const {
-  return new mask_rectangle(*this);
+std::unique_ptr<screen_mask> mask_rectangle::clone() const {
+  return std::make_unique<mask_rectangle>(*this);
 }
 
 // corners and midpoints

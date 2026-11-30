@@ -55,7 +55,7 @@ class pen_arrow : public tile {
   pen_arrow(const pair& tail, const pair& head, const pen_data& line,
             const pen_data& base, double scale, double sin_th, bool head_seen);
 
-  pen_arrow* clone() const override;
+  std::unique_ptr<tile> clone() const override;
 
   pen_arrow& map_by(const affine&) override;
   pen_arrow& crop_to(const screen_mask&) override;

@@ -39,8 +39,9 @@
 #ifndef EPIX_SCREEN_DATA
 #define EPIX_SCREEN_DATA
 
-#include <string>
 #include <list>
+#include <memory>
+#include <string>
 
 #include "pairs.h"
 
@@ -64,7 +65,7 @@ class screen_data {
   screen_data& operator=(const screen_data&) = delete;
   ~screen_data();
 
-  screen_data* clone() const;
+  std::unique_ptr<screen_data> clone() const;
 
   screen_data& crop_to(const screen_mask&);
   screen_data& crop();
@@ -90,7 +91,6 @@ class screen_data {
   screen_data& backing();
 
   void add_tile(const tile&);
-  void add_tile(tile*);
 
   // wrap=true -> encapsulate in a picture, for legends
   std::string print_to(const format&, const length&, bool wrap = false) const;
@@ -139,13 +139,13 @@ class screen_data {
   pair m_bl;
   pair m_tr;
 
-  screen_mask* m_mask;
-  pen_line* m_border;
-  pen_fill* m_backing;
+  std::unique_ptr<screen_mask> m_mask;
+  std::unique_ptr<pen_line> m_border;
+  std::unique_ptr<pen_fill> m_backing;
 
   bool m_crop;
 
-  std::list<tile*> m_tiles;
+  std::list<std::unique_ptr<tile>> m_tiles;
 };  // end of class screen_data
 
 }  // namespace ePiX

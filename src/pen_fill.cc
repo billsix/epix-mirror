@@ -75,7 +75,9 @@ pen_fill::pen_fill(const Color& fill, const pen_data& line, double /*th*/,
       m_border(data),
       m_edges(data) {}
 
-pen_fill* pen_fill::clone() const { return new pen_fill(*this); }
+std::unique_ptr<tile> pen_fill::clone() const {
+  return std::make_unique<pen_fill>(*this);
+}
 
 pen_fill& pen_fill::map_by(const affine& f) {
   if (m_border.size() == 0) return *this;
