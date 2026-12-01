@@ -12,7 +12,7 @@ status=0
 echo "## environment"
 which python
 python -c 'import epix, sys; print("epix from", epix.__file__); print("prefix", sys.prefix)' || status=1
-uv --version || status=1
+pip --version || status=1
 ruff --version || status=1
 
 echo "## byte-identity harness (sample)"
