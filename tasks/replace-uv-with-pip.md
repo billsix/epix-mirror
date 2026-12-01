@@ -1,22 +1,24 @@
 # Install the image's Python packages with pip, not uv
 
-**Status:** in progress (go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-01)
-**Priority:** 3
-**Difficulty:** 2
-**Part of:** github.com/billsix/runClaudeInContainer `tasks/replace-uv-with-pip-in-python-image-advice.md` (the decision and the new rule)
+**Archived:** 2026-12-01
+**Part of:** github.com/billsix/runClaudeInContainer `tasks/archive/2026/12/01/replace-uv-with-pip-in-python-image-advice.md` (the decision and the new rule)
 
-## BLUF
+The image no longer uses uv (rule: runClaudeInContainer `tasks/reference/python-coding-standard.md`,
+"Pin direct dependencies"):
 
-Replace every `uv` call in the image build, the entry scripts and `make update-pins` with pip, per
-runClaudeInContainer `tasks/reference/python-coding-standard.md` ("Pin direct dependencies"):
-`pip install --force-reinstall -c constraints.txt` for packages, plain `pip install --no-deps
---no-index --no-build-isolation -e python` for the `epix` package, and `update-pins` as a
-`pip freeze` of a clean venv. Done means no `uv` in the build, and the image and `make test` pass.
+- The venv layer installs nanobind, and with `USE_JUPYTER=1` the Jupyter set, with
+  `pip install --force-reinstall -c /tmp/constraints.txt`, so `/venv` has its own copies and
+  scripts even where a dnf package is visible through `--system-site-packages`. The cache mount is
+  `/root/.cache/pip`; `UV_LINK_MODE` became `PIP_DISABLE_PIP_VERSION_CHECK=1`.
+- The editable install of `python/` (baked, `entrypoint/shell.sh`, `entrypoint/jupyter.sh`) is
+  plain pip.
+- `make update-pins` installs `entrypoint/image-requirements.in` into a clean venv in the image and
+  writes its `pip freeze --all` (minus pip) as `constraints.txt`.
+- `uv` left `entrypoint/01-install-base.sh`; `tools/verify_image.sh` prints `pip --version` instead
+  of `uv --version`; `CLAUDE.md` and `README.md` say pip. `constraints.txt` is unchanged.
 
-## Context
-
-- uv sites: the venv layer in `Dockerfile` (with `UV_LINK_MODE`), the baked editable install,
-  `entrypoint/shell.sh`, `entrypoint/jupyter.sh`, the `update-pins` recipe, `uv` in
-  `entrypoint/01-install-base.sh`, and `uv --version` in `tools/verify_image.sh`.
-- Docs: `CLAUDE.md` (the image paragraph) and `README.md`.
-- No CI workflow, so the check is `make image`, `make test` and `tools/verify_image.sh`.
+**Checked 2026-12-01 (nested, default flags, so Jupyter included):** `make image`, `make test`
+(81/81 ports identical in one process) and `make format` exit 0, and format changed nothing.
+`make shell-exec SCRIPT=tools/verify_image.sh` exits 0: `epix` imports from the mount, with
+`/venv` as the prefix. `make update-pins` produced the same package names as the committed file,
+which was then restored. No CI workflow.
