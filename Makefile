@@ -112,8 +112,8 @@ shell: ## Interactive dev shell (live tree bind-mounted; epix/elaps/flix on PATH
 
 .PHONY: shell-exec
 shell-exec: ## Run a script/command in the shell env (no TTY): make shell-exec SCRIPT=path | CMD='...'
-	$(REQUIRE_IMAGE)
 	@[ -n "$(SCRIPT)$(CMD)" ] || { echo 'usage: make shell-exec SCRIPT=<repo-relative path> | CMD="..."'; exit 2; }
+	$(REQUIRE_IMAGE)
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh $(SHELL_EXEC_ARGS)
 
 .PHONY: lib
