@@ -50,7 +50,8 @@
 
 namespace ePiX {
 
-picture_data::picture_data() : m_format(new eepic()), m_palette() {}
+picture_data::picture_data()
+    : m_format(std::make_unique<eepic>()), m_palette() {}
 
 picture_data::picture_data(const picture_data& pd)
     : the_unitlength(pd.the_unitlength),
@@ -65,7 +66,7 @@ picture_data::picture_data(const picture_data& pd)
 
 picture_data& picture_data::operator=(const picture_data& pd) {
   if (this != &pd) {
-    format* tmp_fmt(pd.m_format->clone());
+    std::unique_ptr<format> tmp_fmt(pd.m_format->clone());
 
     // okay, safe to muck with our data
     the_unitlength = pd.the_unitlength;
@@ -75,8 +76,7 @@ picture_data& picture_data::operator=(const picture_data& pd) {
     the_canvas = pd.the_canvas;
     the_page = pd.the_page;
 
-    delete m_format;
-    m_format = tmp_fmt;
+    m_format = std::move(tmp_fmt);
 
     m_palette = pd.m_palette;
 
@@ -87,15 +87,14 @@ picture_data& picture_data::operator=(const picture_data& pd) {
   return *this;
 }  // end of copy assignment
 
-picture_data::~picture_data() { delete m_format; }
+picture_data::~picture_data() = default;
 
 void picture_data::reset() {
   the_unitlength = length();
   the_hoffset = length();
   the_voffset = length();
 
-  delete m_format;
-  m_format = new eepic();
+  m_format = std::make_unique<eepic>();
   m_palette.clear();
   m_pre_writes.clear();
   m_post_writes.clear();
@@ -106,7 +105,10 @@ picture_data& picture_data::add_to_palette(const Color& col) {
   return *this;
 }
 
-void picture_data::set_format(const format& fmt) { m_format = fmt.clone(); }
+void picture_data::set_format(const format& fmt) {
+  m_format =
+      fmt.clone();  // cloned before the old one goes: fmt may be *m_format
+}
 
 void picture_data::print() { print_to(*m_format); }
 

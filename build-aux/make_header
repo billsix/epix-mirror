@@ -11,15 +11,24 @@ HEADERS="enums.h length.h interval.h triples.h Complex.h functions.h pairs.h \
      plots.h surface.h data_mask.h data_file.h data_bins.h geometry.h \
      Sline.h"
 
-# N.B. Spaces in 2nd line are properly adjusted
+# A header named above and absent would otherwise give a shorter epix.h and success.
+for header in $HEADERS; do
+    if [ ! -f "$header" ]; then
+        echo "make_header: $header is listed in HEADERS and is not in $(pwd)" >&2
+        exit 1
+    fi
+done
+
+# The banner carries no date and no path, so the same sources give the same file.
 cat <<HEADER_HEADER > $HEADER_FILE
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\\
- *  $HEADER_FILE -- Automatically created on $(date)  *
+ *  epix.h -- Automatically created from the headers of include/epix  *
 \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 #include <iostream>
 #include <vector>
 #include <list>
+#include <memory>
 #include <set>
 #include <algorithm>
 #include <string>
@@ -36,5 +45,3 @@ cat $HEADERS | grep -v "#include" >> $HEADER_FILE
 
 echo >> $HEADER_FILE
 echo "#endif /* EPIX_H */" >> $HEADER_FILE
-
-exit 0;

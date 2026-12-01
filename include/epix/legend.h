@@ -34,11 +34,14 @@
 #ifndef EPIX_LEGEND
 #define EPIX_LEGEND
 
+#include <list>
+#include <memory>
 #include <string>
 
 #include "enums.h"
 
 #include "Color.h"
+#include "triples.h"
 
 namespace ePiX {
 
@@ -86,7 +89,7 @@ class legend {
   double m_key_size;
   double m_label_skip;
 
-  std::list<legend_item*> m_items;
+  std::list<std::unique_ptr<legend_item>> m_items;
 };  // end of legend class
 
 }  // namespace ePiX

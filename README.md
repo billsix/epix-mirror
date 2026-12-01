@@ -86,13 +86,15 @@ make shell-exec CMD='...'   # same env, no TTY (or SCRIPT=<repo-relative path>)
 make format                 # clang-format (C++) + ruff (Python), in place
 make lib                    # build libepix.a + driver scripts (meson)
 make build                  # full build: libepix.a + Python extension
+make test                   # build (warnings are errors), then every check: ports, regressions, stub, headers, types
+make type-check             # just the Python type check (ty)
 make examples               # render samples/+doc/ -> ./output (.eepic)
 make examples RENDER=pdf    # ... also render PDFs
 make examples-anim          # render .flx animations -> ./output/anim
 make py-ext                 # build just the Python (nanobind) extension (see below)
-make jupyter                # JupyterLab on :8888 (builds the extension first)
+make jupyter                # JupyterLab on http://127.0.0.1:8888/lab, this machine only (builds the extension first)
 make notebooks              # convert notebooks/*.py (jupytext) -> .ipynb
-make asan                   # AddressSanitizer smoke test of the library (dev aid)
+make sanitize               # every figure under UBSan (trap) and ASan; `make image` runs it too
 make update-pins            # regenerate constraints.txt (network)
 make image-export           # save the image to a tar; make image-import FILE=... loads one
 make help                   # every target

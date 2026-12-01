@@ -32,6 +32,7 @@
 
 #ifndef EPIX_LEGEND_TILE
 #define EPIX_LEGEND_TILE
+#include <list>
 #include <string>
 
 #include "enums.h"
@@ -56,7 +57,8 @@ class legend_tile : public tile {
  public:
   legend_tile(const pair& here, const pair& offset, epix_label_posn align,
               const label_state& style, const pen_data& item_border,
-              double key_size, double skip, std::list<legend_item*> items);
+              double key_size, double skip,
+              const std::list<std::unique_ptr<legend_item>>& items);
 
   legend_tile(const legend_tile&);
   legend_tile& operator=(const legend_tile&);
@@ -65,7 +67,7 @@ class legend_tile : public tile {
   legend_tile& map_by(const affine&) override;
   legend_tile& crop_to(const screen_mask&) override;
 
-  legend_tile* clone() const override;
+  std::unique_ptr<tile> clone() const override;
 
   bool is_empty() const override;
 
@@ -85,7 +87,7 @@ class legend_tile : public tile {
   double m_key_size;    // dims of key boxes in pt
   double m_label_skip;  // \hskip between box and item value
 
-  std::list<legend_item*> m_items;
+  std::list<std::unique_ptr<legend_item>> m_items;
 };  // end of class legend_tile
 
 }  // namespace ePiX

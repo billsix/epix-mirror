@@ -48,6 +48,7 @@
 #ifndef EPIX_COLOR
 #define EPIX_COLOR
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -84,7 +85,7 @@ class Color {
   std::vector<double> densities() const;
 
  private:
-  Color_Base* m_color;
+  std::unique_ptr<Color_Base> m_color;
   double m_alpha;
 
 };  // end of class Color

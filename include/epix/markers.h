@@ -49,6 +49,7 @@
 #include <string>
 
 #include "enums.h"
+#include "triples.h"
 
 namespace ePiX {
 

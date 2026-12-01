@@ -67,7 +67,9 @@ mask_diamond::mask_diamond(const pair& arg1, const pair& arg2)
   m_border.push_back(edge2d(t(), l(), true));
 }
 
-mask_diamond* mask_diamond::clone() const { return new mask_diamond(*this); }
+std::unique_ptr<screen_mask> mask_diamond::clone() const {
+  return std::make_unique<mask_diamond>(*this);
+}
 
 // corners and midpoints
 double mask_diamond::h_min() const { return m_hmin; }

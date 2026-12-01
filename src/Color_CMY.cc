@@ -62,7 +62,9 @@ Color_Base::RGB_Densities CMY_Color::to_rgb() const {
   return Color_Base::RGB_Densities(1 - cyan, 1 - magenta, 1 - yellow);
 }
 
-CMY_Color* CMY_Color::clone() const { return new CMY_Color(*this); }
+std::unique_ptr<Color_Base> CMY_Color::clone() const {
+  return std::make_unique<CMY_Color>(*this);
+}
 
 CMY_Color& CMY_Color::filter(const Color_Base& color) {
   Color_Base::RGB_Densities s(color.to_rgb());

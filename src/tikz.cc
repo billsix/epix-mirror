@@ -63,7 +63,9 @@ tikz::tikz()
       m_lwidth(PLAIN_WIDTH),
       m_units(the_picture().the_unitlength.units()) {}
 
-tikz* tikz::clone() const { return new tikz(*this); }
+std::unique_ptr<format> tikz::clone() const {
+  return std::make_unique<tikz>(*this);
+}
 
 // Filled region with specified Cartesian edges, offset, and color
 std::string tikz::print_fill(const std::list<edge2d>& edges, const pair& offset,
@@ -159,13 +161,6 @@ std::string tikz::end_picture() const {
 // Actual work done in start_picture
 std::string tikz::set_unitlength(const std::string& /*len*/) const {
   return "";
-  /*
-  std::stringstream obuf;
-
-  obuf << "\\setlength{\\unitlength}{1" << len << "}%" << std::endl;
-
-  return obuf.str();
-  */
 }
 
 void tikz::reset_state() const {

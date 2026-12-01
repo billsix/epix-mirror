@@ -1,5 +1,5 @@
 /*
- * splinee_data.h -- ePiX parametric spline functions
+ * spline_data.h -- ePiX parametric spline functions
  *
  * This file is part of ePiX, a C++ library for creating high-quality
  * figures in LaTeX

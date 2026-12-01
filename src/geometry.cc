@@ -60,16 +60,6 @@ namespace ePiX {
 // Flag for type of projection to the sphere
 enum sphere_proj_type { RADIAL, STEREO_N, STEREO_S };
 
-// point constructor in geographic coords on specified sphere/frame
-P sphere_posn(double lat, double lngtd, const Sphere& S, const frame& coords) {
-  double rad(S.radius());
-
-  return S.center() +
-         rad * Cos(lat) *
-             (Cos(lngtd) * coords.sea() + Sin(lngtd) * coords.sky()) +
-         rad * Sin(lat) * coords.eye();
-}
-
 // latitudes and longitudes
 void draw_latitude(double lat, double lngtd_min, double lngtd_max, bool front,
                    const Sphere& S, const frame& coords) {

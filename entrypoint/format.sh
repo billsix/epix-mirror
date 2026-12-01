@@ -19,7 +19,7 @@ export VIRTUAL_ENV_DISABLE_PROMPT=1
 status=0
 
 echo "clang-format (C++) ..."
-find src include/epix python/epix build-aux \
+find src include/epix python/epix build-aux tests \
      \( -name '*.cc' -o -name '*.h' \) ! -name 'epix.h' -print0 \
     | xargs -0 -r clang-format -i || status=1
 

@@ -122,12 +122,6 @@ class d_bin {
 
   double ht(double scale) const { return 0.5 * scale * m_dbl_count; }
 
-  P loc(double scale) const {
-    return P(0.5 * (m_lo + m_hi), 0.5 * scale * m_dbl_count);
-  }
-
-  d_bin* clone() const { return new d_bin(*this); }
-
  private:
   double m_lo, m_hi;  // end values
 
@@ -144,53 +138,20 @@ data_bins::data_bins(double lo, double hi, unsigned int n)
       m_pop(0),
       m_cut_hits(0),
       m_cuts_locked(false) {
-  // divide [lo, hi] into n pieces (n>0), or into unit pieces (n=0)
+  // divide [lo, hi] into n pieces (n>0), or into unit pieces (n=0); a range
+  // shorter than one unit is one piece
   unsigned int ct(n > 0 ? n : (unsigned int)(m_hi_val - m_lo_val));
+  if (ct == 0) ct = 1;
   const double dx((m_hi_val - m_lo_val) / ct);
 
   for (unsigned int i = 0; i <= ct; ++i) m_cuts.push_back(m_lo_val + i * dx);
 }
 
-data_bins::data_bins(const data_bins& db)
-    : m_lo_val(db.m_lo_val),
-      m_hi_val(db.m_hi_val),
-      m_lo_ct(db.m_lo_ct),
-      m_hi_ct(db.m_hi_ct),
-      m_pop(db.m_pop),
-      m_cut_hits(db.m_cut_hits),
-      m_cuts_locked(db.m_cuts_locked),
-      m_cuts(db.m_cuts) {
-  for (auto m_bin : db.m_bins) m_bins.push_back(m_bin->clone());
-}
+data_bins::data_bins(const data_bins&) = default;
 
-data_bins& data_bins::operator=(const data_bins& db) {
-  if (this != &db) {
-    std::list<d_bin*> tmp;
-    for (auto m_bin : db.m_bins) tmp.push_back(m_bin->clone());
+data_bins& data_bins::operator=(const data_bins&) = default;
 
-    // assign data
-    m_lo_val = db.m_lo_val;
-    m_hi_val = db.m_hi_val;
-
-    m_lo_ct = db.m_lo_ct;
-    m_hi_ct = db.m_hi_ct;
-    m_pop = db.m_pop;
-    m_cut_hits = db.m_cut_hits;
-    m_cuts_locked = db.m_cuts_locked;
-
-    // deallocate memory
-    for (auto& m_bin : m_bins) delete m_bin;
-
-    m_cuts = db.m_cuts;
-    swap(m_bins, tmp);
-  }
-
-  return *this;
-}
-
-data_bins::~data_bins() {
-  for (auto& m_bin : m_bins) delete m_bin;
-}
+data_bins::~data_bins() = default;
 
 data_bins& data_bins::cut(double x) {
   if (m_cuts_locked)
@@ -226,7 +187,7 @@ void data_bins::histogram(double scale) const {
   // const double denom((m_hi_val - m_lo_val)/m_pop);
   const double adj(scale / m_pop);
 
-  for (auto m_bin : m_bins) m_bin->draw_area(adj);
+  for (const d_bin& m_bin : m_bins) m_bin.draw_area(adj);
 }
 
 void data_bins::bar_chart(double scale) const {
@@ -237,7 +198,7 @@ void data_bins::bar_chart(double scale) const {
 
   const double adj(scale / m_pop);  // scale=1 -> ht=frac of pop in bin
 
-  for (auto m_bin : m_bins) m_bin->draw_ht(adj);
+  for (const d_bin& m_bin : m_bins) m_bin.draw_ht(adj);
 }
 
 // piecewise-cubic interpolation of bar_chart
@@ -251,15 +212,15 @@ void data_bins::plot(double scale) const {
   std::vector<P> vertices;
 
   auto bn(m_bins.begin());
-  vertices.push_back(P((*bn)->lo(), 0));
+  vertices.push_back(P(bn->lo(), 0));
 
   for (bn = m_bins.begin(); bn != m_bins.end(); ++bn) {
-    vertices.push_back(P((*bn)->lo(), (*bn)->ht(scale / m_pop)));
-    vertices.push_back(P((*bn)->hi(), (*bn)->ht(scale / m_pop)));
+    vertices.push_back(P(bn->lo(), bn->ht(scale / m_pop)));
+    vertices.push_back(P(bn->hi(), bn->ht(scale / m_pop)));
   }
 
   --bn;  // last bin
-  vertices.push_back(P((*bn)->hi(), 0));
+  vertices.push_back(P(bn->hi(), 0));
 
   const unsigned int N(vertices.size());
 
@@ -290,10 +251,10 @@ void data_bins::initialize() {
       ++next;
 
       if (next != m_cuts.end() && *curr != *next)
-        m_bins.push_back(new d_bin(*curr, *next));
+        m_bins.emplace_back(*curr, *next);
 
       else if (*curr != m_hi_val)
-        m_bins.push_back(new d_bin(*curr, m_hi_val));
+        m_bins.emplace_back(*curr, m_hi_val);
     }
   }
 }
@@ -304,13 +265,17 @@ void data_bins::initialize() {
 void data_bins::insert(double x) {
   ++m_pop;
 
+  // A range of zero width has no bins: the datum is counted and belongs to
+  // none.
+  if (m_bins.empty()) return;
+
   auto p(m_bins.begin());
 
   // check end bins first
   if (x <= m_lo_val) {
     ++m_lo_ct;
     if (fabs(x - m_lo_val) < EPIX_EPSILON) {
-      (*p)->add_datum(x);
+      p->add_datum(x);
       m_cut_hits += 2;
     }
     return;
@@ -321,7 +286,7 @@ void data_bins::insert(double x) {
     if (fabs(x - m_hi_val) < EPIX_EPSILON) {
       p = m_bins.end();
       --p;
-      (*p)->add_datum(x);
+      p->add_datum(x);
       m_cut_hits += 2;
     }
     return;
@@ -334,7 +299,7 @@ void data_bins::insert(double x) {
   // try "normal" bins serially
   while (success < 0.75 && p != m_bins.end())  // success is a half-integer
   {
-    double ct((*p++)->add_datum(x));  // 1 for yes, 0.5 for endpt, 0 for no
+    double ct((p++)->add_datum(x));  // 1 for yes, 0.5 for endpt, 0 for no
     success += ct;
     if (fabs(ct - 0.5) < EPIX_EPSILON) ++m_cut_hits;
   }

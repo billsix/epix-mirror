@@ -44,7 +44,7 @@ class CMY_Color : public Color_Base {
   explicit CMY_Color(double c = 1, double m = 1, double y = 1);
   CMY_Color(const RGB_Densities&);
 
-  CMY_Color* clone() const override;
+  std::unique_ptr<Color_Base> clone() const override;
 
   CMY_Color& filter(const Color_Base&) override;
 

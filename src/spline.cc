@@ -38,7 +38,10 @@
 namespace ePiX {
 // natural spline constructor
 n_spline::n_spline(const std::vector<P>& data, bool loop) : m_vertices(data) {
-  if (loop) m_vertices.push_back(m_vertices.at(0));
+  if (loop && !m_vertices.empty()) m_vertices.push_back(m_vertices.at(0));
+
+  // Fewer than two points: no segment, so no coefficients, and data() is empty.
+  if (m_vertices.size() < 2) return;
 
   const unsigned int N(m_vertices.size() - 1);
 
@@ -86,8 +89,8 @@ n_spline::n_spline(const std::vector<P>& data, bool loop) : m_vertices(data) {
     tmp_u.at(i) -= ratio * tmp_u.at(i - 1);
   }
 
-  tmp_m.at(N) = tmp_u.at(N - 1) / tmp_D.at(N - 1);
-
+  // Natural: S" is zero at both ends, so m_0 and m_N keep their initial zero
+  // and the back substitution starts at m_{N-1}.
   for (unsigned int i = N - 1; 0 < i; --i)
     tmp_m.at(i) = (tmp_u.at(i) - tmp_C.at(i) * tmp_m.at(i + 1)) / tmp_D.at(i);
 
@@ -113,7 +116,9 @@ n_spline::n_spline(const std::vector<P>& data, bool loop) : m_vertices(data) {
 
 path n_spline::data(const unsigned int num_pts) const {
   path value;
-  for (unsigned int i = 0; i < m_vertices.size() - 1; ++i) {
+  if (num_pts == 0) return value;  // no points asked for; dx would divide by it
+
+  for (std::vector<P>::size_type i = 0; i + 1 < m_vertices.size(); ++i) {
     const double Xmin(m_vertices.at(i).x1());
     const double dx((m_vertices.at(i + 1).x1() - Xmin) / num_pts);
 

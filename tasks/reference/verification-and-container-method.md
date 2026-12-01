@@ -43,6 +43,16 @@ fundamental incompatibilities:
 That's why a mismatch is almost always a one-line porting fix, and why the whole
 effort is tractable.
 
+**The harness enforces "the same `libepix`".** There are two copies in the container: the
+one installed in the image at `/usr/local`, and `build/libepix.a`, which `make lib` builds
+from the sources as they are now. `entrypoint/build_py.sh` links the extension against
+`build/libepix.a` (with `build/epix.h`) when both exist, else the installed copy.
+`build-aux/verify_ports.py` picks the oracle's library by that same rule and prints it with
+each result (`cube: PASS (libepix: /epix/build/libepix.a)`). It reports a port as failed when
+the extension is older than `python/epix/_epix.cc` or than that library, because the two
+sides would then run different code. `make test` depends on `make build`, so both are fresh
+when it runs.
+
 ## 3. How the original and the Python version are actually run and compared
 
 This is the part that was unclear. It's all in **`build-aux/verify_ports.py`**, run
@@ -56,8 +66,8 @@ eepic — which the binding produced via libepix's `print_eepic()` into a temp f
 
 **(b) Build + run the C++ oracle.** The original `samples/NAME.xp` is a complete
 C++ `main()`. The harness:
-  1. compiles it with `g++ -std=c++20 -DEPIX_FMT_EEPIC -I/usr/local/include
-     -lepix` to a temp binary, then
+  1. compiles it with `g++ -std=c++20 -DEPIX_FMT_EEPIC -I<include> -L<lib dir>
+     -lepix` to a temp binary (the library chosen as in §2), then
   2. runs that binary and captures its **stdout** — which is the figure's eepic.
 
   The `-DEPIX_FMT_EEPIC` forces the eepic backend even for samples that call
@@ -91,7 +101,18 @@ as `tools/one_process_check.py` (`all`, or `all --no-reset` for the control). Th
 harness still
 runs each `verify_ports.py NAME` in its **own fresh Python process** and `os._exit`s
 at the end, so one failing port can't affect the next. You verify one name per
-process; to do several, you loop in the shell (see §5).
+process; `tools/test.sh` loops over all of them.
+
+**The whole gate: `make test`.** It runs `make build`, then `tools/test.sh` in one
+container: every port (each notebook that has a sample of the same name, less `hello`, a
+display demo); `tests/regressions.cc`, one case per bug fixed in libepix; `tools/check_stub.sh`;
+`tools/check_headers.sh`, each header compiled alone; `ty check` over the Python; and
+`tools/one_process_check.py all`. Every step runs, and the target fails if any failed. The
+build itself fails on a compiler warning. `make sanitize` is the other gate: every figure
+under UBSan (trap), ASan and LeakSanitizer. A check with nothing to check fails: no ports, an
+animation with no frames, an oracle that printed nothing, no notebooks, a missing or stale
+extension. `tools/verify_image.sh` remains the short smoke test of a freshly built image
+(8 ports, the stub, and the JupyterLab settings where JupyterLab is installed).
 
 ## 4. Why containers at all
 

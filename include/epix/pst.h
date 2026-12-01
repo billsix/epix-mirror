@@ -52,7 +52,7 @@ class pst : public format {
  public:
   pst();
 
-  pst* clone() const override;
+  std::unique_ptr<format> clone() const override;
 
   std::string print_fill(const std::list<edge2d>& edges, const pair& offset,
                          const Color& fill, const pen_data& line,

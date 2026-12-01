@@ -50,7 +50,7 @@ class verbatim : public tile {
   verbatim& map_by(const affine&) override;
   verbatim& crop_to(const screen_mask&) override;
 
-  verbatim* clone() const override;
+  std::unique_ptr<tile> clone() const override;
 
   bool is_empty() const override;
 

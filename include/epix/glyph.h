@@ -59,7 +59,7 @@ class glyph : public tile {
   glyph& map_by(const affine&) override;
   glyph& crop_to(const screen_mask&) override;
 
-  glyph* clone() const override;
+  std::unique_ptr<tile> clone() const override;
 
   bool is_empty() const override;
 

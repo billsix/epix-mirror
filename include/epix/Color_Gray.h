@@ -43,7 +43,7 @@ class Gray_Color : public Color_Base {
   Gray_Color(double dens = 0);
   Gray_Color(const RGB_Densities&);
 
-  Gray_Color* clone() const override;
+  std::unique_ptr<Color_Base> clone() const override;
 
   Gray_Color& filter(const Color_Base&) override;
 

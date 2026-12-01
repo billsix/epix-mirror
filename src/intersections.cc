@@ -61,7 +61,8 @@ Segment operator*(const Circle& arg1, const Circle& arg2) {
   const double rad_sum(r2 + r1);
   const double sep(norm(dir));
 
-  if (EPS < norm(arg1.perp() * arg2.perp()) ||  // non-coplanar
+  if (EPS < norm(arg1.perp() * arg2.perp()) ||  // planes not parallel
+      EPS < fabs(dir | n2) ||                   // parallel planes, apart
       rad_sum <= sep ||                         // separated
       sep <= rad_diff)                          // concentric, catches equality
     return Segment(true);

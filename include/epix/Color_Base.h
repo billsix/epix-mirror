@@ -33,6 +33,7 @@
 #ifndef EPIX_COLOR_BASE
 #define EPIX_COLOR_BASE
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -49,7 +50,7 @@ class Color_Base {
 
  public:
   virtual ~Color_Base() = default;
-  virtual Color_Base* clone() const = 0;
+  virtual std::unique_ptr<Color_Base> clone() const = 0;
 
   // blending (all non-const)
   // apply us as filter

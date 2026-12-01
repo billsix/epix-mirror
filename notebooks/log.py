@@ -76,15 +76,15 @@ class MeshElt:
 
     kind: PatchKind
     fudge: float
-    center: object = field(init=False, default=None)
-    pt1: object = field(init=False, default=None)
-    pt2: object = field(init=False, default=None)
-    pt3: object = field(init=False, default=None)
-    pt4: object = field(init=False, default=None)
-    pt5: object = field(init=False, default=None)
-    pt6: object = field(init=False, default=None)
-    pt7: object = field(init=False, default=None)
-    pt8: object = field(init=False, default=None)
+    center: Point = field(init=False, default_factory=Point)
+    pt1: Point = field(init=False, default_factory=Point)
+    pt2: Point = field(init=False, default_factory=Point)
+    pt3: Point = field(init=False, default_factory=Point)
+    pt4: Point = field(init=False, default_factory=Point)
+    pt5: Point = field(init=False, default_factory=Point)
+    pt6: Point = field(init=False, default_factory=Point)
+    pt7: Point = field(init=False, default_factory=Point)
+    pt8: Point = field(init=False, default_factory=Point)
 
     @classmethod
     def surface(cls, f, u0: float, v0: float) -> MeshElt:

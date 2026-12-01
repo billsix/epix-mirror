@@ -127,7 +127,7 @@ std::vector<double> path_state::breakpts() const { return m_breakpoints; }
 bool path_state::is_solid() const { return m_solid; }
 
 path_state& the_path_style() {
-  static auto* the_path_state(new path_state());
-  return *the_path_state;
+  static path_state the_path_state;
+  return the_path_state;
 }
 }  // namespace ePiX

@@ -66,8 +66,7 @@ class mesh {
 // A domain may be "sliced" by setting one of its coordinates to
 // a specified constant.
 //
-// Data members are public for convenience; each member ensures
-// its own well-constructedness.
+// Data members are private; the constructors keep a domain well-formed.
 //
 class domain {
  public:

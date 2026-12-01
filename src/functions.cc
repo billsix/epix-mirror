@@ -84,7 +84,13 @@ double coth(double x) { return 1.0 / tanh(x); }
 
 double asech(double x) { return log((1 + sqrt((1 - x) * (1 + x))) / x); }
 
-double acsch(double x) { return log((1 + sqrt(1 + x * x)) / x); }
+// Odd: for x < 0 the quotient below is negative, so its magnitude is used and
+// the sign restored. The positive branch is the original expression, bit for
+// bit.
+double acsch(double x) {
+  return x > 0 ? log((1 + sqrt(1 + x * x)) / x)
+               : -log((1 + sqrt(1 + x * x)) / -x);
+}
 
 double acoth(double x) { return 0.5 * log((x + 1) / (x - 1)); }
 

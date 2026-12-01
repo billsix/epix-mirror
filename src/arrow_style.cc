@@ -81,7 +81,7 @@ double arrowhead_state::inset() const { return m_inset; }
 bool arrowhead_state::fill() const { return m_fill; }
 
 arrowhead_state& the_arrowhead_style() {
-  static auto* the_arrowhead_state(new arrowhead_state());
-  return *the_arrowhead_state;
+  static arrowhead_state the_arrowhead_state;
+  return the_arrowhead_state;
 }
 }  // namespace ePiX

@@ -78,13 +78,13 @@ legend::legend(const legend& L)
       m_item_bord_width(L.m_item_bord_width),
       m_key_size(L.m_key_size),
       m_label_skip(L.m_label_skip) {
-  for (auto m_item : L.m_items) m_items.push_back(m_item->clone());
+  for (const auto& m_item : L.m_items) m_items.push_back(m_item->clone());
 }
 
 legend& legend::operator=(const legend& L) {
   if (&L != this) {
-    std::list<legend_item*> tmp;
-    for (auto m_item : L.m_items) tmp.push_back(m_item->clone());
+    std::list<std::unique_ptr<legend_item>> tmp;
+    for (const auto& m_item : L.m_items) tmp.push_back(m_item->clone());
 
     m_backing = L.m_backing;
     m_bord = L.m_bord;
@@ -102,23 +102,21 @@ legend& legend::operator=(const legend& L) {
   return *this;
 }
 
-legend::~legend() {
-  for (auto& m_item : m_items) delete m_item;
-}
+legend::~legend() = default;
 
 // add items
 legend& legend::fill_item(const std::string& text) {
-  m_items.push_back(new ePiX::fill_item(text));
+  m_items.push_back(std::make_unique<ePiX::fill_item>(text));
   return *this;
 }
 
 legend& legend::path_item(const std::string& text) {
-  m_items.push_back(new ePiX::path_item(text));
+  m_items.push_back(std::make_unique<ePiX::path_item>(text));
   return *this;
 }
 
 legend& legend::mark_item(epix_mark_type mark, const std::string& text) {
-  m_items.push_back(new ePiX::mark_item(mark, text));
+  m_items.push_back(std::make_unique<ePiX::mark_item>(mark, text));
   return *this;
 }
 

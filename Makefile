@@ -20,8 +20,8 @@ CONTAINER_NAME = epix
 # Optional-feature flags. Full image by default; a LEAN image is opt-in with
 # MINIMAL_IMAGE=1, which flips each feature OFF -- `make image MINIMAL_IMAGE=1` drops the
 # TeX-Live/ghostscript/ImageMagick rendering stack (BUILD_DOCS) and JupyterLab (USE_JUPYTER),
-# neither of which the gates need (`make build`, `make asan`, the byte-identity harness run on
-# g++ + libepix + nanobind). MINIMAL_IMAGE is a BUILD-CONTENT signal and is deliberately
+# neither of which the gates need (`make test` and `make sanitize` run on g++ + libepix +
+# nanobind). MINIMAL_IMAGE is a BUILD-CONTENT signal and is deliberately
 # SEPARATE from NESTED_PODMAN (a RUN-capability signal, used only by PODMAN_RUN_FLAGS below):
 # the sandbox does NOT auto-set MINIMAL_IMAGE, so a nested `make image` builds the full image
 # unless you ask for lean. Override a single flag too (`make image MINIMAL_IMAGE=1 BUILD_DOCS=1`).
@@ -29,6 +29,11 @@ CONTAINER_NAME = epix
 # Convention: runClaudeInContainer tasks/reference/minimal-nested-images.md.
 BUILD_DOCS  ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
 USE_JUPYTER ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
+
+# The sanitizer gate (entrypoint/sanitizer_gate.sh: every figure under UBSan in trap mode
+# and under ASan) runs during `make image`, which fails on any finding; RUN_SANITIZERS=0
+# skips it. A bare `podman build` skips it too (the Dockerfile ARG defaults to 0).
+RUN_SANITIZERS ?= 1
 
 # Host folder for rendered examples; bind-mounted into the container at /output.
 OUTPUT_DIR ?= $(CURDIR)/output
@@ -83,6 +88,13 @@ REPO_MOUNT = /epix
 # run the inline CMD, else the repo-relative SCRIPT. Prefers CMD when both are set.
 SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT))'
 
+# First line of a target that runs in the image and must not build it: say what to run
+# when the image is absent. (A prerequisite on `image` would re-run `podman build` on every
+# use, and nested that can be the whole build; it would also copy the working tree into the
+# image and install from it.)
+REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
+	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
+
 .PHONY: all
 all: image shell ## Build the image, then drop into a shell
 
@@ -91,6 +103,7 @@ image: ## Build the OCI image (full; MINIMAL_IMAGE=1 for lean -- see the flag bl
 	$(CONTAINER_CMD) build $(PODMAN_BUILD_FLAGS) \
 		--build-arg BUILD_DOCS=$(BUILD_DOCS) \
 		--build-arg USE_JUPYTER=$(USE_JUPYTER) \
+		--build-arg RUN_SANITIZERS=$(RUN_SANITIZERS) \
 		-t $(CONTAINER_NAME) .
 
 .PHONY: shell
@@ -98,7 +111,8 @@ shell: ## Interactive dev shell (live tree bind-mounted; epix/elaps/flix on PATH
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) -it $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh
 
 .PHONY: shell-exec
-shell-exec: image ## Run a script/command in the shell env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+shell-exec: ## Run a script/command in the shell env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+	$(REQUIRE_IMAGE)
 	@[ -n "$(SCRIPT)$(CMD)" ] || { echo 'usage: make shell-exec SCRIPT=<repo-relative path> | CMD="..."'; exit 2; }
 	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh $(SHELL_EXEC_ARGS)
 
@@ -110,6 +124,18 @@ lib: ## Build libepix.a + driver scripts (meson) from the bind-mounted sources
 
 .PHONY: build
 build: lib py-ext ## Full build: libepix.a + the Python extension (reflects edited sources)
+
+# Depends on `build`, so the oracle and the extension both come from the sources as they
+# are now (tools/test.sh says what runs). Not on `image`: nested, that would rebuild it.
+.PHONY: test
+test: build ## Run every check: all ports against their C++ samples, the type stub, the one-process check
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh \
+		-c 'cd $(REPO_MOUNT) && exec bash tools/test.sh'
+
+.PHONY: type-check
+type-check: ## Type-check the Python (ty): the package, the notebooks, tools/ and build-aux/
+	$(CONTAINER_CMD) run --rm $(PODMAN_RUN_FLAGS) $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh \
+		-c 'cd $(REPO_MOUNT) && ty check python notebooks tools build-aux'
 
 .PHONY: examples
 examples: ## Render samples/+doc/ figures -> $(OUTPUT_DIR) (.eepic; add RENDER=pdf for PDF)
@@ -134,20 +160,22 @@ py-ext: ## Build the nanobind extension (_epix*.so); links build/libepix.a if pr
 	$(RUN) \
 		$(SRC_MOUNT) \
 		-v $(CURDIR)/entrypoint/build_py.sh:/build_py.sh:Z \
+		-e EPIX_WERROR=1 \
 		$(CONTAINER_NAME) /build_py.sh
 
-.PHONY: asan
-asan: ## [dev] AddressSanitizer smoke over the bound libepix surface (fate: tasks/add-sanitizer-gate.md)
+.PHONY: sanitize
+sanitize: ## Sanitizer gate on the live tree: every samples/ + doc/ figure under UBSan (trap) and ASan
 	$(RUN) \
 		$(SRC_MOUNT) \
-		-v $(CURDIR)/entrypoint/asan_check.sh:/asan_check.sh:Z \
-		$(CONTAINER_NAME) /asan_check.sh
+		$(CONTAINER_NAME) $(REPO_MOUNT)/entrypoint/sanitizer_gate.sh
 
 .PHONY: jupyter
-jupyter: py-ext ## Launch JupyterLab (:8888) with the epix package; builds the extension first
+# -it: JupyterLab runs in the foreground until Ctrl-C. The port is published on the
+# host's loopback address only: the server has no token and runs as root in the container.
+jupyter: py-ext ## Launch JupyterLab (http://127.0.0.1:8888/lab) with the epix package; builds the extension first
 	$(RUN) -it \
 		$(SRC_MOUNT) $(SCRIPT_MOUNTS) \
-		-p 8888:8888 \
+		-p 127.0.0.1:8888:8888 \
 		$(CONTAINER_NAME) /usr/local/bin/jupyter.sh
 
 .PHONY: notebooks
@@ -165,7 +193,8 @@ format: ## Format C++ (clang-format) + Python (ruff) in place
 		$(CONTAINER_NAME) /format.sh
 
 .PHONY: update-pins
-update-pins: image ## (container, network) re-resolve constraints.txt, the image's pinned Python versions
+update-pins: ## (container, network) re-resolve constraints.txt, the image's pinned Python versions
+	$(REQUIRE_IMAGE)
 	$(RUN) $(SRC_MOUNT) $(CONTAINER_NAME) \
 		-c 'source /venv/bin/activate && cd $(REPO_MOUNT) && uv pip compile entrypoint/image-requirements.in --python /venv/bin/python -o constraints.txt'
 

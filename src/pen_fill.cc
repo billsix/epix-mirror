@@ -54,8 +54,6 @@
 
 namespace ePiX {
 
-using ep2 = std::list<edge2d>::const_iterator;
-
 pen_fill::pen_fill()
     : m_tint(Neutral()), m_line(Xfine()), m_style(the_path_style()) {}
 
@@ -75,7 +73,9 @@ pen_fill::pen_fill(const Color& fill, const pen_data& line, double /*th*/,
       m_border(data),
       m_edges(data) {}
 
-pen_fill* pen_fill::clone() const { return new pen_fill(*this); }
+std::unique_ptr<tile> pen_fill::clone() const {
+  return std::make_unique<pen_fill>(*this);
+}
 
 pen_fill& pen_fill::map_by(const affine& f) {
   if (m_border.size() == 0) return *this;

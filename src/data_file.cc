@@ -56,6 +56,17 @@
 namespace ePiX {
 using enum epix_mark_type;
 
+namespace {
+
+// The number of rows: the length of the first column, or 0 when there are no
+// columns (a missing or empty file).
+std::vector<double>::size_type row_count(
+    const std::vector<std::vector<double>>& columns) {
+  return columns.empty() ? 0 : columns.front().size();
+}
+
+}  // namespace
+
 const std::string default_delim("\t");
 const std::string default_commt("%");
 
@@ -119,7 +130,7 @@ std::vector<double> data_file::tokenise(std::string line) {
   // read current line into a vector of doubles
   while (pos != std::string::npos) {
     tmpStr = line.substr(0, pos);
-    line.erase(0, pos + 1);
+    line.erase(0, pos + m_delim.size());
     std::istringstream convStr(tmpStr);
 
     if (!(convStr >> tmpDbl)) {
@@ -262,7 +273,7 @@ data_file& data_file::read(const char* filename) {
 
 // transform column(s)
 data_file& data_file::transform(double f(double), unsigned int col) {
-  unsigned int rows(m_data.at(0).size());
+  unsigned int rows(row_count(m_data));
 
   if (0 < col)  // apply to selected column
     for (unsigned int i = 0; i < rows; ++i)
@@ -280,7 +291,7 @@ data_file& data_file::transform(double f(double), unsigned int col) {
 // apply f to selected columns, components of image go back to columns
 data_file& data_file::transform(P f(double, double), unsigned int col1,
                                 unsigned int col2) {
-  unsigned int rows(m_data.at(0).size());
+  unsigned int rows(row_count(m_data));
 
   for (unsigned int i = 0; i < rows; ++i) {
     P tmp(f(m_data.at(col1 - 1).at(i), m_data.at(col2 - 1).at(i)));
@@ -294,7 +305,7 @@ data_file& data_file::transform(P f(double, double), unsigned int col1,
 
 data_file& data_file::transform(P f(double, double, double), unsigned int col1,
                                 unsigned int col2) {
-  unsigned int rows(m_data.at(0).size());
+  unsigned int rows(row_count(m_data));
 
   for (unsigned int i = 0; i < rows; ++i) {
     P tmp(f(m_data.at(col1 - 1).at(i), m_data.at(col2 - 1).at(i), 0));
@@ -308,7 +319,7 @@ data_file& data_file::transform(P f(double, double, double), unsigned int col1,
 
 data_file& data_file::transform(P f(double, double, double), unsigned int col1,
                                 unsigned int col2, unsigned int col3) {
-  unsigned int rows(m_data.at(0).size());
+  unsigned int rows(row_count(m_data));
 
   for (unsigned int i = 0; i < rows; ++i) {
     P tmp(f(m_data.at(col1 - 1).at(i), m_data.at(col2 - 1).at(i),
@@ -324,6 +335,11 @@ data_file& data_file::transform(P f(double, double, double), unsigned int col1,
 
 // Erase rows where the data is outside of the specified range
 data_file& data_file::prune(const data_mask& dm, const unsigned int col) {
+  if (m_data.empty() || col < 1 || m_data.size() < col) {
+    epix_warning("Invalid column index in prune");
+    return *this;
+  }
+
   std::vector<std::vector<double>::iterator> iter(m_data.size());
   for (unsigned int i = 0; i < m_data.size(); i++)
     iter.at(i) = m_data.at(i).begin();
@@ -331,7 +347,7 @@ data_file& data_file::prune(const data_mask& dm, const unsigned int col) {
   while (iter.at(0) != m_data.at(0).end()) {
     if (dm.masks(*iter.at(col - 1)))
       for (unsigned int j = 0; j < m_data.size(); j++)
-        m_data.at(j).erase(iter.at(j));
+        iter.at(j) = m_data.at(j).erase(iter.at(j));  // erase() invalidates it
 
     else
       for (unsigned int j = 0; j < m_data.size(); j++) iter.at(j)++;
@@ -354,11 +370,11 @@ data_file& data_file::prune(double rmin, double rmax, const unsigned int col) {
 double data_file::dot(unsigned int col1, unsigned int col2) const {
   double sum(0);
 
-  if ((col1 > m_data.size()) || (col2 > m_data.size()))
+  if (col1 < 1 || col2 < 1 || (col1 > m_data.size()) || (col2 > m_data.size()))
     epix_warning("Invalid column index in dot product");
 
   else
-    for (unsigned int i = 0; i < m_data.at(0).size(); ++i)
+    for (unsigned int i = 0; i < row_count(m_data); ++i)
       sum += m_data.at(col1 - 1).at(i) * m_data.at(col2 - 1).at(i);
 
   return sum;
@@ -368,26 +384,27 @@ double data_file::dot(unsigned int col1, unsigned int col2) const {
 double data_file::avg(unsigned int col1) const {
   double sum(0);
 
-  if (col1 > m_data.size())
-    epix_warning("Invalid column index in mean");
+  if (col1 < 1 || col1 > m_data.size() || row_count(m_data) == 0) {
+    epix_warning("Invalid column index, or no rows, in mean");
+    return 0;
+  }
 
-  else
-    for (unsigned int i = 0; i < m_data.at(0).size(); ++i)
-      sum += m_data.at(col1 - 1).at(i);
+  for (unsigned int i = 0; i < row_count(m_data); ++i)
+    sum += m_data.at(col1 - 1).at(i);
 
-  return sum / m_data.at(0).size();
+  return sum / row_count(m_data);
 }  // end of avg
 
 // variance (x|x) - n*\bar{x}^2
 double data_file::var(unsigned int col1) const {
   double mean(avg(col1));
 
-  return dot(col1, col1) - mean * mean * m_data.at(0).size();
+  return dot(col1, col1) - mean * mean * row_count(m_data);
 }  // end of var
 
 // covariance (x|y) - n*\bar{x}*\bar{y}
 double data_file::covar(unsigned int col1, unsigned int col2) const {
-  return dot(col1, col2) - (m_data.at(0).size()) * avg(col1) * avg(col2);
+  return dot(col1, col2) - (row_count(m_data)) * avg(col1) * avg(col2);
 }  // end of covar
 
 void data_file::regression(unsigned int col1, unsigned int col2) const {
@@ -413,8 +430,6 @@ std::vector<double> data_file::column(unsigned int n) const {
 
 // apply f to selected column
 std::vector<double> data_file::column(double f(double), unsigned int n) const {
-  // must copy data
-  std::vector<double> value(m_data.at(0).size());
   unsigned int col(n);
 
   if (col < 1 || m_data.size() < col) {
@@ -428,7 +443,9 @@ std::vector<double> data_file::column(double f(double), unsigned int n) const {
     }
   }
 
-  for (unsigned int i = 0; i < m_data.at(0).size(); ++i)
+  // must copy data
+  std::vector<double> value(row_count(m_data));
+  for (unsigned int i = 0; i < row_count(m_data); ++i)
     value.at(i) = f(m_data.at(col - 1).at(i));
 
   return value;
@@ -452,7 +469,7 @@ void data_file::write(const char* filename) const {
 
   unsigned int cols(m_data.size());
 
-  for (unsigned int j = 0; j < m_data.at(0).size(); ++j) {
+  for (unsigned int j = 0; j < row_count(m_data); ++j) {
     output << m_data.at(0).at(j);
     for (unsigned int i = 1; i < cols; ++i)
       output << m_delim << m_data.at(i).at(j);
@@ -473,7 +490,7 @@ void data_file::write(const char* fname, std::string pt_out(double, double),
   // else
   output.precision(m_precision);
 
-  for (unsigned int i = 0; i < m_data.at(0).size(); ++i) try {
+  for (unsigned int i = 0; i < row_count(m_data); ++i) try {
       output << pt_out(m_data.at(col1 - 1).at(i), m_data.at(col2 - 1).at(i));
     }
 
@@ -504,7 +521,7 @@ void data_file::tabular(const char* filename, const std::string& alignment,
          << "\\hline" << endl;
   if (legend != "") output << legend << endl << "\\hline" << endl;
 
-  for (unsigned int j = 0; j < m_data.at(0).size(); ++j) {
+  for (unsigned int j = 0; j < row_count(m_data); ++j) {
     output << "$" << truncate(m_data.at(0).at(j), m_precision) << "$";
     for (unsigned int i = 1; i < cols; ++i)
       output << " & $" << truncate(m_data.at(i).at(j), m_precision) << "$";
@@ -519,7 +536,7 @@ void data_file::tabular(const char* filename, const std::string& alignment,
 
 void data_file::plot(epix_mark_type TYPE, unsigned int col1, unsigned int col2,
                      unsigned int col3, P f(double, double, double)) const {
-  unsigned int num_entries(m_data.at(0).size());
+  unsigned int num_entries(row_count(m_data));
 
   std::vector<P> data(num_entries);
 

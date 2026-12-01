@@ -41,10 +41,21 @@ if [ "${FORCE:-0}" != 1 ] && [ -f "$OUT" ] \
    && [ "$OUT" -nt python/epix/_epix.cc ] && [ "$OUT" -nt "$LIBEPIX" ]; then
     echo "up to date: $OUT (newer than _epix.cc and $LIBEPIX; set FORCE=1 to relink)"
 else
+    # The binding is compiled on its own, with the library's warning level; Python's and
+    # nanobind's headers are system headers (-isystem), so only our code is held to it.
+    # EPIX_WERROR=1 (set by this repository's `make py-ext`) makes a warning an error;
+    # another project that runs this script with its own compiler gets warnings only.
     # nanobind bundles tsl/robin_map under ext/robin_map/include (CMake adds it; we do too).
+    OBJ=$(mktemp --suffix=.o)
+    trap 'rm -f "$OBJ"' EXIT
+    g++ -O2 -fPIC -std=c++20 -fvisibility=hidden \
+        -Wall -Wextra -Wpedantic ${EPIX_WERROR:+-Werror} \
+        -isystem "$PYINC" -isystem "$NBINC" -isystem "$NBDIR/ext/robin_map/include" \
+        -I"$EPIX_INC" \
+        -c python/epix/_epix.cc -o "$OBJ"
     g++ -O2 -shared -fPIC -std=c++20 -fvisibility=hidden \
-        -I"$PYINC" -I"$NBINC" -I"$NBDIR/ext/robin_map/include" -I"$EPIX_INC" \
-        python/epix/_epix.cc "$NBDIR/src/nb_combined.cpp" \
+        -I"$PYINC" -I"$NBINC" -I"$NBDIR/ext/robin_map/include" \
+        "$OBJ" "$NBDIR/src/nb_combined.cpp" \
         "$LIBEPIX" -lm \
         -o "$OUT"
     echo "built $OUT"

@@ -35,13 +35,13 @@ N2: int = 12
 # --- lighting.h, reimplemented ---
 @dataclass
 class Spot:
-    tint: object
-    loc: object
+    tint: epix.Color
+    loc: Point
 
 
 @dataclass
 class Fog:
-    tint: object
+    tint: epix.Color
     dens: float
 
     def apply_to(self, col: epix.Color, dist: float) -> epix.Color:
@@ -50,14 +50,14 @@ class Fog:
 
 @dataclass
 class Chip:
-    pt1: object
-    pt2: object
-    pt3: object
-    pt4: object
+    pt1: Point
+    pt2: Point
+    pt3: Point
+    pt4: Point
     shine: float
-    tint: object
-    center: object = field(init=False)
-    perp: object = field(init=False)
+    tint: epix.Color
+    center: Point = field(init=False)
+    perp: Point = field(init=False)
 
     def __post_init__(self) -> None:
         self.center = 0.25 * (self.pt1 + self.pt2 + self.pt3 + self.pt4)
@@ -91,7 +91,7 @@ class Chip:
         I_spot: float = math.pow(refl_dir | view_dir, 2)
 
         # light from spot reaching us and reflected to viewer
-        spot_refl: float = I_spot * fog.apply_to(spot.tint, spot_dist)
+        spot_refl: epix.Color = I_spot * fog.apply_to(spot.tint, spot_dist)
 
         # not shiny -> reflect mostly ambient
         refl = I_ambt * ambient.blend(spot_refl, self.shine)

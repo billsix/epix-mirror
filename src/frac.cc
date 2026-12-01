@@ -126,14 +126,15 @@ frac& frac::operator/=(const frac& arg) {
   m_num *= arg.m_denom;
   m_denom *= arg_num;
 
-  if (arg.m_num < 0) m_num = -1;
+  if (arg.m_num < 0) m_num = -m_num;
 
   return *this;
 }
 
 frac& frac::reduce() {
   unsigned int factor(__epix_gcd(m_num, m_denom));
-  m_num /= factor;
+  // In `m_num /= factor` the numerator would be converted to unsigned first.
+  m_num /= static_cast<int>(factor);
   m_denom /= factor;
 
   return *this;
@@ -160,28 +161,40 @@ frac operator*(frac arg1, const frac& arg2) { return arg1 *= arg2; }
 
 frac operator/(frac arg1, const frac& arg2) { return arg1 /= arg2; }
 
+namespace {
+
+// u < v, u == v, u > v as the sign of this difference of cross products.
+// Computed in a signed type wide enough for both: `int * unsigned int` is an
+// unsigned product, which puts every negative fraction above every positive
+// one.
+long long cross_difference(const frac& u, const frac& v) {
+  return static_cast<long long>(u.num()) * v.denom() -
+         static_cast<long long>(v.num()) * u.denom();
+}
+
+}  // namespace
+
 // (in)equality
 bool operator==(const frac& u, const frac& v) {
-  return u.num() * v.denom() == v.num() * u.denom();
+  return cross_difference(u, v) == 0;
 }
 
 bool operator!=(const frac& u, const frac& v) { return !(u == v); }
 
-// denoms are unsigned
 bool operator<(const frac& u, const frac& v) {
-  return u.num() * v.denom() < v.num() * u.denom();
+  return cross_difference(u, v) < 0;
 }
 
 bool operator>(const frac& u, const frac& v) {
-  return u.num() * v.denom() > v.num() * u.denom();
+  return cross_difference(u, v) > 0;
 }
 
 bool operator<=(const frac& u, const frac& v) {
-  return u.num() * v.denom() <= v.num() * u.denom();
+  return cross_difference(u, v) <= 0;
 }
 
 bool operator>=(const frac& u, const frac& v) {
-  return u.num() * v.denom() >= v.num() * u.denom();
+  return cross_difference(u, v) >= 0;
 }
 
 // N.B.: gcd(0,i) = |i|

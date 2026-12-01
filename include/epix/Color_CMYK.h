@@ -44,7 +44,7 @@ class CMYK_Color : public Color_Base {
   CMYK_Color(double c = 1, double m = 1, double y = 1, double k = 1);
   CMYK_Color(const RGB_Densities&);
 
-  CMYK_Color* clone() const override;
+  std::unique_ptr<Color_Base> clone() const override;
 
   CMYK_Color& filter(const Color_Base&) override;
 

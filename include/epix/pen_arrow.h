@@ -1,5 +1,5 @@
 /*
- * pen_arrow.cc -- ePiX::pen_arrow class
+ * pen_arrow.h -- ePiX::pen_arrow class
  *
  * This file is part of ePiX, a C++ library for creating high-quality
  * figures in LaTeX
@@ -42,6 +42,7 @@
 #include "path_style.h"
 #include "pen_data.h"
 #include "tile.h"
+#include "arrow_style.h"
 
 namespace ePiX {
 
@@ -55,7 +56,7 @@ class pen_arrow : public tile {
   pen_arrow(const pair& tail, const pair& head, const pen_data& line,
             const pen_data& base, double scale, double sin_th, bool head_seen);
 
-  pen_arrow* clone() const override;
+  std::unique_ptr<tile> clone() const override;
 
   pen_arrow& map_by(const affine&) override;
   pen_arrow& crop_to(const screen_mask&) override;

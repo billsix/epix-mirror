@@ -124,7 +124,7 @@ label_state::label_state(const Color& text, const Color& mask,
       the_angle(th) {}
 
 label_state& the_label_style() {
-  static auto* the_label_state(new label_state());
-  return *the_label_state;
+  static label_state the_label_state;
+  return the_label_state;
 }
 }  // namespace ePiX

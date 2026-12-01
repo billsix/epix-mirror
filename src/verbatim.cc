@@ -48,7 +48,9 @@ verbatim& verbatim::map_by(const affine& /*f*/) { return *this; }
 
 verbatim& verbatim::crop_to(const screen_mask& /*M*/) { return *this; }
 
-verbatim* verbatim::clone() const { return new verbatim(*this); }
+std::unique_ptr<tile> verbatim::clone() const {
+  return std::make_unique<verbatim>(*this);
+}
 
 bool verbatim::is_empty() const { return (m_text == ""); }
 

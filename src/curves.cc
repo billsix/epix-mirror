@@ -296,6 +296,8 @@ void spline(const P& p1, const P& p2, const P& p3, const P& p4) {
 
 // natural spline through points
 void spline(const std::vector<P>& data, unsigned int num_pts) {
+  if (data.size() < 2) return;  // no segment to draw
+
   n_spline tmp(data, data.at(0) == data.at(data.size() - 1));
   path trace(tmp.data(num_pts));
 
@@ -418,7 +420,7 @@ void grid_lines2_log(double x_lo, double x_hi, double y_lo, double y_hi,
       line(P(x_lo, y_tmp), P(x_hi, y_tmp));
     }
 
-  line(P(x_hi, y_lo), P(x_hi, y_hi));
+  line(P(x_lo, y_hi), P(x_hi, y_hi));  // draw topmost line manually
 }
 
 // global functions
@@ -501,6 +503,12 @@ P jump(int spokes, int length, const std::vector<int>& seed) {
 }
 
 void fractal(const P& p, const P& q, const int depth, const int* pre_seed) {
+  // No refinement: the segment itself. The arrays below hold one seed at least.
+  if (depth < 1) {
+    line(p, q);
+    return;
+  }
+
   int spokes(pre_seed[0]);
   int seed_length(pre_seed[1]);
   std::vector<int> seed(seed_length);

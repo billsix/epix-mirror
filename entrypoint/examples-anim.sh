@@ -47,6 +47,8 @@ echo
 shopt -s nullglob
 for flx in "$WORK/samples"/*.flx; do
     root="$(basename "${flx%.flx}")"
+    # An output left by an earlier run must not stand in for this one.
+    rm -f "$OUT/$root.$FMT"
     # -I. lets a .flx #include a sibling header (e.g. lighting.h).
     ( cd "$WORK/samples" && flix -I. "${flix_opt[@]}" -o "$OUT/$root.$FMT" "$root.flx" ) \
         >"$WORK/samples/$root.render.log" 2>&1
@@ -65,4 +67,5 @@ if [ "$fail" -gt 0 ]; then
     echo "Failed (check ImageMagick policy.xml for PS/EPS delegate blocks):"
     printf '    %s\n' "${failed_list[@]}"
 fi
-[ "$ok" -gt 0 ]
+# Every animation is expected to render: any failure fails the run.
+[ "$ok" -gt 0 ] && [ "$fail" -eq 0 ]

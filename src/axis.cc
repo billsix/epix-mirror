@@ -116,6 +116,11 @@ axis::axis(const P& tail, const P& head, unsigned int n, const P& offset,
     epix_warning("Degenerate coordinate axis");
 }
 
+axis& axis::dec() {
+  m_rep = __epix_coord_as_double;
+  return *this;
+}
+
 axis& axis::frac() {
   m_rep = __epix_coord_as_frac;
   return *this;
@@ -470,7 +475,8 @@ void __epix_log_axis_labels(const P& tail, const P& head, unsigned int n,
                             const P& offset, epix_label_posn POSN,
                             std::string f(double, double, unsigned int),
                             bool masked, unsigned int base = 10) {
-  const P step((1.0 / n) * (head - tail));
+  // n == 0 is one label, at tail; dividing by it would place that label at NaN.
+  const P step(n == 0 ? P(0, 0, 0) : (1.0 / n) * (head - tail));
 
   // get mask color, if any
   Color my_mask(masked ? the_label_style().mask_color() : Neutral());
@@ -514,8 +520,10 @@ void h_axis_log_labels(const P& tail, const P& head, const P& offset,
   const int k_lo((int)ceil(min(tail.x1(), head.x1())));
   const int k_hi((int)floor(max(tail.x1(), head.x1())));
 
-  h_axis_log_labels(P(k_lo, my_y), P(k_hi, my_y), k_hi - k_lo, offset, POSN,
-                    base);
+  if (k_hi < k_lo) return;  // no integer in range: nothing to label
+
+  h_axis_log_labels(P(k_lo, my_y), P(k_hi, my_y),
+                    static_cast<unsigned int>(k_hi - k_lo), offset, POSN, base);
 }
 
 void v_axis_log_labels(const P& tail, const P& head, const P& offset,
@@ -529,8 +537,10 @@ void v_axis_log_labels(const P& tail, const P& head, const P& offset,
   const int k_lo((int)ceil(min(tail.x2(), head.x2())));
   const int k_hi((int)floor(max(tail.x2(), head.x2())));
 
-  v_axis_log_labels(P(my_x, k_lo), P(my_x, k_hi), k_hi - k_lo, offset, POSN,
-                    base);
+  if (k_hi < k_lo) return;  // no integer in range: nothing to label
+
+  v_axis_log_labels(P(my_x, k_lo), P(my_x, k_hi),
+                    static_cast<unsigned int>(k_hi - k_lo), offset, POSN, base);
 }
 
 //// masked versions
@@ -560,7 +570,10 @@ void h_axis_log_masklabels(const P& tail, const P& head, const P& offset,
   const int k_lo((int)ceil(min(tail.x1(), head.x1())));
   const int k_hi((int)floor(max(tail.x1(), head.x1())));
 
-  h_axis_log_masklabels(P(k_lo, my_y), P(k_hi, my_y), k_hi - k_lo, offset, POSN,
+  if (k_hi < k_lo) return;  // no integer in range: nothing to label
+
+  h_axis_log_masklabels(P(k_lo, my_y), P(k_hi, my_y),
+                        static_cast<unsigned int>(k_hi - k_lo), offset, POSN,
                         base);
 }
 
@@ -575,7 +588,10 @@ void v_axis_log_masklabels(const P& tail, const P& head, const P& offset,
   const int k_lo((int)ceil(min(tail.x2(), head.x2())));
   const int k_hi((int)floor(max(tail.x2(), head.x2())));
 
-  v_axis_log_masklabels(P(my_x, k_lo), P(my_x, k_hi), k_hi - k_lo, offset, POSN,
+  if (k_hi < k_lo) return;  // no integer in range: nothing to label
+
+  v_axis_log_masklabels(P(my_x, k_lo), P(my_x, k_hi),
+                        static_cast<unsigned int>(k_hi - k_lo), offset, POSN,
                         base);
 }
 
@@ -684,7 +700,11 @@ std::string __epix_coord_as_double(double x, unsigned int digits,
 
   if (i == std::string::npos) i = val.size() - 1;
 
-  while (4 < i) {
+  // A comma goes before each group of three digits that has a digit to its
+  // left; the "$" and a minus sign before the first digit are not digits.
+  const std::string::size_type first_digit(val.find_first_of("0123456789"));
+
+  while (first_digit + 3 < i) {
     i -= 3;
     val.insert(i, ",");
   }

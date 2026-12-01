@@ -57,23 +57,25 @@ P __epix_pair2P(const pair& arg) { return P(arg.x1(), arg.x2(), 0); }
 screen::screen() = default;
 
 screen::screen(const P& arg1, const P& arg2)
-    : m_screen(new screen_data(pair(arg1.x1(), arg1.x2()),
-                               pair(arg2.x1(), arg2.x2()))) {}
+    : m_screen(std::make_unique<screen_data>(pair(arg1.x1(), arg1.x2()),
+                                             pair(arg2.x1(), arg2.x2()))) {}
 
-screen::screen(const screen& sc) : m_screen(sc.m_screen->clone()) {}
+// A default-constructed screen holds no data, and its copy holds none either.
+screen::screen(const screen& sc)
+    : m_screen(sc.m_screen ? sc.m_screen->clone() : nullptr) {}
 
 screen& screen::operator=(const screen& sc) {
   if (this != &sc) {
-    screen_data* tmp(sc.m_screen->clone());
+    std::unique_ptr<screen_data> tmp(sc.m_screen ? sc.m_screen->clone()
+                                                 : nullptr);
 
-    delete m_screen;
-    m_screen = tmp;
+    m_screen = std::move(tmp);
   }
 
   return *this;
 }
 
-screen::~screen() { delete m_screen; }
+screen::~screen() = default;
 
 // Set mask; one named function for each type of screen_mask
 screen& screen::crop_mask_rectangle(const P& sw, const P& ne) {
@@ -126,25 +128,25 @@ screen& screen::crop_mask_diamond() {
 }
 
 screen screen::extract(const P& arg1, const P& arg2) const {
-  screen value(arg1, arg2);
+  screen value;  // holds no data until the next line gives it some
 
-  value.m_screen = new screen_data(m_screen->extract(
+  value.m_screen = std::make_unique<screen_data>(m_screen->extract(
       pair(arg1.x1(), arg1.x2()), pair(arg2.x1(), arg2.x2())));
   return value;
 }
 
 screen screen::extract_diamond(const P& arg1, const P& arg2) const {
-  screen value(arg1, arg2);
+  screen value;  // holds no data until the next line gives it some
 
-  value.m_screen = new screen_data(m_screen->extract_diamond(
+  value.m_screen = std::make_unique<screen_data>(m_screen->extract_diamond(
       pair(arg1.x1(), arg1.x2()), pair(arg2.x1(), arg2.x2())));
   return value;
 }
 
 screen screen::extract_ellipse(const P& arg1, const P& arg2) const {
-  screen value(arg1, arg2);
+  screen value;  // holds no data until the next line gives it some
 
-  value.m_screen = new screen_data(m_screen->extract_ellipse(
+  value.m_screen = std::make_unique<screen_data>(m_screen->extract_ellipse(
       pair(arg1.x1(), arg1.x2()), pair(arg2.x1(), arg2.x2())));
   return value;
 }

@@ -1,9 +1,7 @@
 // asan_smoke.cc -- exercises the libepix surface the Python bindings cover, so
-// `make asan` (AddressSanitizer) catches latent memory bugs in that surface as
-// the bound API grows. Mirror new bindings here when you add them.
-//
-// DEV-ONLY (paired with libasan in the image + the `asan` Makefile target).
-// REMOVE in the final cleanup phase -- see the python-bindings task doc.
+// the sanitizer gate (entrypoint/sanitizer_gate.sh, which runs this beside the
+// samples) catches undefined behaviour and memory errors in that surface as the
+// bound API grows. Mirror new bindings here when you add them.
 #include "epix.h"
 using namespace ePiX;
 
@@ -164,6 +162,26 @@ int main() {
 
   // batch 5: 3-D fields F(x,y,z)
   ode_plot(color3, P(1, 0, 0), 0, 2, 20);
+  ode_plot(color3, P(1, 0, 0), 2, 20);
+  surface(color3, domain(P(-1, -1, 0), P(1, 1, 0), mesh(4, 4)), 0);
+  cyan();
+  // the log axes and grids, the splines, and the other output formats
+  h_log_axis(P(0, 0), P(2, 0), 2);
+  v_log_axis(P(0, 0), P(0, 2), 2);
+  log_grid(P(0, 0), P(2, 2), 2, 2);
+  log_grid(2, 2);
+  log1_grid(P(0, 0), P(2, 2), 2, 2);
+  log1_grid(2, 2);
+  log2_grid(P(0, 0), P(2, 2), 2, 2);
+  log2_grid(2, 2);
+  spline(P(0, 0), P(1, 1), P(2, 0));
+  spline(P(0, 0), P(1, 1), P(2, 0), 8);
+  spline(P(0, 0), P(1, 1), P(2, 0), P(3, 1));
+  spline(P(0, 0), P(1, 1), P(2, 0), P(3, 1), 8);
+  spline(std::vector<P>{P(0, 0), P(1, 1), P(2, 0)}, 8);
+  print_tikz("/tmp/asan_smoke.tikz");
+  print_pst("/tmp/asan_smoke.pst");
+  eepic_format();
   dart_field(color3, domain(P(-1, -1, -1), P(1, 1, 1), mesh(3, 3, 2)), 0.5);
 
   // batch 7: magenta/Neutral/clip_box(P)

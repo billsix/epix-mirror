@@ -1,5 +1,5 @@
 /*
- * mask_diamond.h -- ePiX:: rectangular screen_mask for cropping
+ * mask_diamond.h -- ePiX:: diamond-shaped screen_mask for cropping
  *
  * This file is part of ePiX, a C++ library for creating high-quality
  * figures in LaTeX
@@ -56,7 +56,7 @@ class mask_diamond : public screen_mask {
   // mask_diamond() { }
   mask_diamond(const pair& arg1, const pair& arg2);
 
-  mask_diamond* clone() const override;
+  std::unique_ptr<screen_mask> clone() const override;
   double h_min() const override;
   double h_max() const override;
   double h_size() const override;

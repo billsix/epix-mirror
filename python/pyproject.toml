@@ -8,9 +8,11 @@ version = "1.2.22"
 description = "Python front-end for ePiX — build/figures for LaTeX, with inline notebook display"
 requires-python = ">=3.9"
 license = { text = "GPL-2.0-or-later" }
-# Phase 1 has no runtime deps: render shells out to the installed `elaps`/`gs`
-# toolchain (baked into the container image). Phase 2 adds the nanobind
-# extension module (built via meson-python) so figures are built in-process.
+# No runtime dependencies: rendering shells out to the installed `elaps`/`gs`
+# toolchain (in the container image). The nanobind extension epix/_epix*.so is NOT
+# built by this file: entrypoint/build_py.sh (`make py-ext`) builds it into the source
+# tree, so only an editable install has it, and `pip install python/` gives a package
+# whose `import epix` fails. Building it from here is tasks/meson-python-option.md.
 dependencies = []
 
 [project.optional-dependencies]
@@ -40,10 +42,12 @@ line-length = 88
 # that tools/check_stub.sh can compare it byte for byte; ruff must not reformat it.
 extend-exclude = ["build", "output", "tasks", "python/epix/_epix.pyi"]
 
-# The package supports Python >= 3.9 (requires-python), but tools/ runs only in the
-# image, on its Python 3.15, and uses `match`, so lint it as that version.
+# The package supports Python >= 3.9 (requires-python), but tools/ and build-aux/ run
+# only in the image, on its Python 3.15, and use `match`, so lint them as py314, the
+# newest version this ruff accepts as a target.
 [tool.ruff.per-file-target-version]
 "tools/*.py" = "py314"
+"build-aux/*.py" = "py314"
 
 [tool.ruff.lint]
 # The shared cross-project tier (runClaudeInContainer

@@ -64,8 +64,6 @@
 
 namespace ePiX {
 
-using dolci = std::list<domain>::const_iterator;
-
 const double INF(EPIX_INFTY);
 
 // Are args endpoints of a plottable edge?

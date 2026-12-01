@@ -70,7 +70,7 @@ Sphere& Sphere::move_to(const P& arg) {
   return *this;
 }
 
-Sphere& Sphere::scale(double& arg) {
+Sphere& Sphere::scale(double arg) {
   if (!m_malformed) m_rad *= arg;
   return *this;
 }

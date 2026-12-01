@@ -61,7 +61,7 @@ class screen_broker {
   void reset();
 
  private:
-  std::list<screen*> m_screens;
+  std::list<screen*> m_screens;  // borrowed: each screen belongs to its creator
 
   // forbid copying
   screen_broker(const screen_broker&) = delete;

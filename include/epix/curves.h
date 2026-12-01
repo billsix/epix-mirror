@@ -58,7 +58,6 @@ void triangle(const P&, const P&, const P&);
 void quad(const P&, const P&, const P&, const P&);
 
 void rect(const P&, const P&);
-void rect(const P&, const P&, bool solid);
 
 // arrows
 void arrow(const P& tail, const P& head, double scale = 1);

@@ -52,7 +52,7 @@ class eepic : public format {
  public:
   eepic();
 
-  eepic* clone() const override;
+  std::unique_ptr<format> clone() const override;
 
   // Filled region with specified Cartesian edges, offset, and color
   std::string print_fill(const std::list<edge2d>& edges, const pair& offset,

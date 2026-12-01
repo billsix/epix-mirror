@@ -51,6 +51,7 @@
 #include <list>
 
 #include "constants.h"
+#include "edge_data.h"
 
 namespace ePiX {
 

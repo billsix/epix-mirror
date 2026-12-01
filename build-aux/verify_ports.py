@@ -1,73 +1,131 @@
 #!/usr/bin/env python3
-"""Verify ported notebooks reproduce their C++ sample's figure, byte-identically.
+"""Verify that a ported notebook reproduces its C++ sample's figure, byte for byte.
 
-For each NAME, execute notebooks/NAME.py (a jupytext percent notebook is valid
-Python — markdown is comments, code cells run), grab its result object (`fig` for
-a figure, `anim` for an animation), and diff its eepic against the oracle:
+For NAME, execute notebooks/NAME.py (a jupytext percent notebook is valid Python:
+markdown is comments, code cells run), take its result object (`fig` for a figure,
+`anim` for an animation), and compare its eepic with the oracle's:
 
-  - samples/NAME.xp  -> `epix` renders the oracle eepic.
-  - samples/NAME.flx -> compile once, run `./bin i count` per frame (tix = i/count,
-    exactly as flix does), diff each frame against anim.frames[i].
+  - samples/NAME.xp  -> compiled with eepic output forced, run once; its stdout is
+    the oracle eepic.
+  - samples/NAME.flx -> compiled once, then run as `./bin i count` per frame (tix =
+    i/count, exactly as flix does); each frame is compared with anim.frames[i].
 
-Run ONE name per process (state accumulates in libepix across renders); loop in
-the shell for several. Run in the container (the venv has `epix` installed
-editable from /epix/python; `make shell-exec CMD=...` sets that up).
+The oracle links the same libepix the Python extension was built from, chosen by the
+rule entrypoint/build_py.sh uses: build/libepix.a with build/epix.h when both exist,
+else the copy installed in the image. The extension must be newer than its source
+and than that library; otherwise the two sides would run different code, and the
+port is reported as a failure. The library used is printed with the result.
 
-Usage:  verify_ports.py NAME            ->  prints "NAME: PASS" or "NAME: FAIL ..."
-Exit 0 on PASS, 1 on FAIL/error.
+One name per process, so one failing port cannot affect the next; tools/test.sh
+loops over every port. Run in the container, where `epix` is installed editable
+from the repository's python/ directory.
+
+Usage:  verify_ports.py NAME   ->  prints "NAME: PASS ..." or "NAME: FAIL ..."
+Exit 0 on PASS, 1 on FAIL or error, 2 on a usage error.
 """
 
+from __future__ import annotations
+
+import dataclasses
+import gc
+import importlib.machinery
+import importlib.util
 import os
+import pathlib
 import subprocess
 import sys
 import tempfile
+from typing import Any
 
-REPO = "/epix"
-NB = os.path.join(REPO, "notebooks")
-SAMPLES = os.path.join(REPO, "samples")
+REPO: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
+NOTEBOOKS: pathlib.Path = REPO / "notebooks"
+SAMPLES: pathlib.Path = REPO / "samples"
+INSTALLED_PREFIX: pathlib.Path = pathlib.Path("/usr/local")
 
 
-def strip(s):
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
+class Library:
+    """One build of libepix: where its header is, and the archive itself."""
+
+    include: pathlib.Path
+    archive: pathlib.Path
+
+
+def strip(eepic: str) -> str:
+    """Drop the lines with run-specific text (timestamps, generator name).
+
+    Args:
+        eepic (str): a figure's eepic text.
+
+    Returns:
+        str: the text without its "Generated" and "Automatically" lines.
+    """
     return "\n".join(
         line
-        for line in s.splitlines()
+        for line in eepic.splitlines()
         if "Generated" not in line and "Automatically" not in line
     )
 
 
-def run_notebook(name):
-    ns = {}
-    with open(os.path.join(NB, name + ".py")) as f:
-        exec(compile(f.read(), name + ".py", "exec"), ns)
-    for key in ("fig", "anim"):
-        if key in ns and ns[key] is not None:
-            return ns[key]
-    raise RuntimeError("notebook defined neither `fig` nor `anim`")
+def run_notebook(name: str) -> Any:
+    """Execute notebooks/NAME.py and return the figure or animation it built.
+
+    Args:
+        name (str): the notebook's name, without `.py`.
+
+    Returns:
+        Any: the notebook's `fig` (an `epix.Figure`) or `anim` (an `epix.Animation`).
+
+    Raises:
+        RuntimeError: the notebook bound neither `fig` nor `anim`.
+    """
+    namespace: dict[str, Any] = {}
+    # the notebook's source, compiled under its own file name for tracebacks
+    exec(  # noqa: S102
+        compile((NOTEBOOKS / f"{name}.py").read_text(), f"{name}.py", "exec"),
+        namespace,
+    )
+    result: Any = namespace.get("fig") or namespace.get("anim")
+    if result is None:
+        raise RuntimeError("notebook defined neither `fig` nor `anim`")
+    return result
 
 
-def _compile(src, out, defs=()):
-    # A few samples ship an accompanying implementation file (e.g. std_F.xp +
-    # std_F.cc, normally built into a small external library); compile it in
-    # alongside the .xp so the oracle links.
-    sibling = os.path.splitext(src)[0] + ".cc"
-    extra = [sibling] if os.path.exists(sibling) else []
+def compile_oracle(
+    source: pathlib.Path, binary: pathlib.Path, library: Library
+) -> None:
+    """Compile a sample against `library`, with eepic output forced.
+
+    `-DEPIX_FMT_EEPIC` overrides any `pst_format()`/`tikz_format()` in the sample, so
+    the oracle is eepic whatever the sample asks for, like the notebook's capture.
+
+    Args:
+        source (pathlib.Path): the sample, `.xp` or `.flx`.
+        binary (pathlib.Path): where to write the executable.
+        library (Library): the libepix to compile and link against.
+
+    Raises:
+        subprocess.CalledProcessError: the compiler failed.
+    """
+    # A few samples ship an implementation file beside them (std_F.xp + std_F.cc,
+    # normally built into a small external library); it is compiled in.
+    sibling: pathlib.Path = source.with_suffix(".cc")
     subprocess.run(
         [
             "g++",
             "-std=c++20",
             "-DEPIX_FMT_EEPIC",
-            *defs,
-            "-I/usr/local/include",
+            f"-I{library.include}",
             f"-I{SAMPLES}",
             "-x",
             "c++",
-            src,
-            *extra,
-            "-L/usr/local/lib64/epix",
+            str(source),
+            *([str(sibling)] if sibling.exists() else []),
+            f"-L{library.archive.parent}",
             "-lepix",
             "-lm",
             "-o",
-            out,
+            str(binary),
         ],
         check=True,
         capture_output=True,
@@ -75,59 +133,125 @@ def _compile(src, out, defs=()):
     )
 
 
-def verify_xp(name):
-    # Oracle = the sample compiled with eepic forced (-DEPIX_FMT_EEPIC overrides any
-    # in-file pst_format()/tikz_format()), run, eepic captured from stdout. This
-    # matches the figure the eepic-rendered notebook produces, uniformly.
-    obj = run_notebook(name)
-    py = strip(obj.eepic)
-    with tempfile.TemporaryDirectory() as d:
-        binp = os.path.join(d, "bin")
-        _compile(os.path.join(SAMPLES, name + ".xp"), binp)
-        orig = strip(
-            subprocess.run(
-                [binp], cwd=d, check=True, capture_output=True, text=True
-            ).stdout
-        )
-    return py == orig, "eepic mismatch" if py != orig else ""
+def main() -> int:
 
-
-def verify_flx(name):
-    anim = run_notebook(name)
-    count = len(anim.frames)
-    with tempfile.TemporaryDirectory() as d:
-        subprocess.run(["cp", os.path.join(SAMPLES, name + ".flx"), d], check=True)
-        binp = os.path.join(d, "bin")
-        _compile(os.path.join(d, name + ".flx"), binp)
-        for i in range(count):
-            with open(os.path.join(d, "f.eepic"), "w") as fo:
-                subprocess.run([binp, str(i), str(count)], stdout=fo, check=True)
-            orig = strip(open(os.path.join(d, "f.eepic")).read())
-            if strip(anim.frames[i].eepic) != orig:
-                return False, f"frame {i} mismatch"
-    return True, ""
-
-
-def main():
-    name = sys.argv[1]
-    try:
-        if os.path.exists(os.path.join(SAMPLES, name + ".flx")):
-            ok, why = verify_flx(name)
+    def library_under_test() -> Library:
+        """The libepix that entrypoint/build_py.sh links the extension against."""
+        build: pathlib.Path = REPO / "build"
+        if (build / "libepix.a").is_file() and (build / "epix.h").is_file():
+            return Library(include=build, archive=build / "libepix.a")
         else:
-            ok, why = verify_xp(name)
-    except Exception as e:  # noqa: BLE001
-        print(f"{name}: FAIL ({type(e).__name__}: {e})")
-        sys.exit(1)
-    print(f"{name}: {'PASS' if ok else 'FAIL (' + why + ')'}")
-    # collect notebook-namespace reference cycles (e.g. a scenery holding a
-    # callable whose __globals__ points back) so nanobind's shutdown leak-check
-    # stays quiet; cosmetic, doesn't affect the result.
-    import gc
+            return Library(
+                include=INSTALLED_PREFIX / "include",
+                archive=INSTALLED_PREFIX / "lib64" / "epix" / "libepix.a",
+            )
 
-    gc.collect()
-    sys.stdout.flush()
-    os._exit(0 if ok else 1)
+    def stale_extension(library: Library) -> str | None:
+        """Why the built extension cannot stand for `library`, or None when it can."""
+        spec: importlib.machinery.ModuleSpec | None = importlib.util.find_spec(
+            "epix._epix"
+        )
+        if spec is None or spec.origin is None:
+            return "the extension epix._epix is not built (make build)"
+        extension: pathlib.Path = pathlib.Path(spec.origin)
+        built: float = extension.stat().st_mtime
+        older_than: list[str] = [
+            str(path)
+            for path in (extension.parent / "_epix.cc", library.archive)
+            if path.is_file() and path.stat().st_mtime >= built
+        ]
+        if older_than:
+            return (
+                f"{extension.name} is older than {' and '.join(older_than)} "
+                "(make build)"
+            )
+        else:
+            return None
+
+    def figure_mismatch(name: str, library: Library) -> str | None:
+        """Compare notebooks/NAME.py's figure with samples/NAME.xp; None if equal."""
+        ported: str = strip(run_notebook(name).eepic)
+        with tempfile.TemporaryDirectory() as scratch:
+            binary: pathlib.Path = pathlib.Path(scratch) / "bin"
+            compile_oracle(SAMPLES / f"{name}.xp", binary, library)
+            oracle: str = strip(
+                subprocess.run(
+                    [str(binary)],
+                    cwd=scratch,
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                ).stdout
+            )
+        if not oracle.strip():
+            return "the oracle printed no eepic"
+        elif ported != oracle:
+            return "eepic mismatch"
+        else:
+            return None
+
+    def animation_mismatch(name: str, library: Library) -> str | None:
+        """Compare notebooks/NAME.py's frames with samples/NAME.flx; None if equal."""
+        frames: list[Any] = list(run_notebook(name).frames)
+        if not frames:
+            return "the notebook's animation has no frames"
+        with tempfile.TemporaryDirectory() as scratch:
+            binary: pathlib.Path = pathlib.Path(scratch) / "bin"
+            compile_oracle(SAMPLES / f"{name}.flx", binary, library)
+            for index, frame in enumerate(frames):
+                oracle: str = strip(
+                    subprocess.run(
+                        [str(binary), str(index), str(len(frames))],
+                        cwd=scratch,
+                        check=True,
+                        capture_output=True,
+                        text=True,
+                    ).stdout
+                )
+                if not oracle.strip():
+                    return f"the oracle printed no eepic for frame {index}"
+                elif strip(frame.eepic) != oracle:
+                    return f"frame {index} mismatch"
+        return None
+
+    def failure(name: str, library: Library) -> str | None:
+        """Why NAME's port does not match its sample, or None when it does."""
+        stale: str | None = stale_extension(library)
+        if stale is not None:
+            return stale
+        elif (SAMPLES / f"{name}.flx").exists():
+            return animation_mismatch(name, library)
+        elif (SAMPLES / f"{name}.xp").exists():
+            return figure_mismatch(name, library)
+        else:
+            return f"no samples/{name}.xp or samples/{name}.flx to compare with"
+
+    match sys.argv[1:]:
+        case [name]:
+            library: Library = library_under_test()
+            why: str | None
+            try:
+                why = failure(name, library)
+            except subprocess.CalledProcessError as e:
+                why = f"{e.cmd[0]} exited {e.returncode}: {(e.stderr or '').strip()}"
+            except Exception as e:  # noqa: BLE001
+                why = f"{type(e).__name__}: {e}"
+            used: str = f"libepix: {library.archive}"
+            print(
+                f"{name}: PASS ({used})"
+                if why is None
+                else f"{name}: FAIL ({why}; {used})"
+            )
+            # Collect the notebook namespace's reference cycles (a scenery holding a
+            # callable whose __globals__ points back) and skip interpreter shutdown,
+            # so nanobind's leak report stays quiet.
+            gc.collect()
+            sys.stdout.flush()
+            os._exit(0 if why is None else 1)
+        case _:
+            print(__doc__)
+            return 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

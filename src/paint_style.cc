@@ -45,8 +45,6 @@ paint_state::paint_state()
       m_tint(Neutral()),
       m_filling(false) {}
 
-paint_state* paint_state::clone() const { return new paint_state(*this); }
-
 // set
 void paint_state::line_pen(const pen_data& pen) { m_line = pen; }
 
@@ -86,7 +84,7 @@ paint_state::paint_state(const pen_data& lp, const pen_data& bp,
     : m_line(lp), m_base(bp), m_tint(fc), m_filling(ff) {}
 
 paint_state& the_paint_style() {
-  static auto* the_paint_state(new paint_state());
-  return *the_paint_state;
+  static paint_state the_paint_state;
+  return the_paint_state;
 }
 }  // namespace ePiX

@@ -1,15 +1,13 @@
-// _epix.cc -- nanobind bindings over libepix (Phase 2).
+// _epix.cc -- nanobind bindings over libepix.
 //
 // ePiX uses a global-state drawing model: picture()/begin() set up, drawing
 // functions mutate the active picture, and print_eepic()/end() emit it. We bind
 // the free functions + value types directly; the `epix` package adds Figure /
 // figure() ergonomics + inline render on top.
 //
-// Bound surface = the Phase-0 "core tier" (functions used by >=20 demos) plus
-// the value types they need. Expand by tier (see the Phase-0 bind-list in
-// tasks/.../python-bindings-and-notebooks.md). NB: keep ASan-checking as the
-// surface grows -- libepix has latent uninitialized-pimpl bugs (screen was
-// one).
+// Bound surface = what the ported samples needed, plus the value types those
+// functions take. Mirror a new binding into build-aux/asan_smoke.cc, which the
+// sanitizer gate runs.
 
 #include <nanobind/nanobind.h>
 #include <nanobind/stl/string.h>
@@ -230,6 +228,10 @@ NB_MODULE(_epix, m) {
   m.def("end_picture", &end_picture);
   m.def("reset_state", &reset_state);
   m.def("print_eepic", &print_eepic, nb::arg("filename"));
+  // The picture as TikZ or PSTricks text, whatever format is current.
+  m.def("print_tikz", &print_tikz, nb::arg("filename"));
+  m.def("print_pst", &print_pst, nb::arg("filename"));
+  m.def("eepic_format", &eepic_format);
 
   m.def("xmin", []() { return xmin(); });
   m.def("xmax", []() { return xmax(); });
@@ -293,18 +295,35 @@ NB_MODULE(_epix, m) {
         nb::arg("lower_left"), nb::arg("upper_right"), nb::arg("nx"),
         nb::arg("ny"));
   m.def("border", static_cast<void (*)()>(&border));
+  // An axis across the bounding box. As in C++, the count defaults to the box's
+  // width (height) in units: the second overload is the call without a count.
   m.def(
-      "h_axis", [](unsigned int n) { h_axis(n, epix_label_posn::c); },
-      nb::arg("n") = 10);
+      "h_axis", [](unsigned int n, epix_label_posn align) { h_axis(n, align); },
+      nb::arg("n"), nb::arg("align") = epix_label_posn::c);
   m.def(
-      "v_axis", [](unsigned int n) { v_axis(n, epix_label_posn::c); },
-      nb::arg("n") = 10);
+      "h_axis",
+      [](epix_label_posn align) {
+        h_axis(static_cast<unsigned int>(xsize()), align);
+      },
+      nb::arg("align") = epix_label_posn::c);
+  m.def(
+      "v_axis", [](unsigned int n, epix_label_posn align) { v_axis(n, align); },
+      nb::arg("n"), nb::arg("align") = epix_label_posn::c);
+  m.def(
+      "v_axis",
+      [](epix_label_posn align) {
+        v_axis(static_cast<unsigned int>(ysize()), align);
+      },
+      nb::arg("align") = epix_label_posn::c);
 
   // ---- plot: f may return P (parametric) or float (graph y=f(t)) ----
   m.def(
       "plot",
       [](nb::callable f, double t_min, double t_max, unsigned int n) {
         g_fn = f;
+        // The two forms differ in what f returns, which only a call can show.
+        // t_min is the first point either form evaluates, so if f raises here
+        // the plot would have raised at the same place.
         nb::object probe = f(t_min);
         if (nb::isinstance<P>(probe))
           plot(tramp_P, t_min, t_max, n);
@@ -312,7 +331,7 @@ NB_MODULE(_epix, m) {
           plot(tramp_d, t_min, t_max, n);
         g_fn = nb::callable();
       },
-      nb::arg("f"), nb::arg("t_min"), nb::arg("t_max"), nb::arg("n") = 200);
+      nb::arg("f"), nb::arg("t_min"), nb::arg("t_max"), nb::arg("n"));
 
   // plot a function over a domain. Two forms share this Python signature; pick
   // by the callable's arity: f(u, v) -> P (parametric surface wireframe) vs
@@ -320,7 +339,7 @@ NB_MODULE(_epix, m) {
   m.def(
       "plot",
       [](nb::callable f, const domain& R) {
-        // Pick the form by probing the callable's arity (robust for nanobind
+        // Pick the form by the callable's parameter count (callable_takes_two):
         // f(u,v) (surface wireframe) vs f(x,y,z) (3-D box image).
         if (callable_takes_two(f)) {
           g_fn2 = f;
@@ -374,7 +393,7 @@ NB_MODULE(_epix, m) {
         envelope(tramp_P, a, b, n);
         g_fn = nb::callable();
       },
-      nb::arg("f"), nb::arg("t_min"), nb::arg("t_max"), nb::arg("n") = 200);
+      nb::arg("f"), nb::arg("t_min"), nb::arg("t_max"), nb::arg("n"));
 
   // aligned label overload: label(at, offset, text, align)
   m.def("label",
@@ -418,10 +437,76 @@ NB_MODULE(_epix, m) {
         nb::arg("lower_left"), nb::arg("upper_right"));
   m.def("triangle", &triangle, nb::arg("a"), nb::arg("b"), nb::arg("c"));
   m.def("quad", &quad, nb::arg("a"), nb::arg("b"), nb::arg("c"), nb::arg("d"));
+  // ---- log axes and grids ----
+  m.def("h_log_axis", &h_log_axis, nb::arg("tail"), nb::arg("head"),
+        nb::arg("segs"), nb::arg("align") = epix_label_posn::c,
+        nb::arg("base") = 10u);
+  m.def("v_log_axis", &v_log_axis, nb::arg("tail"), nb::arg("head"),
+        nb::arg("segs"), nb::arg("align") = epix_label_posn::c,
+        nb::arg("base") = 10u);
+  // A grid logarithmic in both directions (log_grid), in the first only
+  // (log1_grid) or in the second only (log2_grid); between two corners, or,
+  // without them, filling the bounding box.
+  m.def("log_grid",
+        static_cast<void (*)(const P&, const P&, unsigned int, unsigned int,
+                             unsigned int, unsigned int)>(&log_grid),
+        nb::arg("lower_left"), nb::arg("upper_right"), nb::arg("nx"),
+        nb::arg("ny"), nb::arg("base1") = 10u, nb::arg("base2") = 10u);
+  m.def("log_grid",
+        static_cast<void (*)(unsigned int, unsigned int, unsigned int,
+                             unsigned int)>(&log_grid),
+        nb::arg("nx"), nb::arg("ny"), nb::arg("base1") = 10u,
+        nb::arg("base2") = 10u);
+  m.def("log1_grid",
+        static_cast<void (*)(const P&, const P&, unsigned int, unsigned int,
+                             unsigned int)>(&log1_grid),
+        nb::arg("lower_left"), nb::arg("upper_right"), nb::arg("nx"),
+        nb::arg("ny"), nb::arg("base1") = 10u);
+  m.def("log1_grid",
+        static_cast<void (*)(unsigned int, unsigned int, unsigned int)>(
+            &log1_grid),
+        nb::arg("nx"), nb::arg("ny"), nb::arg("base1") = 10u);
+  m.def("log2_grid",
+        static_cast<void (*)(const P&, const P&, unsigned int, unsigned int,
+                             unsigned int)>(&log2_grid),
+        nb::arg("lower_left"), nb::arg("upper_right"), nb::arg("nx"),
+        nb::arg("ny"), nb::arg("base2") = 10u);
+  m.def("log2_grid",
+        static_cast<void (*)(unsigned int, unsigned int, unsigned int)>(
+            &log2_grid),
+        nb::arg("nx"), nb::arg("ny"), nb::arg("base2") = 10u);
+
+  // ---- splines: quadratic (three control points), cubic (four), and the
+  // natural spline through a list of points ----
+  m.def("spline", static_cast<void (*)(const P&, const P&, const P&)>(&spline),
+        nb::arg("p1"), nb::arg("p2"), nb::arg("p3"));
+  m.def("spline",
+        static_cast<void (*)(const P&, const P&, const P&, unsigned int)>(
+            &spline),
+        nb::arg("p1"), nb::arg("p2"), nb::arg("p3"), nb::arg("n"));
+  m.def("spline",
+        static_cast<void (*)(const P&, const P&, const P&, const P&)>(&spline),
+        nb::arg("p1"), nb::arg("p2"), nb::arg("p3"), nb::arg("p4"));
+  m.def("spline",
+        static_cast<void (*)(const P&, const P&, const P&, const P&,
+                             unsigned int)>(&spline),
+        nb::arg("p1"), nb::arg("p2"), nb::arg("p3"), nb::arg("p4"),
+        nb::arg("n"));
+  m.def("spline",
+        static_cast<void (*)(const std::vector<P>&, unsigned int)>(&spline),
+        nb::arg("points"), nb::arg("n"));
+
   // fractal: a Python list of ints is the seed (passed as the C int*).
   m.def(
       "fractal",
       [](const P& p, const P& q, int depth, const std::vector<int>& pre_seed) {
+        // The C++ reads pre_seed[0] (spokes), pre_seed[1] (the seed's length)
+        // and that many entries after them, from a bare pointer.
+        if (pre_seed.size() < 2 || pre_seed[1] < 0 ||
+            pre_seed.size() < 2 + static_cast<std::size_t>(pre_seed[1]))
+          throw nb::value_error(
+              "fractal: pre_seed is [spokes, length, then `length` steps]; "
+              "the list is shorter than that");
         fractal(p, q, depth, pre_seed.data());
       },
       nb::arg("p"), nb::arg("q"), nb::arg("depth"), nb::arg("pre_seed"));
@@ -526,7 +611,7 @@ NB_MODULE(_epix, m) {
         plot(Deriv(tramp_d), a, b, n);
         g_fn = nb::callable();
       },
-      nb::arg("f"), nb::arg("t_min"), nb::arg("t_max"), nb::arg("n") = 200);
+      nb::arg("f"), nb::arg("t_min"), nb::arg("t_max"), nb::arg("n"));
   m.def(
       "plot_integral",
       [](nb::callable f, double x0, double a, double b, unsigned int n) {
@@ -535,7 +620,7 @@ NB_MODULE(_epix, m) {
         g_fn = nb::callable();
       },
       nb::arg("f"), nb::arg("x0"), nb::arg("t_min"), nb::arg("t_max"),
-      nb::arg("n") = 200);
+      nb::arg("n"));
   // evaluate the numerical integral of f from x0 to t (mirrors
   // Integral(f,x0).eval(t)).
   m.def(
@@ -588,7 +673,7 @@ NB_MODULE(_epix, m) {
       .def(
           "at",
           static_cast<Camera& (Camera::*)(double, double, double)>(&Camera::at),
-          nb::rv_policy::reference)
+          nb::arg("x"), nb::arg("y"), nb::arg("z"), nb::rv_policy::reference)
       .def("look_at",
            static_cast<Camera& (Camera::*)(const P&)>(&Camera::look_at),
            nb::arg("at"), nb::rv_policy::reference)
@@ -675,9 +760,16 @@ NB_MODULE(_epix, m) {
   m.def(
       "surface",
       [](nb::callable f, const domain& R, int cull) {
-        g_fn2 = f;
-        surface(tramp_P2, R, cull);
-        g_fn2 = nb::callable();
+        // f(u, v) over the domain, or f(x, y, z) on a slice of a 3-D domain
+        if (callable_takes_two(f)) {
+          g_fn2 = f;
+          surface(tramp_P2, R, cull);
+          g_fn2 = nb::callable();
+        } else {
+          g_fn3 = f;
+          surface(tramp_P3, R, cull);
+          g_fn3 = nb::callable();
+        }
       },
       nb::arg("f"), nb::arg("domain"), nb::arg("cull") = 0);
 
@@ -757,7 +849,7 @@ NB_MODULE(_epix, m) {
         polarplot(tramp_d, a, b, n);
         g_fn = nb::callable();
       },
-      nb::arg("f"), nb::arg("t_min"), nb::arg("t_max"), nb::arg("n") = 200);
+      nb::arg("f"), nb::arg("t_min"), nb::arg("t_max"), nb::arg("n"));
   m.def(
       "tan_field",
       [](nb::callable f, double a, double b, unsigned int n) {
@@ -779,14 +871,20 @@ NB_MODULE(_epix, m) {
   m.def(
       "ode_plot",
       [](nb::callable F, const P& start, double t_max, unsigned int n) {
-        g_fn2 = F;
-        ode_plot(tramp_P2, start, t_max, n);
-        g_fn2 = nb::callable();
+        if (callable_takes_two(F)) {
+          g_fn2 = F;
+          ode_plot(tramp_P2, start, t_max, n);
+          g_fn2 = nb::callable();
+        } else {
+          g_fn3 = F;
+          ode_plot(tramp_P3, start, t_max, n);
+          g_fn3 = nb::callable();
+        }
       },
       nb::arg("F"), nb::arg("start"), nb::arg("t_max"), nb::arg("n"));
 
-  // 3-D fields: F(x,y,z) -> P. (arity-probe shared with the 2-D forms; F is
-  // tried with 2 args -> 2-var, else 3-var.)
+  // 3-D fields: F(x,y,z) -> P. The form is picked by F's parameter count
+  // (callable_takes_two), as for the 2-D forms.
   m.def(
       "ode_plot",
       [](nb::callable F, const P& start, double a, double b, unsigned int n) {
@@ -936,7 +1034,7 @@ NB_MODULE(_epix, m) {
       .def(
           "column",
           [](const data_file& df, unsigned int col) { return df.column(col); },
-          nb::arg("color"))
+          nb::arg("n"))
       .def(
           "plot",
           [](const data_file& df, epix_mark_type type) { df.plot(type); },
@@ -975,6 +1073,7 @@ NB_MODULE(_epix, m) {
   // ---- misc state / markers / formats ----
   m.def("set_white", &white, nb::arg("intensity") = 1.0);
   m.def("set_magenta", &magenta, nb::arg("intensity") = 1.0);
+  m.def("set_cyan", &cyan, nb::arg("intensity") = 1.0);
   m.def("set_gray", &gray, nb::arg("depth") = 0.3);
   m.def("ring", [](const P& p) { ring(p); }, nb::arg("at"));
   m.def("neutral", &Neutral);  // the neutral (50% gray) Color

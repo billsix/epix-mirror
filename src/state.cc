@@ -323,9 +323,6 @@ void reset_state() {
   the_label_style() = label_state();
   the_clip_box() = clip_state();
   cam() = Camera();
-  // the_crop_box() (cropping.cc) is not reset: nothing outside its own file
-  // reads it, so it cannot carry state from one figure to the next.
-
   // The screen stack holds a pointer to the canvas; drop any screens a figure
   // activated and did not deactivate.
   the_screen_stack().reset();

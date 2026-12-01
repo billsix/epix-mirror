@@ -1,5 +1,4 @@
-# ePiX build options (Meson port — Phase 1).
-# Mirror the autotools --enable/--with switches from configure.ac.
+# ePiX build options.
 
 option('epix_el', type: 'boolean', value: true,
        description: 'Install the Emacs mode (epix.el)')
@@ -14,4 +13,4 @@ option('ps2eps', type: 'string', value: '',
        description: 'ps2epsi / ps2eps program for elaps (empty: autodetect ps2epsi)')
 
 option('manual', type: 'boolean', value: false,
-       description: 'Build the LaTeX manual under doc/ (Phase 2 — not yet wired up)')
+       description: 'Build the LaTeX manual under doc/ (needs TeX; off by default)')

@@ -108,7 +108,9 @@ glyph& glyph::crop_to(const screen_mask& M) {
   return *this;
 }
 
-glyph* glyph::clone() const { return new glyph(*this); }
+std::unique_ptr<tile> glyph::clone() const {
+  return std::make_unique<glyph>(*this);
+}
 
 bool glyph::is_empty() const { return !m_seen; }
 

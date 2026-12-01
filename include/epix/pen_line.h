@@ -52,7 +52,7 @@ class pen_line : public tile {
   pen_line();
   pen_line(const pen_data&, const pen_data&, const std::list<edge2d>&);
 
-  pen_line* clone() const override;
+  std::unique_ptr<tile> clone() const override;
 
   pen_line& map_by(const affine&) override;
   pen_line& crop_to(const screen_mask&) override;

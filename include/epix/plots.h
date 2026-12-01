@@ -37,6 +37,7 @@
 #define EPIX_PLOTS
 
 #include "enums.h"
+#include "domain.h"
 
 namespace ePiX {
 
@@ -165,16 +166,6 @@ void riemann_sum(double f(double), double a, double b, unsigned int n,
 void shadeplot(double f1(double), double f2(double), double, double,
                unsigned int);
 void shadeplot(double f(double), double t_min, double t_max, unsigned int);
-
-void blackplot(double f1(double), double f2(double), double t_min, double t_max,
-               unsigned int);
-
-void blackplot(double f(double), double t_min, double t_max, unsigned int);
-
-void whiteplot(double f1(double), double f2(double), double t_min, double t_max,
-               unsigned int);
-
-void whiteplot(double f(double), double t_min, double t_max, unsigned int);
 
 // wiremesh surface plotting
 void plot(P Phi(double, double), const P&, const P&, const mesh& N,

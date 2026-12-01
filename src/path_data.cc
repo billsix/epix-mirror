@@ -67,14 +67,12 @@ path_data::path_data(const std::vector<P>& pv, bool closed, bool filled)
     m_data.push_back(edge3d(pv.at(0), pv.at(0), true));  // will delete later
 
   else
-    for (unsigned int i = 0; i < pv.size() - 1; ++i)
+    for (std::vector<P>::size_type i = 0; i + 1 < pv.size(); ++i)
       m_data.push_back(edge3d(pv.at(i), pv.at(i + 1), true));
 }
 
 path_data::path_data(const std::list<edge3d>& data, bool closed, bool filled)
     : m_closed(closed), m_filled(closed && filled), m_data(data) {}
-
-path_data* path_data::clone() const { return new path_data(*this); }
 
 // join to arg; no effect if we're closed
 path_data& path_data::pt(const P& arg) {
@@ -225,17 +223,15 @@ void path_data::photo(screen& scr, const Camera& mycam, const Color& fill,
 }
 
 std::vector<P> path_data::data() const {
-  std::list<P> tmp;
-  auto ep(m_data.begin());
-
-  // first point is duplicated by constructor
-  while (ep != m_data.end()) {
-    tmp.push_back((*ep).head());
-    ++ep;
-  }
-
   std::vector<P> value;
-  value.assign(tmp.begin(), tmp.end());
+
+  // A path begun by pt() starts with an edge from its first point to itself, so
+  // the heads are all of its points. One built from a vector starts with a real
+  // edge, whose tail is the first point.
+  if (!m_data.empty() && m_data.front().tail() != m_data.front().head())
+    value.push_back(m_data.front().tail());
+
+  for (const edge3d& edge : m_data) value.push_back(edge.head());
 
   return value;
 }

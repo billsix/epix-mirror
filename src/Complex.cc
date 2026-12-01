@@ -185,7 +185,7 @@ Complex SecC(const Complex& arg) { return Complex(1) / CosC(arg); }
 Complex CscC(const Complex& arg) { return Complex(1) / SinC(arg); }
 
 Complex SinhC(const Complex& arg) {
-  return Complex(-Cos(arg.im()) * sinh(arg.re()),
+  return Complex(Cos(arg.im()) * sinh(arg.re()),
                  Sin(arg.im()) * cosh(arg.re()));
 }
 

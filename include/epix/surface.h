@@ -31,6 +31,9 @@
  * along with ePiX; if not, write to the Free Software Foundation, Inc.,
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
+#ifndef EPIX_SURFACE
+#define EPIX_SURFACE
+
 #include <list>
 
 #include "triples.h"
@@ -97,12 +100,13 @@ class scenery {
 
   // remove backward-pointing faces? 0=no, -1=front, 1=back
   scenery& cull(int);
-  void draw(int cull = 0) const;
+  void draw() const;  // culls as cull() last set; nothing unless it was called
+  void draw(int cull) const;
 
  private:
   int m_cull;
 
-  std::list<facet*> m_data;
+  std::list<facet> m_data;
 };  // end of class scenery
 
 //// global functions ////
@@ -180,3 +184,5 @@ void surface_rev(double f(double), double g(double), const domain& R,
                  P color(double, double), const frame& coords = frame(),
                  int cull = 0);
 }  // end of namespace ePiX
+
+#endif /* EPIX_SURFACE */

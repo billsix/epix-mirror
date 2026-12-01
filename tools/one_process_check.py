@@ -14,7 +14,8 @@ Modes:
   one_process_check.py all            -> run EVERY notebook in this one process, in
                                          order, and compare each one's eepic(s) against
                                          a `fresh NAME` subprocess; print PASS/FAIL per
-                                         notebook and exit 1 on any FAIL
+                                         notebook and exit 1 on any FAIL, or when
+                                         there are no notebooks
   one_process_check.py all --no-reset -> the control: the same run with
                                          reset_state() stubbed out in the one-process
                                          run, which should FAIL wherever state leaks
@@ -26,11 +27,13 @@ Paths are relative to this script, so it works wherever the repo is mounted.
 
 from __future__ import annotations
 
+import concurrent.futures
 import os
 import pathlib
 import subprocess
 import sys
 import types
+from typing import Any
 
 REPO: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
 NOTEBOOKS: pathlib.Path = REPO / "notebooks"
@@ -65,7 +68,9 @@ def main() -> int:
         sys.modules[module.__name__] = module
         # Run the notebook as Python, as build-aux/verify_ports.py does.
         exec(compile(source, f"{name}.py", "exec"), module.__dict__)  # noqa: S102
-        result: object = module.__dict__.get("fig") or module.__dict__.get("anim")
+        # Any: a notebook's `fig` is whatever its figure helper returned; only its
+        # `eepic` attribute is used.
+        result: Any = module.__dict__.get("fig") or module.__dict__.get("anim")
         match result:
             case None:
                 raise RuntimeError(f"{name}: notebook defined neither `fig` nor `anim`")
@@ -84,21 +89,38 @@ def main() -> int:
                 import epix
 
                 # Stub the binding that figure()/animate() call; fresh runs keep it.
-                epix._epix.reset_state = lambda: None
-                epix.reset_state = lambda: None
+                # (ty: a lambda is not the bound function's own type; replacing it is
+                # the point of this control run.)
+                epix._epix.reset_state = lambda: None  # ty: ignore[invalid-assignment]
+                epix.reset_state = lambda: None  # ty: ignore[invalid-assignment]
             names: list[str] = sorted(
                 p.stem for p in NOTEBOOKS.glob("*.py") if p.stem not in SKIP
             )
-            failures: int = 0
-            for name in names:
-                together: str = SEPARATOR.join(eepics(name))
-                alone: str = subprocess.run(
+            if not names:
+                print(f"no notebooks found in {NOTEBOOKS}")
+                return 1
+
+            # The fresh runs first, several at a time; they are done before the
+            # one-process run starts, so that run forks (animate) with no thread alive.
+            def fresh(name: str) -> str:
+                """NAME's eepic(s), from a process that draws nothing else."""
+                return subprocess.run(
                     [sys.executable, __file__, "fresh", name],
                     check=True,
                     capture_output=True,
                     text=True,
                 ).stdout
-                ok: bool = together == alone
+
+            with concurrent.futures.ThreadPoolExecutor(
+                max_workers=os.cpu_count()
+            ) as pool:
+                alone: dict[str, str] = dict(
+                    zip(names, pool.map(fresh, names), strict=True)
+                )
+            failures: int = 0
+            for name in names:
+                # drawn here, after every notebook before it, against drawn alone
+                ok: bool = SEPARATOR.join(eepics(name)) == alone[name]
                 failures += 0 if ok else 1
                 print(f"{name}: {'PASS' if ok else 'FAIL'}", flush=True)
             print(f"{len(names) - failures}/{len(names)} identical in one process")

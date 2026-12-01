@@ -42,7 +42,7 @@ class RGB_Color : public Color_Base {
   RGB_Color(double r = 0, double g = 0, double b = 0);
   RGB_Color(const RGB_Densities&);
 
-  RGB_Color* clone() const override;
+  std::unique_ptr<Color_Base> clone() const override;
 
   RGB_Color& filter(const Color_Base&) override;
 

@@ -71,8 +71,8 @@ bool pen_data::is_unset() const {
 
 // undrawn
 const pen_data& Xfine() {
-  static const pen_data* const xfine_pen(new pen_data(Neutral(), length(0)));
+  static const pen_data xfine_pen(Neutral(), length(0));
 
-  return *xfine_pen;
+  return xfine_pen;
 }
 }  // namespace ePiX

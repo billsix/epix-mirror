@@ -235,8 +235,9 @@ affine& affine::invert() {
   const double a21(-m_10.x2() / denom);
   const double a22(m_10.x1() / denom);
 
-  pair tmp_00(-a11 * m_00.x1() + a12 * m_00.x2(),
-              a21 * m_00.x1() - a22 * m_00.x2());
+  // The inverse sends the origin to -A^{-1} m_00.
+  pair tmp_00(-a11 * m_00.x1() - a12 * m_00.x2(),
+              -a21 * m_00.x1() - a22 * m_00.x2());
 
   m_00 = tmp_00;
   m_10 = m_00 + pair(a11, a21);

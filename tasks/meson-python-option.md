@@ -18,7 +18,7 @@ build is unchanged, and the container's `entrypoint/build_py.sh` either uses it 
 
 - Today the extension is compiled by `entrypoint/build_py.sh` and the package is installed editable from
   the tree; a non-editable install ships no extension
-  (`tasks/python-surface-render-errors-and-installable-package.md`). This task is the proper fix for that.
+  (`tasks/archive/2026/11/30/python-surface-render-errors-and-installable-package.md`). This task is the proper fix for that.
 - The package has two files the sketch below must install as well: `python/epix/py.typed` and
   `python/epix/_epix.pyi`.
 - `tasks/distro-packaging.md` needs this to package the bindings.

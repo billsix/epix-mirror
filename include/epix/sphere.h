@@ -35,9 +35,9 @@
 /*
  *   This file provides:
  *
- *   The Sphere class (center, radius), and operators:
- *    - Sphere += P (translate by <P>)
- *    - Sphere *= double (scale about center)
+ *   The Sphere class (center, radius), with:
+ *    - shift(P) (translate by <P>), move_to(P)
+ *    - scale(double) (scale about center)
  *    - draw() (ePiX line)
  *    - center();
  *    - radius();
@@ -66,7 +66,7 @@ class Sphere {
   Sphere& move_to(const P&);
 
   // scale radius
-  Sphere& scale(double&);
+  Sphere& scale(double);
 
   void draw() const;
 

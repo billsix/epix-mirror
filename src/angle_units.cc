@@ -76,7 +76,7 @@ double angle_state::to_degrees(double t) {
 double angle_state::from_degrees(double t) { return t *= m_unit_per_deg; }
 
 angle_state& the_angle_style() {
-  static auto* the_angle_state(new angle_state());
-  return *the_angle_state;
+  static angle_state the_angle_state;
+  return the_angle_state;
 }
 }  // namespace ePiX

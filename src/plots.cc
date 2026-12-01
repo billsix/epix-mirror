@@ -56,8 +56,6 @@ using enum epix_field_type;
 using enum epix_integral_type;
 using enum epix_mark_type;
 
-using dolci = std::list<domain>::const_iterator;
-
 // f:R -> R^3
 void plot(P f(double), double t_min, double t_max, unsigned int num_pts) {
   plot_map_dom(path_map(f), domain(t_min, t_max, num_pts));
@@ -190,6 +188,9 @@ void envelope(P f(double t), double t_min, double t_max, unsigned int num_pts) {
 // Tangent field along parametrized path
 void tan_field(double f1(double), double f2(double), double t_min, double t_max,
                unsigned int num_pts) {
+  if (num_pts == 0)
+    return;  // no arrows; the step, and their length, divide by it
+
   const double step((t_max - t_min) / num_pts);
   double t(t_min);
 
@@ -200,6 +201,9 @@ void tan_field(double f1(double), double f2(double), double t_min, double t_max,
 
 // P-valued plot argument
 void tan_field(P f(double), double t_min, double t_max, unsigned int num_pts) {
+  if (num_pts == 0)
+    return;  // no arrows; the step, and their length, divide by it
+
   const double step((t_max - t_min) / num_pts);
   double t(t_min);
 
@@ -260,6 +264,8 @@ void draw_field(P F(double, double, double), P p, P q, unsigned int n1,
     q %= E_3;
   }
 
+  if (n1 == 0 || n2 == 0) return;  // no grid; the spacing divides by each
+
   // grid line spacing
   jump1 *= 1.0 / n1;
   jump2 *= 1.0 / n2;
@@ -302,6 +308,8 @@ void draw_field(P F(double, double), P p, P q, unsigned int n1, unsigned int n2,
   P jump2(E_2 & diagonal);
   p %= E_3;  // project corners to (x1, x2)-plane
   q %= E_3;
+
+  if (n1 == 0 || n2 == 0) return;  // no grid; the spacing divides by each
 
   // grid line spacing
   jump1 *= 1.0 / n1;

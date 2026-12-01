@@ -54,7 +54,9 @@
 
 namespace ePiX {
 
-Color::Color() : m_color(Neutral().m_color), m_alpha(1) {}
+// A copy of the neutral color: the temporary Neutral() deletes its own when
+// this expression ends.
+Color::Color() : m_color(Neutral().m_color->clone()), m_alpha(1) {}
 
 Color::Color(const Color_Base& col) : m_color(col.clone()), m_alpha(1) {}
 
@@ -65,19 +67,16 @@ Color::Color(const Color& col)
 
 Color& Color::operator=(const Color& col) {
   if (*this != col) {
-    Color_Base* tmp(col.m_color->clone());
-    delete m_color;
-
-    m_color = tmp;
+    m_color = col.m_color->clone();
     m_alpha = col.m_alpha;
   }
 
   return *this;
 }
 
-Color::~Color() { delete m_color; }
+Color::~Color() = default;
 
-const Color_Base* Color::operator->() const { return m_color; }
+const Color_Base* Color::operator->() const { return m_color.get(); }
 
 double Color::alpha() const { return m_alpha; }
 
@@ -92,12 +91,10 @@ Color Color::filter(const Color& col) const {
     return col;
 
   else {
-    Color_Base* fil(m_color->clone());
+    const std::unique_ptr<Color_Base> fil(m_color->clone());
     fil->filter(*(col.m_color));
 
-    Color val(fil);
-    delete fil;
-    return val;
+    return Color(*fil);
   }
 }
 
@@ -242,27 +239,27 @@ Color K_Process(double d) { return Black_Layer(d); }
 
 /* * * Neutral filters * * */
 Color Neutral() {
-  static auto* neutral(new Neutral_Color());
-  return Color(*neutral);
+  static const Neutral_Color neutral;
+  return Color(neutral);
 }
 
 Color RGB_Neutral() {
-  static auto* rgb_neutral(new RGB_Color(1, 1, 1));
-  return Color(*rgb_neutral);
+  static const RGB_Color rgb_neutral(1, 1, 1);
+  return Color(rgb_neutral);
 }
 
 Color CMY_Neutral() {
-  static auto* cmy_neutral(new CMY_Color(0, 0, 0, true));
-  return Color(*cmy_neutral);
+  static const CMY_Color cmy_neutral(0, 0, 0, true);
+  return Color(cmy_neutral);
 }
 
 Color CMYK_Neutral() {
-  static auto* cmyk_neutral(new CMYK_Color(0, 0, 0, 0, true));
-  return Color(*cmyk_neutral);
+  static const CMYK_Color cmyk_neutral(0, 0, 0, 0, true);
+  return Color(cmyk_neutral);
 }
 
 Color Gray_Neutral() {
-  static auto* gray_neutral(new Gray_Color(1));
-  return Color(*gray_neutral);
+  static const Gray_Color gray_neutral(1);
+  return Color(gray_neutral);
 }
 }  // namespace ePiX

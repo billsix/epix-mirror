@@ -34,6 +34,7 @@
 #ifndef EPIX_PATHS
 #define EPIX_PATHS
 
+#include <memory>
 #include <vector>
 
 namespace ePiX {
@@ -98,9 +99,6 @@ class path {
   // concatenate, reversing second sequence
   path& operator-=(const path&);
 
-  bool is_closed() const;
-  bool is_filled() const;
-
   // set attributes
   path& close();
   path& fill(const bool arg = true);
@@ -116,16 +114,9 @@ class path {
   void draw(const Color&, const pen_data&) const;
 
  private:
-  path_data* m_segments;
+  std::unique_ptr<path_data> m_segments;
 
 };  // end of class path
-
-/*
-  Slated for removal
-  // polygon/polyline with variable number of vertices
-  path polygon(unsigned int num_pts ...);
-  path polyline(unsigned int num_pts ...);
-*/
 
 }  // namespace ePiX
 

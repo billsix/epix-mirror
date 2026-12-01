@@ -54,7 +54,9 @@ Cyan_Layer& Cyan_Layer::filter(const Color_Base& color) {
   return *this;
 }
 
-Cyan_Layer* Cyan_Layer::clone() const { return new Cyan_Layer(*this); }
+std::unique_ptr<Color_Base> Cyan_Layer::clone() const {
+  return std::make_unique<Cyan_Layer>(*this);
+}
 
 Color_Base::RGB_Densities Cyan_Layer::to_rgb() const {
   return Color_Base::RGB_Densities(1 - m_dens, 1, 1);
@@ -89,7 +91,9 @@ Magenta_Layer& Magenta_Layer::filter(const Color_Base& color) {
   return *this;
 }
 
-Magenta_Layer* Magenta_Layer::clone() const { return new Magenta_Layer(*this); }
+std::unique_ptr<Color_Base> Magenta_Layer::clone() const {
+  return std::make_unique<Magenta_Layer>(*this);
+}
 
 Color_Base::RGB_Densities Magenta_Layer::to_rgb() const {
   return Color_Base::RGB_Densities(1, 1 - m_dens, 1);
@@ -124,7 +128,9 @@ Yellow_Layer& Yellow_Layer::filter(const Color_Base& color) {
   return *this;
 }
 
-Yellow_Layer* Yellow_Layer::clone() const { return new Yellow_Layer(*this); }
+std::unique_ptr<Color_Base> Yellow_Layer::clone() const {
+  return std::make_unique<Yellow_Layer>(*this);
+}
 
 Color_Base::RGB_Densities Yellow_Layer::to_rgb() const {
   return Color_Base::RGB_Densities(1, 1, 1 - m_dens);
@@ -162,7 +168,9 @@ Black_Layer& Black_Layer::filter(const Color_Base& color) {
   return *this;
 }
 
-Black_Layer* Black_Layer::clone() const { return new Black_Layer(*this); }
+std::unique_ptr<Color_Base> Black_Layer::clone() const {
+  return std::make_unique<Black_Layer>(*this);
+}
 
 Color_Base::RGB_Densities Black_Layer::to_rgb() const {
   return Color_Base::RGB_Densities(1 - m_dens, 1 - m_dens, 1 - m_dens);
