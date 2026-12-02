@@ -108,12 +108,12 @@ nonzero if any step failed — it also runs when you `exit` a `make shell`, thro
 hook in `entrypoint/dotfiles/.extrabashrc`).
 Entrypoint scripts in `entrypoint/` are bind-mounted (edit without rebuild).
 System packages install through two host-runnable group scripts the Dockerfile
-dispatches — `entrypoint/01-install-base.sh` (Meson/g++, Python, uv, ruff,
+dispatches — `entrypoint/01-install-base.sh` (Meson/g++, Python, ruff,
 clang-tools) and `entrypoint/02-install-render.sh` (TeX-Live, ghostscript,
 ImageMagick) — so the same toolchain can be installed on a bare Fedora host. The
 `Dockerfile` bind-mounts each of them, and `constraints.txt`, into the one `RUN` that uses it
 (`RUN --mount=type=bind`, one mount per file) instead of copying it into the image. The
-Python stack (JupyterLab, jupytext, ipykernel, nanobind) lives in a `uv`-managed
+Python stack (JupyterLab, jupytext, ipykernel, nanobind) lives in a pip-managed
 `/venv` (`--system-site-packages`) that the entry scripts needing Python activate (`build.sh`,
 `examples.sh` and `examples-anim.sh` build and render C++ only and do not). Every version in it,
 transitive deps included, is pinned by `constraints.txt`, which is generated from

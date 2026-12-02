@@ -35,8 +35,8 @@ RUN --mount=type=bind,source=entrypoint/01-install-base.sh,target=/usr/local/bin
     if [ "$BUILD_DOCS" = "1" ]; then /usr/local/bin/02-install-render.sh ; fi
 
 # Python environment: a venv at /venv (--system-site-packages, so it also sees the
-# dnf-installed setuptools/wheel/ruff), populated with uv. The entry scripts that need
-# Python activate it. Deps land in the committed /venv layer (the uv cache mount only
+# dnf-installed setuptools/wheel/ruff), populated with pip. The entry scripts that need
+# Python activate it. Deps land in the committed /venv layer (the pip cache mount only
 # speeds rebuilds), so an exported image runs offline.
 #   nanobind (always): headers + nb_combined.cpp for the extension build
 #     (entrypoint/build_py.sh) -- part of the `make build` gate.
@@ -47,18 +47,19 @@ RUN --mount=type=bind,source=entrypoint/01-install-base.sh,target=/usr/local/bin
 #   labextension disable ...announcements: no "news"/update banners. --level=user
 #     writes /root/.jupyter/labconfig/, read under any prefix.
 # Every version comes from constraints.txt (`make update-pins` regenerates it), so a
-# rebuild installs the same set. The uv cache mount is a different filesystem from
-# the image layer, so uv must copy rather than hardlink (it warns otherwise);
-# UV_LINK_MODE=copy says so.
-ENV UV_LINK_MODE=copy
+# rebuild installs the same set. --force-reinstall gives /venv its own copy of every
+# package even where a dnf python3-* package is visible through --system-site-packages
+# (without it pip writes no /venv/bin script for those). pip's check for a newer pip
+# needs the network, and the entry scripts run offline.
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN --mount=type=bind,source=constraints.txt,target=/tmp/constraints.txt \
-    --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=cache,target=/root/.cache/pip \
     python3 -m venv --system-site-packages /venv/ && \
     export VIRTUAL_ENV_DISABLE_PROMPT=1 && \
     source /venv/bin/activate && \
-    uv pip install --python /venv/bin/python -c /tmp/constraints.txt nanobind && \
+    pip install --force-reinstall -c /tmp/constraints.txt nanobind && \
     if [ "$USE_JUPYTER" = "1" ]; then \
-      uv pip install --python /venv/bin/python -c /tmp/constraints.txt \
+      pip install --force-reinstall -c /tmp/constraints.txt \
         jupyterlab jupytext ipython ipykernel && \
       jupytext-config set-default-viewer python && \
       jupyter labextension disable --level=user "@jupyterlab/apputils-extension:announcements" ; \
@@ -98,7 +99,7 @@ RUN if [ "$RUN_SANITIZERS" = "1" ]; then /epix/entrypoint/sanitizer_gate.sh /epi
 # python/epix/) are what `import epix` sees; shell.sh/jupyter.sh re-run this same
 # idempotent install on entry.
 RUN source /venv/bin/activate && cd /epix && \
-    uv pip install --python /venv/bin/python --no-deps --no-index --no-build-isolation -e python
+    pip install --no-deps --no-index --no-build-isolation -e python
 
 COPY entrypoint/entrypoint.sh /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]

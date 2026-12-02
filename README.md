@@ -107,7 +107,7 @@ builds ePiX with Meson. The system packages come from two host-runnable scripts,
 toolchain) and [`entrypoint/02-install-render.sh`](entrypoint/02-install-render.sh)
 (TeX-Live, ghostscript, ImageMagick) — run them as root on a bare Fedora host to
 get the same toolchain without a container. Python packages live in a `/venv`
-managed with `uv`; the `epix` package is installed editable from the live tree.
+managed with pip; the `epix` package is installed editable from the live tree.
 The lean image still builds the library and the Python extension; `make examples`,
 `make jupyter` and `make notebooks` stop with a message naming the flag
 (`BUILD_DOCS=1` / `USE_JUPYTER=1`) that brings the feature back. When running nested inside another container, `--cgroups=disabled`

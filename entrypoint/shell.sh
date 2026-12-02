@@ -14,7 +14,7 @@ source /venv/bin/activate
 cd /epix
 # The project's own Python package, editable + offline against the live mount
 # (idempotent; the _epix*.so from `make py-ext` sits inside python/epix/).
-uv pip install --python "$(which python)" --no-deps --no-index --no-build-isolation -e python
+pip install --quiet --no-deps --no-index --no-build-isolation -e python
 
 if [ "$#" -eq 0 ]; then
 cat <<'BANNER'

@@ -20,8 +20,7 @@
 #   Python: the interpreter + headers (python3-devel, for the nanobind extension),
 #     setuptools + wheel (the editable install of python/ runs with
 #     --no-build-isolation, so the build backend must already be importable -- the
-#     /venv is created --system-site-packages and sees these), uv (the package
-#     installer the Dockerfile and entry scripts use instead of pip), ruff (Python
+#     /venv is created --system-site-packages and sees these), ruff (Python
 #     formatter/linter for `make format`).
 #
 # A single dnf call, so its own exit status is the gate.
@@ -39,4 +38,4 @@ dnf install -y \
     clang-tools-extra \
     findutils sed which diffutils bash \
     python3 python3-devel python3-setuptools python3-wheel \
-    uv ruff ty
+    ruff ty

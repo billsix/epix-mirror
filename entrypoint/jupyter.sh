@@ -18,7 +18,7 @@ if ! command -v jupyter >/dev/null 2>&1; then
     exit 2
 fi
 # Editable, offline install of python/ against the live mount (mirrors shell.sh).
-uv pip install --python "$(which python)" --no-deps --no-index --no-build-isolation -e python
+pip install --quiet --no-deps --no-index --no-build-isolation -e python
 
 python -m ipykernel install --user --name=epix --display-name=epix >/dev/null 2>&1 || true
 
