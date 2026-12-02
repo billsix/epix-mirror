@@ -191,6 +191,7 @@ format: ## Format C++ (clang-format) + Python (ruff) in place
 		$(SRC_MOUNT) \
 		-v $(CURDIR)/entrypoint/format.sh:/format.sh:Z \
 		$(CONTAINER_NAME) /format.sh
+	$(MAKE) format-markdown
 
 .PHONY: update-pins
 update-pins: ## (container, network) re-resolve constraints.txt, the image's pinned Python versions
@@ -217,3 +218,9 @@ image-import: ## import an OCI image tar: make image-import FILE=foo.tar
 .PHONY: help
 help:
 	@grep --extended-regexp '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-16s\033[0m %s\n", $$1, $$2}'
+
+.PHONY: format-markdown
+format-markdown: image ## Rewrap the repo's Markdown to 88 columns (mdformat in the image; .mdformat.toml)
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm --entrypoint /bin/bash \
+		-v $(CURDIR):/markdown:z -w /markdown $(CONTAINER_NAME) \
+		entrypoint/format-markdown.sh
