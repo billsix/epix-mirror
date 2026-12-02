@@ -1,10 +1,15 @@
 # Notebooks: turn the bare ports into explained examples
 
 **Status:** decided, ready to implement — needs go-ahead to start
+
 **Priority:** 4
+
 **Difficulty:** 6
+
 **Depends on:** `tasks/source-notebook-grouping.md` (decision 1)
+
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/30/repo-review.md §3.1, §3.2, §3.3, §3.4, §3.5 F18
 
 ## BLUF

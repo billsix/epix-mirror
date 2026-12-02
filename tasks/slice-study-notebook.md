@@ -3,10 +3,15 @@
 **Status:** proposed — needs go-ahead to build (and the residual open questions
 below answered). Investigation/demo-survey can proceed; the notebook itself waits
 for confirmation.
+
 **Priority:** 6
+
 **Difficulty:** 4
+
 **Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>); refreshed 2026-11-30
+
 **Source:** tasks/review/2026/11/30/repo-review.md §9.3, §9.4 F17
+
 **Owner:** the maintainer (via the agent)
 
 ## BLUF

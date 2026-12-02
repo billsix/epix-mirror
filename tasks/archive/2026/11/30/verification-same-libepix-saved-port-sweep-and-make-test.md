@@ -1,7 +1,9 @@
 # Verification: one libepix for oracle and port, a saved sweep of every port, and `make test`
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Source:** tasks/review/2026/11/30/repo-review.md §6.1, §6.2, §5.2, §5.3, §5.4, §5.5, §5.6, §2.4 F1 F2 F15
+
 **Part of:** `tasks/apply-cpp-coding-standard.md` (step 1)
 
 ## What was asked

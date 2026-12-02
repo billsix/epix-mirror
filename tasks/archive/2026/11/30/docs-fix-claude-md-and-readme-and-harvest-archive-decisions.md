@@ -1,6 +1,7 @@
 # Docs: fix what `CLAUDE.md` and `README.md` get wrong, and bring archive-only decisions into them
 
 **Done:** 2026-11-30, in the unattended batch William Emerison Six <billsix@gmail.com> asked for that night
+
 **Source:** tasks/review/2026/11/30/repo-review.md §1.1, §1.2, §2.1, §2.2, §2.4, §10.2 F4 F6
 
 ## What was asked

@@ -2,10 +2,15 @@
 
 **Status:** the proposal is written (2026-11-30, "Proposal" below); nothing has moved; waits on the
 maintainer's answers to open questions 1 and 2
+
 **Priority:** 5
+
 **Difficulty:** 3
+
 **Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>); refreshed 2026-11-30
+
 **Source:** tasks/review/2026/11/30/repo-review.md §9.3, §9.4 F17
+
 **Owner:** the maintainer (via the agent)
 
 ## BLUF

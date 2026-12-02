@@ -1,9 +1,13 @@
 # Python binding: bind the public functions the ports and users are missing
 
 **Status:** first pass done 2026-11-30 (see "First pass"); the second pass waits on the maintainer's choice of groups (open question 1)
+
 **Priority:** 7
+
 **Difficulty:** 5
+
 **Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/30/repo-review.md §4.4.10 F23
 
 ## BLUF

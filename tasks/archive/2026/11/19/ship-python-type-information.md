@@ -2,6 +2,7 @@
 
 **Created:** 2026-11-19 (William Emerison Six <billsix@gmail.com>), from a consumer's need in
 github.com/billsix/geometricalgebra.
+
 **Done:** 2026-11-19, branch `ship-python-type-information` (`ea712f7`).
 
 The `epix` package carried no type information: the compiled `_epix` extension had no `.pyi`, and

@@ -1,6 +1,7 @@
 # The stubgen steps work without an installed `epix` — done
 
 **Created:** 2026-11-20 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-20
 
 `entrypoint/build_py.sh` and `tools/check_stub.sh` ran `python3 -m nanobind.stubgen -m

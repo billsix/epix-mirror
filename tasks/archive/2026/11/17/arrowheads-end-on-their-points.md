@@ -1,7 +1,9 @@
 # Arrowheads end on their points
 
 **Created:** 2026-11-17 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-17, on branch `arrowheads-end-on-their-points`; the fix is commit `8fe7ff3`
+
 **Related:** github.com/billsix/geometricalgebra `tasks/arrowheads-past-their-points.md` (the consumer
 half, which pins the fix)
 

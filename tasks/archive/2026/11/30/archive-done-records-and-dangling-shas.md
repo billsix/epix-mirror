@@ -1,6 +1,7 @@
 # Archive hygiene: rewrite plan-shaped archives as done-records, and fix dangling commit ids
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Source:** tasks/review/2026/11/30/repo-review.md §10.1, §10.3, §10.4 F21
 
 ## What was asked

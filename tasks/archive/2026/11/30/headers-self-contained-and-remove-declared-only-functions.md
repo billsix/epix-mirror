@@ -1,7 +1,9 @@
 # Headers: make each one compile alone, and define or remove the functions that are only declared
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Source:** tasks/review/2026/11/30/repo-review.md §4.3.1, §4.3.2, §4.3.3, §4.3.6, §5.1 F10 F15
+
 **Part of:** `tasks/apply-cpp-coding-standard.md` (step 5)
 
 ## What was asked

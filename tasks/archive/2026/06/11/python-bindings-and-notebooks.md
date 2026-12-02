@@ -1,6 +1,7 @@
 # Python bindings and percent-format notebooks for ePiX
 
 **Done:** 2026-06-11 (requested 2026-06-09 by William Emerison Six <billsix@gmail.com>)
+
 **Superseded in part:** the count is 79 of 81 ports, not the 80 this task closed at (`hello.py` is a
 display demonstration, not a port; recounted 2026-11-04). The AddressSanitizer tooling this task
 called dev-only and to be removed became the sanitizer gate

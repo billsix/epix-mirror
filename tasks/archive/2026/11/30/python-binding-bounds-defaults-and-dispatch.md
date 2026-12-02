@@ -1,6 +1,7 @@
 # Python binding: bounds, defaults that differ from C++, and dispatch
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Source:** tasks/review/2026/11/30/repo-review.md §4.4.1, §4.4.3, §4.4.4, §4.4.5, §4.4.6, §4.4.7 F3 F12
 
 ## What was asked

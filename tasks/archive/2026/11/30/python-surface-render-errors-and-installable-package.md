@@ -1,6 +1,7 @@
 # Python package: report render errors, show a failing frame's traceback, and say how it installs
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Source:** tasks/review/2026/11/30/repo-review.md §4.4.2, §4.4.8, §4.4.9 F11 F13
 
 ## What was asked

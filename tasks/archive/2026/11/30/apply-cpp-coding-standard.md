@@ -1,7 +1,9 @@
 # The C++ work on upstream ePiX: an umbrella, under the fork policy
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Created:** 2026-11-17 (William Emerison Six <billsix@gmail.com>); rewritten 2026-11-30 after the deep review
+
 **Source:** tasks/review/2026/11/30/repo-review.md §4, §9.1, §9.6 F5
 
 ## What was asked

@@ -1,6 +1,7 @@
 # Containerized build tooling for ePiX (Makefile, Dockerfile, entrypoints)
 
 **Done:** 2026-06-09 (requested by William Emerison Six <billsix@gmail.com>)
+
 **Superseded in part:** this describes the container of the autotools era. The build is Meson now
 (`tasks/archive/2026/06/09/port-to-meson.md`), `Makefile.docker` became `Makefile`
 (`tasks/archive/2026/06/09/normalize-repo-structure.md`), and the image follows the standard template

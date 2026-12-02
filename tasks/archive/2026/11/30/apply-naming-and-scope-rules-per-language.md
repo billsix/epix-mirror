@@ -1,7 +1,9 @@
 # Apply the naming and scope rules, per language (C++, C, bash)
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Created:** 2026-11-25 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** github.com/billsix/towersofhanoi `tasks/apply-naming-and-scope-rules-per-language-across-repositories.md` (the fleet task that wrote this one).
 
 ## What was asked

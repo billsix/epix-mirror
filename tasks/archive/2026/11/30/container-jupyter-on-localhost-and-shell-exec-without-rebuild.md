@@ -1,6 +1,7 @@
 # Container: publish Jupyter on localhost only, and stop `shell-exec` from rebuilding the image
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Source:** tasks/review/2026/11/30/repo-review.md §8.1, §8.2 F14 F16
 
 ## What was asked

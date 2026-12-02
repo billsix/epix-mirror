@@ -2,10 +2,15 @@
 
 **Status:** proposed — needs go-ahead. (Investigation/design can proceed; the
 build-file changes wait for confirmation.)
+
 **Priority:** 7
+
 **Difficulty:** 5
+
 **Requested:** 2026-06-11 (William Emerison Six <billsix@gmail.com>); refreshed 2026-11-30
+
 **Source:** tasks/review/2026/11/30/repo-review.md §9.3, §9.4, §4.4.2 F17
+
 **Owner:** the maintainer (via the agent)
 
 ## BLUF

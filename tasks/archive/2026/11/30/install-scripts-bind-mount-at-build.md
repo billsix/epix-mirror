@@ -1,7 +1,9 @@
 # Bind-mount build-only install scripts into their RUN instead of COPYing them
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Created:** 2026-11-26 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** github.com/billsix/runClaudeInContainer `tasks/reference/build-time-bind-mounts-for-install-scripts.md` (the research and its measurements)
 
 ## What was asked

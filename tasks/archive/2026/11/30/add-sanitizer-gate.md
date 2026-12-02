@@ -1,8 +1,11 @@
 # Add an ASan + UBSan(trap) build gate to the image
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Created:** 2026-06-16 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/review/2026/11/30/repo-review.md §9.2, §9.6 F9
+
 **Part of:** `tasks/apply-cpp-coding-standard.md` (step 2)
 
 ## What was asked

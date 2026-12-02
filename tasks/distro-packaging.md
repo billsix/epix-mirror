@@ -3,10 +3,15 @@
 **Status:** proposed — needs go-ahead. Draft the files, build-test where feasible, then the maintainer
 verifies actual installs. (It was deferred until the Python port was complete; the port is done, 79 of 81
 samples, per `CLAUDE.md`.)
+
 **Priority:** 8
+
 **Difficulty:** 6
+
 **Requested:** 2026-06-10 (William Emerison Six <billsix@gmail.com>); refreshed 2026-11-30
+
 **Source:** tasks/review/2026/11/30/repo-review.md §9.3, §9.4 F17
+
 **Owner:** the maintainer (via the agent)
 
 ## BLUF

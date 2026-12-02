@@ -1,9 +1,13 @@
 # An optional opaque background for rendered figures
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>)
+
 **Priority:** 4
+
 **Difficulty:** 3
+
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
+
 **Related:** github.com/billsix/geometricalgebra `tasks/live-epix-figure-background.md` (the
 consumer half, which waits for this to be merged and pushed);
 `tasks/archive/2026/11/16/figure-fit-to-points.md` (the same two-repo workflow)

@@ -1,7 +1,9 @@
 # Remove dead code and stale comments
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Source:** tasks/review/2026/11/30/repo-review.md §4.6, §8.4, §3.4, §4.1.17 F20
+
 **Part of:** `tasks/apply-cpp-coding-standard.md` (step 6)
 
 ## What was asked

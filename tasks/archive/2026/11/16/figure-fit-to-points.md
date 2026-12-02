@@ -1,6 +1,7 @@
 # A figure that fits its points, used by geometricalgebra's live notebooks
 
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-16, on branch `figure-fit-to-points` here and branch
 `use-epix-figure-fit-to-points` in github.com/billsix/geometricalgebra
 

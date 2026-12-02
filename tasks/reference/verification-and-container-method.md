@@ -3,6 +3,7 @@
 **Status:** reference / retrospective (not deferred work) — explains the method
 used while porting demos in `tasks/archive/2026/06/11/python-bindings-and-notebooks.md`.
 Moved from `tasks/` to `tasks/reference/` 2026-10-06 (it states what is true, not work to do).
+
 **Written:** 2026-06-10 (William Emerison Six <billsix@gmail.com> asked for this writeup)
 
 ---

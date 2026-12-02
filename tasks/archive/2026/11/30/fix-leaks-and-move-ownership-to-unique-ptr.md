@@ -1,7 +1,9 @@
 # Fix the leaks in the tile and screen code and move raw owning pointers to `unique_ptr`
 
 **Done:** 2026-11-30, in the batch William Emerison Six <billsix@gmail.com> authorized that day
+
 **Source:** tasks/review/2026/11/30/repo-review.md §4.2 F8
+
 **Part of:** `tasks/apply-cpp-coding-standard.md` (step 4)
 
 ## What was asked
