@@ -7,3 +7,9 @@
 # python/pyproject.toml, a task doc, small notebook fixes); blame on those few lines
 # will skip to the previous author. The src/ and include/ churn it hides is the point.
 1c4d0ede14df7af27b97c9011ca40f14885e7876
+
+# tasks: give each header field its own paragraph (blank lines only)
+c9325fb11292e2948a652820a08a6a717fde7e43
+
+# Markdown: rewrap to 88 columns with mdformat
+ced8b7184efece8c49828014fd2316ba10fa0fe7
