@@ -42,36 +42,70 @@ namespace ePiX {
 class P;
 
 // latitude, longitude lines with hiding
-void latitude(double lat, double long_min, double long_max,
-              const Sphere& S = Sphere(), const frame& coords = frame());
+void latitude(double lat,
+              double long_min,
+              double long_max,
+              const Sphere& S = Sphere(),
+              const frame& coords = frame());
 
-void longitude(double lngtd, double lat_min, double lat_max,
-               const Sphere& S = Sphere(), const frame& coords = frame());
+void longitude(double lngtd,
+               double lat_min,
+               double lat_max,
+               const Sphere& S = Sphere(),
+               const frame& coords = frame());
 
-void back_latitude(double lat, double long_min, double long_max,
-                   const Sphere& S = Sphere(), const frame& coords = frame());
+void back_latitude(double lat,
+                   double long_min,
+                   double long_max,
+                   const Sphere& S = Sphere(),
+                   const frame& coords = frame());
 
-void back_longitude(double lngtd, double lat_min, double lat_max,
-                    const Sphere& S = Sphere(), const frame& coords = frame());
+void back_longitude(double lngtd,
+                    double lat_min,
+                    double lat_max,
+                    const Sphere& S = Sphere(),
+                    const frame& coords = frame());
 
 // stereographic projection; path first projected vertically
-void frontplot_N(double f1(double), double f2(double), double t_min,
-                 double t_max, int num_pts, const Sphere& S = Sphere());
-
-void backplot_N(double f1(double), double f2(double), double t_min,
-                double t_max, int num_pts, const Sphere& S = Sphere());
-
-void frontplot_S(double f1(double), double f2(double), double t_min,
-                 double t_max, int num_pts, const Sphere& S = Sphere());
-
-void backplot_S(double f1(double), double f2(double), double t_min,
-                double t_max, int num_pts, const Sphere& S = Sphere());
-
-// Radial projection from center
-void frontplot_R(P phi(double), double t_min, double t_max, int num_pts,
+void frontplot_N(double f1(double),
+                 double f2(double),
+                 double t_min,
+                 double t_max,
+                 int num_pts,
                  const Sphere& S = Sphere());
 
-void backplot_R(P phi(double), double t_min, double t_max, int num_pts,
+void backplot_N(double f1(double),
+                double f2(double),
+                double t_min,
+                double t_max,
+                int num_pts,
+                const Sphere& S = Sphere());
+
+void frontplot_S(double f1(double),
+                 double f2(double),
+                 double t_min,
+                 double t_max,
+                 int num_pts,
+                 const Sphere& S = Sphere());
+
+void backplot_S(double f1(double),
+                double f2(double),
+                double t_min,
+                double t_max,
+                int num_pts,
+                const Sphere& S = Sphere());
+
+// Radial projection from center
+void frontplot_R(P phi(double),
+                 double t_min,
+                 double t_max,
+                 int num_pts,
+                 const Sphere& S = Sphere());
+
+void backplot_R(P phi(double),
+                double t_min,
+                double t_max,
+                int num_pts,
                 const Sphere& S = Sphere());
 
 // All sphere line functions treat point arguments as unscaled

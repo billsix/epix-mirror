@@ -118,9 +118,15 @@ void picture_data::print_to(const format& fmt) {
 
   const pair offset(the_hoffset.magnitude(), the_voffset.magnitude());
 
-  std::cout << fmt.file_comments(the_unitlength.units(), the_hoffset,
-                                 the_voffset, xmin(), xmax(), ymin(), ymax(),
-                                 the_page.h_size(), the_page.v_size());
+  std::cout << fmt.file_comments(the_unitlength.units(),
+                                 the_hoffset,
+                                 the_voffset,
+                                 xmin(),
+                                 xmax(),
+                                 ymin(),
+                                 ymax(),
+                                 the_page.h_size(),
+                                 the_page.v_size());
 
   for (auto p = m_pre_writes.begin(); p != m_pre_writes.end(); ++p)
     std::cout << (*p).print_to(fmt, the_unitlength.units());
@@ -129,7 +135,9 @@ void picture_data::print_to(const format& fmt) {
   std::string my_screen(the_page.m_screen->print_to(fmt, the_unitlength));
 
   // the_page.br() = (0,0), so tr() is size
-  std::cout << fmt.pic_header(the_page.tr(), offset, m_palette,
+  std::cout << fmt.pic_header(the_page.tr(),
+                              offset,
+                              m_palette,
                               the_unitlength.units())
 
             << my_screen
@@ -155,8 +163,14 @@ void picture_data::print_to(const std::string& filename, const format& fmt) {
 
   const pair offset(the_hoffset.magnitude(), the_voffset.magnitude());
 
-  output << fmt.file_comments(the_unitlength.units(), the_hoffset, the_voffset,
-                              xmin(), xmax(), ymin(), ymax(), the_page.h_size(),
+  output << fmt.file_comments(the_unitlength.units(),
+                              the_hoffset,
+                              the_voffset,
+                              xmin(),
+                              xmax(),
+                              ymin(),
+                              ymax(),
+                              the_page.h_size(),
                               the_page.v_size());
 
   for (auto p = m_pre_writes.begin(); p != m_pre_writes.end(); ++p)
@@ -166,7 +180,9 @@ void picture_data::print_to(const std::string& filename, const format& fmt) {
   std::string my_screen(the_page.m_screen->print_to(fmt, the_unitlength));
 
   // the_page.br() = (0,0), so tr() is size
-  output << fmt.pic_header(the_page.tr(), offset, m_palette,
+  output << fmt.pic_header(the_page.tr(),
+                           offset,
+                           m_palette,
                            the_unitlength.units())
 
          << my_screen

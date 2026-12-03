@@ -252,7 +252,8 @@ void inlay(const screen& child, const P& loc) {
   double H(active_screen()->h_size() / the_picture().the_page.h_size());
   double V(active_screen()->v_size() / the_picture().the_page.v_size());
 
-  active_screen()->paste(child, loc + H * scale * child.bl(),
+  active_screen()->paste(child,
+                         loc + H * scale * child.bl(),
                          loc + V * scale * child.tr());
 }
 
@@ -262,7 +263,8 @@ void inlay_vertical(const screen& child, const P& loc) {
   const double scale(length("1pt").to(units).magnitude());
   double V(active_screen()->v_size() / the_picture().the_page.v_size());
 
-  active_screen()->paste(child, loc + child.l() + V * scale * child.b(),
+  active_screen()->paste(child,
+                         loc + child.l() + V * scale * child.b(),
                          loc + child.r() + V * scale * child.t());
 }
 
@@ -271,7 +273,8 @@ void inlay_horizontal(const screen& child, const P& loc) {
   const double scale(length("1pt").to(units).magnitude());
   double H(active_screen()->h_size() / the_picture().the_page.h_size());
 
-  active_screen()->paste(child, loc + child.b() + H * scale * child.l(),
+  active_screen()->paste(child,
+                         loc + child.b() + H * scale * child.l(),
                          loc + child.t() + H * scale * child.r());
 }
 

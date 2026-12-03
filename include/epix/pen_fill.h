@@ -56,7 +56,9 @@ class pen_fill : public tile {
 
   pen_fill(const Color&, const pen_data&, const std::list<edge2d>&);
 
-  pen_fill(const Color&, const pen_data&, double theta,
+  pen_fill(const Color&,
+           const pen_data&,
+           double theta,
            const std::list<edge2d>&);
 
   std::unique_ptr<tile> clone() const override;

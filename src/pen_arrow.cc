@@ -57,8 +57,12 @@
 
 namespace ePiX {
 using enum epix_mark_type;
-pen_arrow::pen_arrow(const pair& tail, const pair& head, const pen_data& line,
-                     const pen_data& base, double scale, double sin_th,
+pen_arrow::pen_arrow(const pair& tail,
+                     const pair& head,
+                     const pen_data& line,
+                     const pen_data& base,
+                     double scale,
+                     double sin_th,
                      bool head_seen)
     : m_shaft(tail, head, true),
       m_line(line),
@@ -136,16 +140,20 @@ std::string pen_arrow::print_to(const format& fmt,
   std::stringstream obuf;
 
   if (!m_head_seen)  // head cropped away: the shaft segment, in full
-    return fmt.print_line(m_shaft, pair(0, 0), m_line, m_base, m_path_style,
-                          len);
+    return fmt
+        .print_line(m_shaft, pair(0, 0), m_line, m_base, m_path_style, len);
 
   if (m_shaft.tail() == m_shaft.head())  // draw a ddot
   {
     label_state my_state(the_label_style());
     my_state.text_color(m_line.color());
 
-    obuf << fmt.print_mark(m_shaft.tail(), pair(0, 0), DDOT, the_mark_size(),
-                           my_state, len);
+    obuf << fmt.print_mark(m_shaft.tail(),
+                           pair(0, 0),
+                           DDOT,
+                           the_mark_size(),
+                           my_state,
+                           len);
   }
 
   else {
@@ -178,8 +186,12 @@ std::string pen_arrow::print_to(const format& fmt,
 
     // the shaft segment stops at the foot, under the head, if there is room
     if (0 < ((foot - m_shaft.tail()) | dir))
-      obuf << fmt.print_line(edge2d(m_shaft.tail(), foot, true), pair(0, 0),
-                             m_line, m_base, m_path_style, len);
+      obuf << fmt.print_line(edge2d(m_shaft.tail(), foot, true),
+                             pair(0, 0),
+                             m_line,
+                             m_base,
+                             m_path_style,
+                             len);
 
     std::list<edge2d> bd;
     bd.push_back(edge2d(foot, ear_right, true));

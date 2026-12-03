@@ -57,7 +57,8 @@ pen_line::pen_line()
       m_base(the_paint_style().base_pen()),
       m_style(the_path_style()) {}
 
-pen_line::pen_line(const pen_data& line, const pen_data& base,
+pen_line::pen_line(const pen_data& line,
+                   const pen_data& base,
                    const std::list<edge2d>& data)
     : m_line(line), m_base(base), m_style(the_path_style()), m_border(data) {}
 

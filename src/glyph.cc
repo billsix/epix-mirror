@@ -60,9 +60,13 @@
 namespace ePiX {
 using enum epix_mark_type;
 
-glyph::glyph(const pair& here, const pair& offset, const std::string& label,
-             const epix_mark_type mark, const marker_sizes& sizes,
-             const label_state& style, const bool seen)
+glyph::glyph(const pair& here,
+             const pair& offset,
+             const std::string& label,
+             const epix_mark_type mark,
+             const marker_sizes& sizes,
+             const label_state& style,
+             const bool seen)
     : m_here(here),
       m_offset(offset),
       m_label(label),

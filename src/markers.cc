@@ -51,8 +51,11 @@ namespace ePiX {
 using enum epix_label_posn;
 using enum epix_mark_type;
 
-static void __epix_label(const P& base, const P& offset, const std::string& lbl,
-                         epix_label_posn POSN, bool masked) {
+static void __epix_label(const P& base,
+                         const P& offset,
+                         const std::string& lbl,
+                         epix_label_posn POSN,
+                         bool masked) {
   label_data val(base, offset, lbl);
 
   if (masked) {
@@ -72,13 +75,17 @@ static void __epix_label(const P& base, const P& offset, const std::string& lbl,
 
 // label -- put POSN-aligned string <label_text>
 // at Cartesian position <base> translated by <offset> true points.
-void label(const P& base, const P& offset, const std::string& lbl,
+void label(const P& base,
+           const P& offset,
+           const std::string& lbl,
            epix_label_posn POSN) {
   __epix_label(base, offset, lbl, POSN, the_label_style().is_masked());
 }
 
 // mask color comes from global style, falls back to White()
-void masklabel(const P& base, const P& offset, const std::string& lbl,
+void masklabel(const P& base,
+               const P& offset,
+               const std::string& lbl,
                epix_label_posn POSN) {
   __epix_label(base, offset, lbl, POSN, true);
 }
@@ -104,49 +111,63 @@ void masklabel(const P& base, const std::string& lbl) {
 void marker(const P& arg, epix_mark_type TYPE) { label_data(arg, TYPE).draw(); }
 
 // Markers with labels
-void circ(const P& posn, const P& offset, const std::string& label_text,
+void circ(const P& posn,
+          const P& offset,
+          const std::string& label_text,
           epix_label_posn POSN) {
   if (label_text != "") label(posn, offset, label_text, POSN);
   label_data mk(posn, CIRC);
   mk.draw();
 }
 
-void ring(const P& posn, const P& offset, const std::string& label_text,
+void ring(const P& posn,
+          const P& offset,
+          const std::string& label_text,
           epix_label_posn POSN) {
   if (label_text != "") label(posn, offset, label_text, POSN);
   label_data mk(posn, RING);
   mk.draw();
 }
 
-void spot(const P& posn, const P& offset, const std::string& label_text,
+void spot(const P& posn,
+          const P& offset,
+          const std::string& label_text,
           epix_label_posn POSN) {
   if (label_text != "") label(posn, offset, label_text, POSN);
   label_data mk(posn, SPOT);
   mk.draw();
 }
 
-void dot(const P& posn, const P& offset, const std::string& label_text,
+void dot(const P& posn,
+         const P& offset,
+         const std::string& label_text,
          epix_label_posn POSN) {
   if (label_text != "") label(posn, offset, label_text, POSN);
   label_data mk(posn, DOT);
   mk.draw();
 }
 
-void ddot(const P& posn, const P& offset, const std::string& label_text,
+void ddot(const P& posn,
+          const P& offset,
+          const std::string& label_text,
           epix_label_posn POSN) {
   if (label_text != "") label(posn, offset, label_text, POSN);
   label_data mk(posn, DDOT);
   mk.draw();
 }
 
-void box(const P& posn, const P& offset, const std::string& label_text,
+void box(const P& posn,
+         const P& offset,
+         const std::string& label_text,
          epix_label_posn POSN) {
   if (label_text != "") label(posn, offset, label_text, POSN);
   label_data mk(posn, BOX);
   mk.draw();
 }
 
-void bbox(const P& posn, const P& offset, const std::string& label_text,
+void bbox(const P& posn,
+          const P& offset,
+          const std::string& label_text,
           epix_label_posn POSN) {
   if (label_text != "") label(posn, offset, label_text, POSN);
   label_data mk(posn, BBOX);
@@ -166,8 +187,12 @@ void v_axis_tick(const P& arg, epix_label_posn POSN) {
 
 //// Curve-like elements
 // arrow with label
-void arrow(const P& tail, const P& head, const P& offset,
-           const std::string& label_text, epix_label_posn POSN, double scale) {
+void arrow(const P& tail,
+           const P& head,
+           const P& offset,
+           const std::string& label_text,
+           epix_label_posn POSN,
+           double scale) {
   arrow(tail, head, scale);
   label(tail, offset, label_text, POSN);
 }
@@ -190,8 +215,13 @@ void right_angle(const P& loc, P leg1, P leg2, double scale) {
 }
 
 // the *acute* angle
-void arc_measure(const P& loc, P leg1, P leg2, const P& offset,
-                 const std::string& text, epix_label_posn align, double scale) {
+void arc_measure(const P& loc,
+                 P leg1,
+                 P leg2,
+                 const P& offset,
+                 const std::string& text,
+                 epix_label_posn align,
+                 double scale) {
   const double norm1(norm(leg1));
   const double norm2(norm(leg2));
 
@@ -218,7 +248,9 @@ void arc_measure(const P& loc, P leg1, P leg2, const P& offset,
   ellipse(loc, leg1, perp, 0, th);
 
   if (text != "")
-    label(loc + Cos(0.5 * th) * leg1 + Sin(0.5 * th) * perp, offset, text,
+    label(loc + Cos(0.5 * th) * leg1 + Sin(0.5 * th) * perp,
+          offset,
+          text,
           align);
 }
 

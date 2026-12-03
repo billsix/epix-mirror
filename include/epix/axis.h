@@ -45,7 +45,10 @@ namespace ePiX {
 
 class axis {
  public:
-  axis(const P&, const P&, unsigned int n, const P& offset = P(0, 0),
+  axis(const P&,
+       const P&,
+       unsigned int n,
+       const P& offset = P(0, 0),
        epix_label_posn POSN = epix_label_posn::none);
 
   // attribute-setting
@@ -113,79 +116,111 @@ class axis {
 };  // end of axis class
 
 // axes along sides of bounding box, ticks automatically aligned
-axis top_axis(unsigned int n, const P& offset = P(0, 0),
+axis top_axis(unsigned int n,
+              const P& offset = P(0, 0),
               epix_label_posn POSN = epix_label_posn::t);
-axis bottom_axis(unsigned int n, const P& offset = P(0, 0),
+axis bottom_axis(unsigned int n,
+                 const P& offset = P(0, 0),
                  epix_label_posn POSN = epix_label_posn::b);
-axis left_axis(unsigned int n, const P& offset = P(0, 0),
+axis left_axis(unsigned int n,
+               const P& offset = P(0, 0),
                epix_label_posn POSN = epix_label_posn::l);
-axis right_axis(unsigned int n, const P& offset = P(0, 0),
+axis right_axis(unsigned int n,
+                const P& offset = P(0, 0),
                 epix_label_posn POSN = epix_label_posn::r);
 
 // Global functions from Version 1.0
-void h_axis_labels(const P& tail, const P& head, unsigned int n,
+void h_axis_labels(const P& tail,
+                   const P& head,
+                   unsigned int n,
                    const P& offset,
                    epix_label_posn POSN = epix_label_posn::none);
 
-void v_axis_labels(const P& tail, const P& head, unsigned int n,
+void v_axis_labels(const P& tail,
+                   const P& head,
+                   unsigned int n,
                    const P& offset,
                    epix_label_posn POSN = epix_label_posn::none);
 
-void h_axis_masklabels(const P& tail, const P& head, unsigned int n,
+void h_axis_masklabels(const P& tail,
+                       const P& head,
+                       unsigned int n,
                        const P& offset,
                        epix_label_posn POSN = epix_label_posn::none);
 
-void v_axis_masklabels(const P& tail, const P& head, unsigned int n,
+void v_axis_masklabels(const P& tail,
+                       const P& head,
+                       unsigned int n,
                        const P& offset,
                        epix_label_posn POSN = epix_label_posn::none);
 
 // Axis labels with default endpoints
-void h_axis_labels(unsigned int n, const P& offset,
+void h_axis_labels(unsigned int n,
+                   const P& offset,
                    epix_label_posn POSN = epix_label_posn::none);
-void h_axis_masklabels(unsigned int n, const P& offset,
+void h_axis_masklabels(unsigned int n,
+                       const P& offset,
                        epix_label_posn POSN = epix_label_posn::none);
 
-void v_axis_labels(unsigned int n, const P& offset,
+void v_axis_labels(unsigned int n,
+                   const P& offset,
                    epix_label_posn POSN = epix_label_posn::none);
-void v_axis_masklabels(unsigned int n, const P& offset,
+void v_axis_masklabels(unsigned int n,
+                       const P& offset,
                        epix_label_posn POSN = epix_label_posn::none);
 
 //// logarithmic labels ////
 // labels written $k x base^i$ at i + log_b(k)
-void h_axis_log_labels(const P& tail, const P& head, unsigned int n,
+void h_axis_log_labels(const P& tail,
+                       const P& head,
+                       unsigned int n,
                        const P& offset,
                        epix_label_posn POSN = epix_label_posn::none,
                        unsigned int base = 10);
 
-void v_axis_log_labels(const P& tail, const P& head, unsigned int n,
+void v_axis_log_labels(const P& tail,
+                       const P& head,
+                       unsigned int n,
                        const P& offset,
                        epix_label_posn POSN = epix_label_posn::none,
                        unsigned int base = 10);
 
 // labels written $base^i$ at coord i
-void h_axis_log_labels(const P& tail, const P& head, const P& offset,
+void h_axis_log_labels(const P& tail,
+                       const P& head,
+                       const P& offset,
                        epix_label_posn POSN = epix_label_posn::none,
                        unsigned int base = 10);
 
-void v_axis_log_labels(const P& tail, const P& head, const P& offset,
+void v_axis_log_labels(const P& tail,
+                       const P& head,
+                       const P& offset,
                        epix_label_posn POSN = epix_label_posn::none,
                        unsigned int base = 10);
 
-void h_axis_log_masklabels(const P& tail, const P& head, unsigned int n,
+void h_axis_log_masklabels(const P& tail,
+                           const P& head,
+                           unsigned int n,
                            const P& offset,
                            epix_label_posn POSN = epix_label_posn::none,
                            unsigned int base = 10);
 
-void v_axis_log_masklabels(const P& tail, const P& head, unsigned int n,
+void v_axis_log_masklabels(const P& tail,
+                           const P& head,
+                           unsigned int n,
                            const P& offset,
                            epix_label_posn POSN = epix_label_posn::none,
                            unsigned int base = 10);
 
-void h_axis_log_masklabels(const P& tail, const P& head, const P& offset,
+void h_axis_log_masklabels(const P& tail,
+                           const P& head,
+                           const P& offset,
                            epix_label_posn POSN = epix_label_posn::none,
                            unsigned int base = 10);
 
-void v_axis_log_masklabels(const P& tail, const P& head, const P& offset,
+void v_axis_log_masklabels(const P& tail,
+                           const P& head,
+                           const P& offset,
                            epix_label_posn POSN = epix_label_posn::none,
                            unsigned int base = 10);
 
@@ -193,9 +228,13 @@ void v_axis_log_masklabels(const P& tail, const P& head, const P& offset,
 // tick marks. h/v_axis are identical except for style of tick marks.
 
 // n subintervals
-void h_axis(const P& tail, const P& head, unsigned int n,
+void h_axis(const P& tail,
+            const P& head,
+            unsigned int n,
             epix_label_posn align = epix_label_posn::c);
-void v_axis(const P& tail, const P& head, unsigned int n,
+void v_axis(const P& tail,
+            const P& head,
+            unsigned int n,
             epix_label_posn align = epix_label_posn::c);
 
 // Default endpoints (xmin(), 0), xmax(), 0), etc.
@@ -204,11 +243,15 @@ void h_axis(unsigned int n = xsize(),
 void v_axis(unsigned int n = ysize(),
             epix_label_posn align = epix_label_posn::c);
 
-void h_log_axis(const P& tail, const P& head, unsigned int segs,
+void h_log_axis(const P& tail,
+                const P& head,
+                unsigned int segs,
                 epix_label_posn align = epix_label_posn::c,
                 unsigned int base = 10);
 
-void v_log_axis(const P& tail, const P& head, unsigned int segs,
+void v_log_axis(const P& tail,
+                const P& head,
+                unsigned int segs,
                 epix_label_posn align = epix_label_posn::c,
                 unsigned int base = 10);
 

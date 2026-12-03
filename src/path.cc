@@ -105,8 +105,12 @@ path::path(const P& tail, const P& head, double expand, unsigned int num_pts)
 }  // end of line constructor
 
 // ellipse drawn with N edges
-path::path(const P& center, const P& axis1, const P& axis2, double t_min,
-           double t_max, unsigned int N)
+path::path(const P& center,
+           const P& axis1,
+           const P& axis2,
+           double t_min,
+           double t_max,
+           unsigned int N)
     : m_segments(std::make_unique<path_data>()) {
   double T_MAX(t_max);
   if (full_turn() < fabs(t_max - t_min)) {
@@ -124,7 +128,10 @@ path::path(const P& center, const P& axis1, const P& axis2, double t_min,
 }  // end of ellipse constructor
 
 // ellipse with default number of points
-path::path(const P& center, const P& axis1, const P& axis2, double t_min,
+path::path(const P& center,
+           const P& axis1,
+           const P& axis2,
+           double t_min,
            double t_max)
     : m_segments(std::make_unique<path_data>()) {
   double frac(min(fabs(t_max - t_min) / full_turn(), 1));
@@ -157,7 +164,10 @@ path::path(const P& p1, const P& p2, const P& p3)
     m_segments->pt(spl_pt(p1, p2, p3, i * dt));
 }
 
-path::path(const P& p1, const P& p2, const P& p3, const P& p4,
+path::path(const P& p1,
+           const P& p2,
+           const P& p3,
+           const P& p4,
            unsigned int num_pts)
     : m_segments(std::make_unique<path_data>()) {
   if (num_pts < 3) num_pts = 3;  // draw at least N

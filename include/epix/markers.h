@@ -67,31 +67,38 @@ void masklabel(const P&, const P&, const std::string&, epix_label_posn);
 // Empty and filled LaTeX circles of diameter get_dotsize() true pt
 void marker(const P&, epix_mark_type);
 
-void circ(const P& posn, const P& offset = P(0, 0),
+void circ(const P& posn,
+          const P& offset = P(0, 0),
           const std::string& label_text = "",
           epix_label_posn align = epix_label_posn::none);  // filled white circ
 
-void ring(const P& posn, const P& offset = P(0, 0),
+void ring(const P& posn,
+          const P& offset = P(0, 0),
           const std::string& label_text = "",
           epix_label_posn align = epix_label_posn::none);  // unfilled circ
 
-void spot(const P& posn, const P& offset = P(0, 0),
+void spot(const P& posn,
+          const P& offset = P(0, 0),
           const std::string& label_text = "",
           epix_label_posn align = epix_label_posn::none);
 
-void dot(const P& posn, const P& offset = P(0, 0),
+void dot(const P& posn,
+         const P& offset = P(0, 0),
          const std::string& label_text = "",
          epix_label_posn align = epix_label_posn::none);
 
-void ddot(const P& posn, const P& offset = P(0, 0),
+void ddot(const P& posn,
+          const P& offset = P(0, 0),
           const std::string& label_text = "",
           epix_label_posn align = epix_label_posn::none);
 
-void box(const P& posn, const P& offset = P(0, 0),
+void box(const P& posn,
+         const P& offset = P(0, 0),
          const std::string& label_text = "",
          epix_label_posn align = epix_label_posn::none);
 
-void bbox(const P& posn, const P& offset = P(0, 0),
+void bbox(const P& posn,
+          const P& offset = P(0, 0),
           const std::string& label_text = "",
           epix_label_posn align = epix_label_posn::none);
 
@@ -99,15 +106,23 @@ void h_axis_tick(const P& location, epix_label_posn align = epix_label_posn::c);
 void v_axis_tick(const P& location, epix_label_posn align = epix_label_posn::c);
 
 // Arrow with aligned label at tail
-void arrow(const P& tail, const P& head, const P& offset,
-           const std::string& label_text, epix_label_posn align,
+void arrow(const P& tail,
+           const P& head,
+           const P& offset,
+           const std::string& label_text,
+           epix_label_posn align,
            double scale = 1);
 
 //// Path-like glyphs ////
 // angle indicators; default args are true sizes in pt
 void right_angle(const P& loc, P leg1, P leg2, double scale = 8);
-void arc_measure(const P& loc, P leg1, P leg2, const P& offset,
-                 const std::string&, epix_label_posn, double scale = 8);
+void arc_measure(const P& loc,
+                 P leg1,
+                 P leg2,
+                 const P& offset,
+                 const std::string&,
+                 epix_label_posn,
+                 double scale = 8);
 void arc_measure(const P& loc, P leg1, P leg2, double scale = 8);
 
 void axis_break(const P& tail, const P& head, double scale = 12);

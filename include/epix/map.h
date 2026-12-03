@@ -121,7 +121,9 @@ class column_1var {
   P (*Y)(P);
 
  public:
-  column_1var(double f1(double), double f2(double), double f3(double) = zero,
+  column_1var(double f1(double),
+              double f2(double),
+              double f3(double) = zero,
               P F(P) = id)
       : y1(f1), y2(f2), y3(f3), Y(F) {}
 
@@ -142,8 +144,10 @@ class column_2var {
   P (*Y)(P);
 
  public:
-  column_2var(double f1(double, double), double f2(double, double),
-              double f3(double, double), P F(P) = id)
+  column_2var(double f1(double, double),
+              double f2(double, double),
+              double f3(double, double),
+              P F(P) = id)
       : y1(f1), y2(f2), y3(f3), Y(F) {}
 
   // omitted third component defaults to zero

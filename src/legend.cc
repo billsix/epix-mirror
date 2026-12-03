@@ -176,9 +176,13 @@ void legend::draw(const P& loc, const P& off, epix_label_posn align) const {
   ls.align_to(align);
 
   active_screen()->m_screen->add_tile(
-      legend_tile(pair(loc.x1(), loc.x2()), pair(off.x1(), off.x2()), align,
+      legend_tile(pair(loc.x1(), loc.x2()),
+                  pair(off.x1(), off.x2()),
+                  align,
                   ls.seen_through(cam()),
                   pen_data(cam()(m_item_bord), length(m_item_bord_width)),
-                  m_key_size, m_label_skip, m_items));
+                  m_key_size,
+                  m_label_skip,
+                  m_items));
 }
 }  // namespace ePiX

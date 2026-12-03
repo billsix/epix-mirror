@@ -69,10 +69,17 @@ class path {
   // (but user-inaccessible) default number of points (see constants.h).
 
   // ellipse
-  path(const P& center, const P& axis1, const P& axis2, double t_min,
-       double t_max, unsigned int num_pts);
+  path(const P& center,
+       const P& axis1,
+       const P& axis2,
+       double t_min,
+       double t_max,
+       unsigned int num_pts);
 
-  path(const P& center, const P& axis1, const P& axis2, double t_min,
+  path(const P& center,
+       const P& axis1,
+       const P& axis2,
+       double t_min,
        double t_max);
 
   // spline

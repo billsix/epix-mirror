@@ -53,8 +53,13 @@ class screen_mask;
 // which ends at the head's foot so it cannot show past the tip
 class pen_arrow : public tile {
  public:
-  pen_arrow(const pair& tail, const pair& head, const pen_data& line,
-            const pen_data& base, double scale, double sin_th, bool head_seen);
+  pen_arrow(const pair& tail,
+            const pair& head,
+            const pen_data& line,
+            const pen_data& base,
+            double scale,
+            double sin_th,
+            bool head_seen);
 
   std::unique_ptr<tile> clone() const override;
 

@@ -78,7 +78,9 @@ std::unique_ptr<legend_item> fill_item::clone() const {
 
 std::string fill_item::value() const { return m_text; }
 
-std::string fill_item::key(const format& fmt, double sz, const pen_data& bpen,
+std::string fill_item::key(const format& fmt,
+                           double sz,
+                           const pen_data& bpen,
                            const std::string& len) const {
   const double L(legend_item::key_coord(sz, len));
 
@@ -101,7 +103,9 @@ std::unique_ptr<legend_item> path_item::clone() const {
 
 std::string path_item::value() const { return m_text; }
 
-std::string path_item::key(const format& fmt, double sz, const pen_data& bpen,
+std::string path_item::key(const format& fmt,
+                           double sz,
+                           const pen_data& bpen,
                            const std::string& len) const {
   const double L(legend_item::key_coord(sz, len));
 
@@ -130,7 +134,9 @@ std::unique_ptr<legend_item> mark_item::clone() const {
 
 std::string mark_item::value() const { return m_text; }
 
-std::string mark_item::key(const format& fmt, double sz, const pen_data& bpen,
+std::string mark_item::key(const format& fmt,
+                           double sz,
+                           const pen_data& bpen,
                            const std::string& len) const {
   const double L(legend_item::key_coord(sz, len));
 

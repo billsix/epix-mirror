@@ -75,12 +75,16 @@ Color paint_state::fill_color() const { return m_tint; }
 bool paint_state::fill_flag() const { return m_filling; }
 
 paint_state paint_state::seen_through(const Camera& mycam) const {
-  return paint_state(m_line.seen_through(mycam), m_base.seen_through(mycam),
-                     mycam(m_tint), m_filling);
+  return paint_state(m_line.seen_through(mycam),
+                     m_base.seen_through(mycam),
+                     mycam(m_tint),
+                     m_filling);
 }
 
-paint_state::paint_state(const pen_data& lp, const pen_data& bp,
-                         const Color& fc, bool ff)
+paint_state::paint_state(const pen_data& lp,
+                         const pen_data& bp,
+                         const Color& fc,
+                         bool ff)
     : m_line(lp), m_base(bp), m_tint(fc), m_filling(ff) {}
 
 paint_state& the_paint_style() {

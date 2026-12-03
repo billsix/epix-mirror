@@ -41,7 +41,8 @@
 
 namespace ePiX {
 // Defined in src/axis.cc; see thousands_separators below.
-std::string __epix_coord_as_double(double x, unsigned int digits,
+std::string __epix_coord_as_double(double x,
+                                   unsigned int digits,
                                    unsigned int base);
 }  // namespace ePiX
 #include "circle.h"
@@ -72,7 +73,8 @@ void check(const bool holds, const std::string& what) {
 // The eepic text of a figure one inch a side, on the unit square unless corners
 // are given: reset the library's state, run `draw` between begin() and
 // print_eepic(), read it back.
-std::string eepic_of(void (*draw)(), const ePiX::P& lower_left = ePiX::P(0, 0),
+std::string eepic_of(void (*draw)(),
+                     const ePiX::P& lower_left = ePiX::P(0, 0),
                      const ePiX::P& upper_right = ePiX::P(1, 1)) {
   char path[]{"/tmp/epix-regression-XXXXXX"};
   const int descriptor{mkstemp(path)};
@@ -174,15 +176,21 @@ void log_grid_edges() {
 // label, at that integer.
 void log_axis_label_count() {
   const std::string one{eepic_of([] {
-    ePiX::h_axis_log_labels(ePiX::P(-0.5, 0.5), ePiX::P(0.5, 0.5),
-                            ePiX::P(0, 0), ePiX::epix_label_posn::c, 10);
+    ePiX::h_axis_log_labels(ePiX::P(-0.5, 0.5),
+                            ePiX::P(0.5, 0.5),
+                            ePiX::P(0, 0),
+                            ePiX::epix_label_posn::c,
+                            10);
   })};
   check(count_of(one, "\\put(") == 1, "one integer in range gives one label");
   check(count_of(one, "\\put(0,0.5)") == 1, "the label is at that integer");
   check(count_of(one, "nan") == 0, "no label is placed at NaN");
   const std::string none{eepic_of([] {
-    ePiX::v_axis_log_labels(ePiX::P(0.5, 0.2), ePiX::P(0.5, 0.8), ePiX::P(0, 0),
-                            ePiX::epix_label_posn::c, 10);
+    ePiX::v_axis_log_labels(ePiX::P(0.5, 0.2),
+                            ePiX::P(0.5, 0.8),
+                            ePiX::P(0, 0),
+                            ePiX::epix_label_posn::c,
+                            10);
   })};
   check(count_of(none, "\\put(") == 0, "no integer in range gives no label");
 }
@@ -322,7 +330,8 @@ void screen_copy() {
 // The unit sphere, for scenery_cull.
 ePiX::P ball(double longitude, double latitude) {
   return ePiX::P(std::cos(longitude) * std::cos(latitude),
-                 std::sin(longitude) * std::cos(latitude), std::sin(latitude));
+                 std::sin(longitude) * std::cos(latitude),
+                 std::sin(latitude));
 }
 
 // scenery::cull() sets what a later draw() without an argument culls.
@@ -332,26 +341,34 @@ void scenery_cull() {
   const std::string by_setter{eepic_of(
       [] {
         ePiX::scenery globe{ball,
-                            ePiX::domain(ePiX::P(0, -1.5), ePiX::P(6.28, 1.5),
+                            ePiX::domain(ePiX::P(0, -1.5),
+                                         ePiX::P(6.28, 1.5),
                                          ePiX::mesh(8, 6))};
         globe.cull(1);
         globe.draw();
       },
-      lower_left, upper_right)};
+      lower_left,
+      upper_right)};
   const std::string by_argument{eepic_of(
       [] {
-        ePiX::scenery{ball, ePiX::domain(ePiX::P(0, -1.5), ePiX::P(6.28, 1.5),
-                                         ePiX::mesh(8, 6))}
+        ePiX::scenery{ball,
+                      ePiX::domain(ePiX::P(0, -1.5),
+                                   ePiX::P(6.28, 1.5),
+                                   ePiX::mesh(8, 6))}
             .draw(1);
       },
-      lower_left, upper_right)};
+      lower_left,
+      upper_right)};
   const std::string unculled{eepic_of(
       [] {
-        ePiX::scenery{ball, ePiX::domain(ePiX::P(0, -1.5), ePiX::P(6.28, 1.5),
-                                         ePiX::mesh(8, 6))}
+        ePiX::scenery{ball,
+                      ePiX::domain(ePiX::P(0, -1.5),
+                                   ePiX::P(6.28, 1.5),
+                                   ePiX::mesh(8, 6))}
             .draw();
       },
-      lower_left, upper_right)};
+      lower_left,
+      upper_right)};
   check(by_argument != unculled, "culling removes faces of a sphere");
   check(by_setter == by_argument, "cull(1) then draw() is draw(1)");
 }
@@ -394,7 +411,8 @@ void zero_counts() {
   })};
   check(count_of(field, "\\path(") == 0,
         "a vector field with a zero count draws nothing");
-  const ePiX::arrow_data headless{std::vector<ePiX::P>{}, ePiX::P(0, 0),
+  const ePiX::arrow_data headless{std::vector<ePiX::P>{},
+                                  ePiX::P(0, 0),
                                   ePiX::P(1, 1)};
   check(true, "an arrow built from no shaft points is constructed");
   const std::string segment{eepic_of([] {
@@ -408,7 +426,10 @@ void zero_counts() {
 // axis::dec() selects decimal labels again after another form was chosen.
 void axis_dec() {
   const std::string labels{eepic_of([] {
-    ePiX::axis halves{ePiX::P(0, 0.5), ePiX::P(1, 0.5), 2, ePiX::P(0, 0),
+    ePiX::axis halves{ePiX::P(0, 0.5),
+                      ePiX::P(1, 0.5),
+                      2,
+                      ePiX::P(0, 0),
                       ePiX::epix_label_posn::c};
     halves.frac().dec().draw_labels();
   })};

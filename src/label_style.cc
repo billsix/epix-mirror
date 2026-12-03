@@ -103,17 +103,25 @@ double label_state::label_angle() const { return the_angle; }
 
 // map us through a camera filter
 label_state label_state::seen_through(const Camera& mycam) const {
-  return label_state(mycam(the_text_color), mycam(the_mask_color), the_padding,
-                     the_label_border.seen_through(mycam), the_alignment,
-                     the_fontsize, the_fontface, the_angle);
+  return label_state(mycam(the_text_color),
+                     mycam(the_mask_color),
+                     the_padding,
+                     the_label_border.seen_through(mycam),
+                     the_alignment,
+                     the_fontsize,
+                     the_fontface,
+                     the_angle);
 }
 
 // private constructor, for seen_through
-label_state::label_state(const Color& text, const Color& mask,
-                         const length& pad, const pen_data& border,
+label_state::label_state(const Color& text,
+                         const Color& mask,
+                         const length& pad,
+                         const pen_data& border,
                          const epix_label_posn align,
                          const std::string& fontsize,
-                         const std::string& fontface, double th)
+                         const std::string& fontface,
+                         double th)
     : the_text_color(text),
       the_mask_color(mask),
       the_padding(pad),

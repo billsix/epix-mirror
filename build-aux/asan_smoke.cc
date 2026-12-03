@@ -156,7 +156,9 @@ int main() {
   backing(Black());
   clip_face(P(0, 0, 0), -E_3);
   surface(saddle, domain(P(-1, -1), P(1, 1), mesh(4, 4)), color3, 0);
-  surface(saddle, domain(P(-1, -1), P(1, 1), mesh(4, 4)), color2,
+  surface(saddle,
+          domain(P(-1, -1), P(1, 1), mesh(4, 4)),
+          color2,
           0);  // 2-var color
   clip_restore();
 

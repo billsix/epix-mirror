@@ -59,9 +59,13 @@
 namespace ePiX {
 
 // location, offsets, contents, mark type, visibility
-legend_tile::legend_tile(const pair& here, const pair& offset,
-                         epix_label_posn align, const label_state& style,
-                         const pen_data& pen, double key_size, double skip,
+legend_tile::legend_tile(const pair& here,
+                         const pair& offset,
+                         epix_label_posn align,
+                         const label_state& style,
+                         const pen_data& pen,
+                         double key_size,
+                         double skip,
                          const std::list<std::unique_ptr<legend_item>>& items)
     : m_here(here),
       m_offset(offset),

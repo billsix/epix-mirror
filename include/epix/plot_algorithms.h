@@ -177,7 +177,10 @@ void plot_function(const T& f, double t1, double t2, unsigned int n) {
 
 // Solutions of ODE systems
 template <class VF>
-void euler_plot(const VF& field, P curr, double t_min, double t_max,
+void euler_plot(const VF& field,
+                P curr,
+                double t_min,
+                double t_max,
                 unsigned int num_pts) {
   std::list<edge3d> data;
 

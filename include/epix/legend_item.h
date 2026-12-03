@@ -55,7 +55,9 @@ class legend_item {
   virtual std::unique_ptr<legend_item> clone() const = 0;
 
   virtual std::string value() const = 0;
-  virtual std::string key(const format& fmt, double sz, const pen_data& bpen,
+  virtual std::string key(const format& fmt,
+                          double sz,
+                          const pen_data& bpen,
                           const std::string& len) const = 0;
 
   double key_coord(double sz, const std::string& len) const;
@@ -68,7 +70,9 @@ class fill_item : public legend_item {
   std::unique_ptr<legend_item> clone() const override;
 
   std::string value() const override;
-  std::string key(const format&, double, const pen_data&,
+  std::string key(const format&,
+                  double,
+                  const pen_data&,
                   const std::string& len) const override;
 
  private:
@@ -83,7 +87,9 @@ class path_item : public legend_item {
   std::unique_ptr<legend_item> clone() const override;
 
   std::string value() const override;
-  std::string key(const format&, double sz, const pen_data&,
+  std::string key(const format&,
+                  double sz,
+                  const pen_data&,
                   const std::string& len) const override;
 
  private:
@@ -100,7 +106,9 @@ class mark_item : public legend_item {
   std::unique_ptr<legend_item> clone() const override;
 
   std::string value() const override;
-  std::string key(const format&, double sz, const pen_data&,
+  std::string key(const format&,
+                  double sz,
+                  const pen_data&,
                   const std::string& len) const override;
 
  private:

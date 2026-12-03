@@ -54,21 +54,32 @@ class pst : public format {
 
   std::unique_ptr<format> clone() const override;
 
-  std::string print_fill(const std::list<edge2d>& edges, const pair& offset,
-                         const Color& fill, const pen_data& line,
+  std::string print_fill(const std::list<edge2d>& edges,
+                         const pair& offset,
+                         const Color& fill,
+                         const pen_data& line,
                          const std::string& len) const override;
 
-  std::string print_line(const std::list<edge2d>& edges, const pair& offset,
-                         const pen_data& line, const pen_data& base,
+  std::string print_line(const std::list<edge2d>& edges,
+                         const pair& offset,
+                         const pen_data& line,
+                         const pen_data& base,
                          const path_state& style,
                          const std::string& len) const override;
 
   // model, name, densities
-  std::string print_color(const std::string&, const std::string&, double,
-                          double, double) const override;
+  std::string print_color(const std::string&,
+                          const std::string&,
+                          double,
+                          double,
+                          double) const override;
 
-  std::string print_color(const std::string&, const std::string&, double,
-                          double, double, double) const override;
+  std::string print_color(const std::string&,
+                          const std::string&,
+                          double,
+                          double,
+                          double,
+                          double) const override;
 
   // output file comment
   std::string print_comment(const std::string&) const override;
@@ -107,7 +118,9 @@ class pst : public format {
   // place a LaTeX box of width zero (containing string) at location (pair)
   std::string put_box(const pair&, const std::string&) const override;
 
-  std::string print_circle_marker(const pair& here, double diam, bool fill,
+  std::string print_circle_marker(const pair& here,
+                                  double diam,
+                                  bool fill,
                                   const Color& color,
                                   const std::string& len) const override;
 };  // end of class pst

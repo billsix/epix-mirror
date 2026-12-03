@@ -116,7 +116,8 @@ pen_fill mask_ellipse::backing(const Color& col) const {
 }
 
 pen_line mask_ellipse::border() const {
-  return pen_line(the_paint_style().line_pen(), the_paint_style().base_pen(),
+  return pen_line(the_paint_style().line_pen(),
+                  the_paint_style().base_pen(),
                   m_border);
 }
 

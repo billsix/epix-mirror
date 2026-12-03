@@ -174,8 +174,12 @@ void aarrow(const P& tail, const P& head, double scale) {
   arrow(midpt, head, scale);
 }
 
-void ellipse(const P& center, const P& axis1, const P& axis2, double t_min,
-             double t_max, unsigned int num_pts) {
+void ellipse(const P& center,
+             const P& axis1,
+             const P& axis2,
+             double t_min,
+             double t_max,
+             unsigned int num_pts) {
   path data(center, axis1, axis2, t_min, t_max, num_pts);
 
   if (min(fabs(t_max - t_min) / full_turn(), 1) == 1) {
@@ -185,7 +189,10 @@ void ellipse(const P& center, const P& axis1, const P& axis2, double t_min,
   data.draw();
 }
 
-void ellipse(const P& center, const P& axis1, const P& axis2, double t_min,
+void ellipse(const P& center,
+             const P& axis1,
+             const P& axis2,
+             double t_min,
              double t_max) {
   ellipse(center, axis1, axis2, t_min, t_max, EPIX_NUM_PTS);
 }
@@ -194,7 +201,10 @@ void ellipse(const P& center, const P& axis1, const P& axis2) {
   ellipse(center, axis1, axis2, 0, full_turn());
 }
 
-void ellipse_arc(const P& center, const P& axis1, const P& axis2, double t_min,
+void ellipse_arc(const P& center,
+                 const P& axis1,
+                 const P& axis2,
+                 double t_min,
                  double t_max) {
   ellipse(center, axis1, axis2, t_min, t_max);
 }
@@ -214,12 +224,18 @@ void ellipse(const P& center, const P& radius) {
 
 // Standard half-ellipse functions
 void ellipse_left(const P& center, const P& radius) {
-  ellipse(center, radius.x1() * E_1, radius.x2() * E_2, 0.25 * full_turn(),
+  ellipse(center,
+          radius.x1() * E_1,
+          radius.x2() * E_2,
+          0.25 * full_turn(),
           0.75 * full_turn());
 }
 
 void ellipse_right(const P& center, const P& radius) {
-  ellipse(center, radius.x1() * E_1, radius.x2() * E_2, -0.25 * full_turn(),
+  ellipse(center,
+          radius.x1() * E_1,
+          radius.x2() * E_2,
+          -0.25 * full_turn(),
           0.25 * full_turn());
 }
 
@@ -235,8 +251,12 @@ void arc(const P& center, double r, double start, double finish) {
   ellipse(center, r * E_1, r * E_2, start, finish);
 }
 
-void arrow(const P& center, const P& axis1, const P& axis2, double t_min,
-           double t_max, double scale) {
+void arrow(const P& center,
+           const P& axis1,
+           const P& axis2,
+           double t_min,
+           double t_max,
+           double scale) {
   // EPIX_NUM_PTS pts = one full turn; scale accordingly
   double frac(fabs(t_max - t_min) / full_turn());
   auto num_pts((unsigned int)max(2, ceil(frac * EPIX_NUM_PTS)));
@@ -256,7 +276,10 @@ void arrow(const P& center, const P& axis1, const P& axis2, double t_min,
 
 // circular arcs parallel to (x,y)-plane
 
-void arc_arrow(const P& center, double r, double start, double finish,
+void arc_arrow(const P& center,
+               double r,
+               double start,
+               double finish,
                double scale) {
   arrow(center, r * E_1, r * E_2, start, finish, scale);
 }
@@ -284,7 +307,10 @@ void arrow(const P& p1, const P& p2, const P& p3, double scale) {
 }
 
 // cubic spline
-void spline(const P& p1, const P& p2, const P& p3, const P& p4,
+void spline(const P& p1,
+            const P& p2,
+            const P& p3,
+            const P& p4,
             unsigned int num_pts) {
   path data(p1, p2, p3, p4, num_pts);
   data.draw();
@@ -374,11 +400,17 @@ void grid(unsigned int n1, unsigned int n2) {
 // polar grid with specified radius, mesh (rings and sectors), and resolution
 void polar_grid(double radius, mesh coarse, mesh fine) {
   for (int i = 1; i <= coarse.n1(); ++i)
-    ellipse(P(0, 0, 0), (i * radius / coarse.n1()) * E_1,
-            (i * radius / coarse.n1()) * E_2, 0, full_turn(), fine.n2());
+    ellipse(P(0, 0, 0),
+            (i * radius / coarse.n1()) * E_1,
+            (i * radius / coarse.n1()) * E_2,
+            0,
+            full_turn(),
+            fine.n2());
 
   for (int j = 0; j < coarse.n2(); ++j)
-    line(P(0, 0, 0), polar(radius, j * (full_turn()) / coarse.n2()), 0,
+    line(P(0, 0, 0),
+         polar(radius, j * (full_turn()) / coarse.n2()),
+         0,
          2 * fine.n1());
 }
 
@@ -389,8 +421,12 @@ void polar_grid(double radius, unsigned int n1, unsigned int n2) {
 // logarithmic grids
 
 // local helpers
-void grid_lines1_log(double x_lo, double x_hi, double y_lo, double y_hi,
-                     unsigned int segs, unsigned int base) {
+void grid_lines1_log(double x_lo,
+                     double x_hi,
+                     double y_lo,
+                     double y_hi,
+                     unsigned int segs,
+                     unsigned int base) {
   if (segs == 0) return;
 
   const double dx((x_hi - x_lo) / segs);  // "major grid" steps
@@ -406,8 +442,12 @@ void grid_lines1_log(double x_lo, double x_hi, double y_lo, double y_hi,
   line(P(x_hi, y_lo), P(x_hi, y_hi));  // draw rightmost line manually
 }
 
-void grid_lines2_log(double x_lo, double x_hi, double y_lo, double y_hi,
-                     unsigned int segs, unsigned int base) {
+void grid_lines2_log(double x_lo,
+                     double x_hi,
+                     double y_lo,
+                     double y_hi,
+                     unsigned int segs,
+                     unsigned int base) {
   if (segs == 0) return;
 
   const double dy((y_hi - y_lo) / segs);
@@ -424,60 +464,116 @@ void grid_lines2_log(double x_lo, double x_hi, double y_lo, double y_hi,
 }
 
 // global functions
-void log_grid(const P& p1, const P& p2, unsigned int segs1, unsigned int segs2,
-              unsigned int base1, unsigned int base2) {
-  grid_lines1_log(min(p1.x1(), p2.x1()), max(p1.x1(), p2.x1()),
-                  min(p1.x2(), p2.x2()), max(p1.x2(), p2.x2()), segs1, base1);
+void log_grid(const P& p1,
+              const P& p2,
+              unsigned int segs1,
+              unsigned int segs2,
+              unsigned int base1,
+              unsigned int base2) {
+  grid_lines1_log(min(p1.x1(), p2.x1()),
+                  max(p1.x1(), p2.x1()),
+                  min(p1.x2(), p2.x2()),
+                  max(p1.x2(), p2.x2()),
+                  segs1,
+                  base1);
 
-  grid_lines2_log(min(p1.x1(), p2.x1()), max(p1.x1(), p2.x1()),
-                  min(p1.x2(), p2.x2()), max(p1.x2(), p2.x2()), segs2, base2);
+  grid_lines2_log(min(p1.x1(), p2.x1()),
+                  max(p1.x1(), p2.x1()),
+                  min(p1.x2(), p2.x2()),
+                  max(p1.x2(), p2.x2()),
+                  segs2,
+                  base2);
 }
 
-void log1_grid(const P& p1, const P& p2, unsigned int segs1, unsigned int segs2,
+void log1_grid(const P& p1,
+               const P& p2,
+               unsigned int segs1,
+               unsigned int segs2,
                unsigned int base1) {
-  grid_lines1_log(min(p1.x1(), p2.x1()), max(p1.x1(), p2.x1()),
-                  min(p1.x2(), p2.x2()), max(p1.x2(), p2.x2()), segs1, base1);
+  grid_lines1_log(min(p1.x1(), p2.x1()),
+                  max(p1.x1(), p2.x1()),
+                  min(p1.x2(), p2.x2()),
+                  max(p1.x2(), p2.x2()),
+                  segs1,
+                  base1);
 
-  grid_lines2_log(min(p1.x1(), p2.x1()), max(p1.x1(), p2.x1()),
-                  min(p1.x2(), p2.x2()), max(p1.x2(), p2.x2()), segs2, 2);
+  grid_lines2_log(min(p1.x1(), p2.x1()),
+                  max(p1.x1(), p2.x1()),
+                  min(p1.x2(), p2.x2()),
+                  max(p1.x2(), p2.x2()),
+                  segs2,
+                  2);
 }
 
-void log2_grid(const P& p1, const P& p2, unsigned int segs1, unsigned int segs2,
+void log2_grid(const P& p1,
+               const P& p2,
+               unsigned int segs1,
+               unsigned int segs2,
                unsigned int base2) {
-  grid_lines1_log(min(p1.x1(), p2.x1()), max(p1.x1(), p2.x1()),
-                  min(p1.x2(), p2.x2()), max(p1.x2(), p2.x2()), segs1, 2);
+  grid_lines1_log(min(p1.x1(), p2.x1()),
+                  max(p1.x1(), p2.x1()),
+                  min(p1.x2(), p2.x2()),
+                  max(p1.x2(), p2.x2()),
+                  segs1,
+                  2);
 
-  grid_lines2_log(min(p1.x1(), p2.x1()), max(p1.x1(), p2.x1()),
-                  min(p1.x2(), p2.x2()), max(p1.x2(), p2.x2()), segs2, base2);
+  grid_lines2_log(min(p1.x1(), p2.x1()),
+                  max(p1.x1(), p2.x1()),
+                  min(p1.x2(), p2.x2()),
+                  max(p1.x2(), p2.x2()),
+                  segs2,
+                  base2);
 }
 
 // grids fill current bounding box
-void log_grid(unsigned int segs1, unsigned int segs2, unsigned int base1,
+void log_grid(unsigned int segs1,
+              unsigned int segs2,
+              unsigned int base1,
               unsigned int base2) {
-  grid_lines1_log(active_screen()->h_min(), active_screen()->h_max(),
-                  active_screen()->v_min(), active_screen()->v_max(), segs1,
+  grid_lines1_log(active_screen()->h_min(),
+                  active_screen()->h_max(),
+                  active_screen()->v_min(),
+                  active_screen()->v_max(),
+                  segs1,
                   base1);
 
-  grid_lines2_log(active_screen()->h_min(), active_screen()->h_max(),
-                  active_screen()->v_min(), active_screen()->v_max(), segs2,
+  grid_lines2_log(active_screen()->h_min(),
+                  active_screen()->h_max(),
+                  active_screen()->v_min(),
+                  active_screen()->v_max(),
+                  segs2,
                   base2);
 }
 
 void log1_grid(unsigned int segs1, unsigned int segs2, unsigned int base1) {
-  grid_lines1_log(active_screen()->h_min(), active_screen()->h_max(),
-                  active_screen()->v_min(), active_screen()->v_max(), segs1,
+  grid_lines1_log(active_screen()->h_min(),
+                  active_screen()->h_max(),
+                  active_screen()->v_min(),
+                  active_screen()->v_max(),
+                  segs1,
                   base1);
 
-  grid_lines2_log(active_screen()->h_min(), active_screen()->h_max(),
-                  active_screen()->v_min(), active_screen()->v_max(), segs2, 2);
+  grid_lines2_log(active_screen()->h_min(),
+                  active_screen()->h_max(),
+                  active_screen()->v_min(),
+                  active_screen()->v_max(),
+                  segs2,
+                  2);
 }
 
 void log2_grid(unsigned int segs1, unsigned int segs2, unsigned int base2) {
-  grid_lines1_log(active_screen()->h_min(), active_screen()->h_max(),
-                  active_screen()->v_min(), active_screen()->v_max(), segs1, 2);
+  grid_lines1_log(active_screen()->h_min(),
+                  active_screen()->h_max(),
+                  active_screen()->v_min(),
+                  active_screen()->v_max(),
+                  segs1,
+                  2);
 
-  grid_lines2_log(active_screen()->h_min(), active_screen()->h_max(),
-                  active_screen()->v_min(), active_screen()->v_max(), segs2,
+  grid_lines2_log(active_screen()->h_min(),
+                  active_screen()->h_max(),
+                  active_screen()->v_min(),
+                  active_screen()->v_max(),
+                  segs2,
                   base2);
 }
 

@@ -187,7 +187,8 @@ Circle operator*(const Plane& pl, const Sphere& S) {
     return Circle(true);
 
   else
-    return Circle(S.center() + ht * pl.perp(), sqrt((rad - ht) * (rad + ht)),
+    return Circle(S.center() + ht * pl.perp(),
+                  sqrt((rad - ht) * (rad + ht)),
                   pl.perp());
 }
 

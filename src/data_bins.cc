@@ -53,8 +53,10 @@
 namespace ePiX {
 
 // print summary statistics
-static void __epix_out_of_range(const std::string& fcn, unsigned int lo,
-                                unsigned int hi, unsigned int hits) {
+static void __epix_out_of_range(const std::string& fcn,
+                                unsigned int lo,
+                                unsigned int hi,
+                                unsigned int hits) {
   if (0 == lo + hi && 0 == hits) return;
 
   // else
@@ -229,8 +231,11 @@ void data_bins::plot(double scale) const {
 
   // Magic number 20 to reduce file size
   for (unsigned int i = 1; i < N - 1; ++i)
-    spline(0.5 * (vertices.at(i - 1) + vertices.at(i)), vertices.at(i),
-           vertices.at(i), 0.5 * (vertices.at(i) + vertices.at(i + 1)), 20);
+    spline(0.5 * (vertices.at(i - 1) + vertices.at(i)),
+           vertices.at(i),
+           vertices.at(i),
+           0.5 * (vertices.at(i) + vertices.at(i + 1)),
+           20);
 
   line(0.5 * (vertices.at(N - 2) + vertices.at(N - 1)), vertices.at(N - 1));
 }  // end of plot(scale)

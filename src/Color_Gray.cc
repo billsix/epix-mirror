@@ -58,8 +58,9 @@ std::unique_ptr<Color_Base> Gray_Color::clone() const {
 Gray_Color& Gray_Color::filter(const Color_Base& color) {
   Color_Base::RGB_Densities s(color.to_rgb());
 
-  m_gray = std::min(
-      m_gray, (1.0 / 3) * (s.m_dens_red + s.m_dens_green + s.m_dens_blue));
+  m_gray =
+      std::min(m_gray,
+               (1.0 / 3) * (s.m_dens_red + s.m_dens_green + s.m_dens_blue));
   return *this;
 }
 
