@@ -570,13 +570,13 @@ code/ChangeLog wins:
 - This is a faithful mirror; keep upstream-authored prose (`NEWS`, `BUGS`, `THANKS`,
   `AUTHORS`, `ChangeLog`) intact unless asked otherwise. **Exception (William Emerison
   Six <billsix@gmail.com>, 2026-06-10): code formatting.** `make format` /
-  `entrypoint/format.sh` applies `clang-format` (google style, `.clang-format`) to
-  `src/`, `include/`, `python/`, `build-aux/` and `tests/` — *including* the upstream
-  sources there, but not the C++ in `samples/` and `doc/` — and `ruff` to the Python
-  (`python/pyproject.toml [tool.ruff]`, covering `notebooks/` too). So formatting churn
-  on upstream files is expected and intended, not a violation of the mirror rule.
-  (`.clang-tidy` is present for `run-clang-tidy` against a Meson build dir; there is no
-  `make tidy` target.)
+  `entrypoint/format.sh` applies `clang-format` (google style plus one argument per
+  line, `.clang-format`) to `src/`, `include/`, `python/`, `build-aux/` and `tests/` —
+  *including* the upstream sources there, but not the C++ in `samples/` and `doc/` — and
+  `ruff` to the Python (`python/pyproject.toml [tool.ruff]`, covering `notebooks/` too).
+  So formatting churn on upstream files is expected and intended, not a violation of the
+  mirror rule. (`.clang-tidy` is present for `run-clang-tidy` against a Meson build dir;
+  there is no `make tidy` target.)
 - `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone: the file
   lists the 2026-06-09 tree-wide reformat commit so `git blame` skips it.
 - Latest deep review: `tasks/review/2026/11/30/repo-review.md` (a frozen snapshot;
