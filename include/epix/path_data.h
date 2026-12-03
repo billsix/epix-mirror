@@ -80,7 +80,10 @@ class path_data {
   // assumes path already lies on sphere
   path_data& clip_to(const Sphere&, const P& viewpt, bool back = false);
 
-  void photo(screen&, const Camera&, const Color& fill, const pen_data& line,
+  void photo(screen&,
+             const Camera&,
+             const Color& fill,
+             const pen_data& line,
              const pen_data& base) const;
 
   std::vector<P> data() const;

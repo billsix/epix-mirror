@@ -57,7 +57,8 @@ namespace ePiX {
 pen_fill::pen_fill()
     : m_tint(Neutral()), m_line(Xfine()), m_style(the_path_style()) {}
 
-pen_fill::pen_fill(const Color& fill, const pen_data& line,
+pen_fill::pen_fill(const Color& fill,
+                   const pen_data& line,
                    const std::list<edge2d>& data)
     : m_tint(fill),
       m_line(line),
@@ -65,7 +66,9 @@ pen_fill::pen_fill(const Color& fill, const pen_data& line,
       m_border(data),
       m_edges(data) {}
 
-pen_fill::pen_fill(const Color& fill, const pen_data& line, double /*th*/,
+pen_fill::pen_fill(const Color& fill,
+                   const pen_data& line,
+                   double /*th*/,
                    const std::list<edge2d>& data)
     : m_tint(fill),
       m_line(line),
@@ -124,8 +127,11 @@ std::string pen_fill::print_to(const format& fmt,
   std::string val;
 
   if (filled)
-    val += fmt.print_fill(m_border, pair(0, 0), m_tint,
-                          pen_data(m_tint, m_line.width()), len);
+    val += fmt.print_fill(m_border,
+                          pair(0, 0),
+                          m_tint,
+                          pen_data(m_tint, m_line.width()),
+                          len);
 
   if (edged)
     val += fmt.print_line(m_edges, pair(0, 0), m_line, Xfine(), m_style, len);

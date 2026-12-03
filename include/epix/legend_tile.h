@@ -55,9 +55,13 @@ class screen_mask;
 
 class legend_tile : public tile {
  public:
-  legend_tile(const pair& here, const pair& offset, epix_label_posn align,
-              const label_state& style, const pen_data& item_border,
-              double key_size, double skip,
+  legend_tile(const pair& here,
+              const pair& offset,
+              epix_label_posn align,
+              const label_state& style,
+              const pen_data& item_border,
+              double key_size,
+              double skip,
               const std::list<std::unique_ptr<legend_item>>& items);
 
   legend_tile(const legend_tile&);

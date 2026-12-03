@@ -48,27 +48,65 @@ namespace ePiX {
 class facet {
  public:
   // create quasi-planar region bounded by path segments in f(R)
-  facet(P f(double, double), double u0, double v0, double du, double dv,
-        const unsigned int N1, const unsigned int N2);
+  facet(P f(double, double),
+        double u0,
+        double v0,
+        double du,
+        double dv,
+        const unsigned int N1,
+        const unsigned int N2);
 
-  facet(P f(double, double, double), double u0, double v0, double w0, double du,
-        double dv, double dw, const unsigned int N1, const unsigned int N2);
+  facet(P f(double, double, double),
+        double u0,
+        double v0,
+        double w0,
+        double du,
+        double dv,
+        double dw,
+        const unsigned int N1,
+        const unsigned int N2);
 
   // for surfaces of rotation
-  facet(double f(double), double g(double), double u0, double v0, double du,
-        double dv, const unsigned int N1, const unsigned int N2,
+  facet(double f(double),
+        double g(double),
+        double u0,
+        double v0,
+        double du,
+        double dv,
+        const unsigned int N1,
+        const unsigned int N2,
         const frame& coords = frame());
 
-  facet(P f(double, double), double u0, double v0, double du, double dv,
-        const unsigned int N1, const unsigned int N2, const Color&);
+  facet(P f(double, double),
+        double u0,
+        double v0,
+        double du,
+        double dv,
+        const unsigned int N1,
+        const unsigned int N2,
+        const Color&);
 
-  facet(P f(double, double, double), double u0, double v0, double w0, double du,
-        double dv, double dw, const unsigned int N1, const unsigned int N2,
+  facet(P f(double, double, double),
+        double u0,
+        double v0,
+        double w0,
+        double du,
+        double dv,
+        double dw,
+        const unsigned int N1,
+        const unsigned int N2,
         const Color&);
 
   // for surfaces of rotation
-  facet(double f(double), double g(double), double u0, double v0, double du,
-        double dv, const unsigned int N1, const unsigned int N2, const Color&,
+  facet(double f(double),
+        double g(double),
+        double u0,
+        double v0,
+        double du,
+        double dv,
+        const unsigned int N1,
+        const unsigned int N2,
+        const Color&,
         const frame& coords = frame());
 
   double how_far() const;

@@ -62,8 +62,12 @@ void plot(P f(double), double t_min, double t_max, unsigned int num_pts) {
 }
 
 // f:R -> R x R x R
-void plot(double f1(double), double f2(double), double f3(double), double t_min,
-          double t_max, unsigned int num_pts) {
+void plot(double f1(double),
+          double f2(double),
+          double f3(double),
+          double t_min,
+          double t_max,
+          unsigned int num_pts) {
   plot_map_dom(column_1var(f1, f2, f3), domain(t_min, t_max, num_pts));
 }
 
@@ -81,12 +85,17 @@ void plot(const Integral& f, double t_min, double t_max, unsigned int num_pts) {
 }
 
 // f: R -> R x R
-void plot(double f1(double), double f2(double), double t_min, double t_max,
+void plot(double f1(double),
+          double f2(double),
+          double t_min,
+          double t_max,
           unsigned int num_pts) {
   plot(f1, f2, zero, t_min, t_max, num_pts);
 }
 
-void polarplot(double f(double), double t_min, double t_max,
+void polarplot(double f(double),
+               double t_min,
+               double t_max,
                unsigned int num_pts) {
   plot_map_dom(column_1var(f, id, zero, cylindrical),
                domain(t_min, t_max, num_pts));
@@ -94,20 +103,29 @@ void polarplot(double f(double), double t_min, double t_max,
 
 // surfaces
 // f:R^2 -> R x R x R
-void plot(double f1(double u1, double u2), double f2(double u1, double u2),
-          double f3(double u1, double u2), const P& min, const P& max,
-          const mesh& coarse, const mesh& fine) {
+void plot(double f1(double u1, double u2),
+          double f2(double u1, double u2),
+          double f3(double u1, double u2),
+          const P& min,
+          const P& max,
+          const mesh& coarse,
+          const mesh& fine) {
   plot_map_dom(column_2var(f1, f2, f3), domain(min, max, coarse, fine));
 }
 
-void plot(double f1(double u1, double u2), double f2(double u1, double u2),
-          double f3(double u1, double u2), const domain& R) {
+void plot(double f1(double u1, double u2),
+          double f2(double u1, double u2),
+          double f3(double u1, double u2),
+          const domain& R) {
   plot_map_dom(column_2var(f1, f2, f3), R);
 }
 
 // f:R^2 -> R
-void plot(double f(double u1, double u2), const P& p1, const P& p2,
-          const mesh& coarse, const mesh& fine) {
+void plot(double f(double u1, double u2),
+          const P& p1,
+          const P& p2,
+          const mesh& coarse,
+          const mesh& fine) {
   plot(proj1, proj2, f, p1, p2, coarse, fine);
 }
 
@@ -142,7 +160,10 @@ void plot_int(double f(double), double a, double b, unsigned int num_pts) {
   plot_function(Integral(f, a), a, b, num_pts);
 }
 
-void plot_int(double f(double), double x0, double a, double b,
+void plot_int(double f(double),
+              double x0,
+              double a,
+              double b,
               unsigned int num_pts) {
   plot_function(Integral(f, x0), a, b, num_pts);
 }
@@ -156,8 +177,11 @@ void tan_line(double f(double t), double t0) {
   Line(P(t0, f(t0)), P(t0, f(t0)) + P(1, deriv(f, t0)));
 }
 
-void envelope(double f1(double t), double f2(double t), double t_min,
-              double t_max, unsigned int num_pts) {
+void envelope(double f1(double t),
+              double f2(double t),
+              double t_min,
+              double t_max,
+              unsigned int num_pts) {
   const double step((t_max - t_min) / num_pts);
   double t(t_min);
 
@@ -165,7 +189,9 @@ void envelope(double f1(double t), double f2(double t), double t_min,
     Line(P(f1(t), f2(t)), P(f1(t), f2(t)) + P(deriv(f1, t), deriv(f2, t)));
 }
 
-void envelope(double f(double t), double t_min, double t_max,
+void envelope(double f(double t),
+              double t_min,
+              double t_max,
               unsigned int num_pts) {
   const double step((t_max - t_min) / num_pts);
   double t(t_min);
@@ -186,7 +212,10 @@ void envelope(P f(double t), double t_min, double t_max, unsigned int num_pts) {
 }
 
 // Tangent field along parametrized path
-void tan_field(double f1(double), double f2(double), double t_min, double t_max,
+void tan_field(double f1(double),
+               double f2(double),
+               double t_min,
+               double t_max,
                unsigned int num_pts) {
   if (num_pts == 0)
     return;  // no arrows; the step, and their length, divide by it
@@ -215,7 +244,9 @@ void tan_field(P f(double), double t_min, double t_max, unsigned int num_pts) {
 
 // utility functions
 // vector, dart, and slope fields
-void field_element(const P& tail, const P& head, epix_field_type TYPE,
+void field_element(const P& tail,
+                   const P& head,
+                   epix_field_type TYPE,
                    double head_scale = 1.0) {
   switch (TYPE) {
     case VECTOR:
@@ -234,8 +265,13 @@ void field_element(const P& tail, const P& head, epix_field_type TYPE,
   }  // end of switch(TYPE)
 }  // end of field_element
 
-void draw_field(P F(double, double, double), P p, P q, unsigned int n1,
-                unsigned int n2, epix_field_type TYPE, double scale) {
+void draw_field(P F(double, double, double),
+                P p,
+                P q,
+                unsigned int n1,
+                unsigned int n2,
+                epix_field_type TYPE,
+                double scale) {
   P diagonal(q - p);
   int perp_count(0);
   P jump1, jump2;
@@ -301,8 +337,13 @@ void draw_field(P F(double, double, double), P p, P q, unsigned int n1,
     }
 }  // end of draw_field F(x, y, z)
 
-void draw_field(P F(double, double), P p, P q, unsigned int n1, unsigned int n2,
-                epix_field_type TYPE, double scale) {
+void draw_field(P F(double, double),
+                P p,
+                P q,
+                unsigned int n1,
+                unsigned int n2,
+                epix_field_type TYPE,
+                double scale) {
   P diagonal(q - p);
   P jump1(E_1 & diagonal);
   P jump2(E_2 & diagonal);
@@ -346,49 +387,88 @@ void draw_field(P F(double, double), P p, P q, unsigned int n1, unsigned int n2,
 }  // end of draw_field F(x, y)
 
 // planar fields
-void slope_field(P F(double, double), const P& p, const P& q, unsigned int n1,
-                 unsigned int n2, double scale) {
+void slope_field(P F(double, double),
+                 const P& p,
+                 const P& q,
+                 unsigned int n1,
+                 unsigned int n2,
+                 double scale) {
   draw_field(F, p, q, n1, n2, SLOPE, scale);
 }
 
-void dart_field(P F(double, double), const P& p, const P& q, unsigned int n1,
-                unsigned int n2, double scale) {
+void dart_field(P F(double, double),
+                const P& p,
+                const P& q,
+                unsigned int n1,
+                unsigned int n2,
+                double scale) {
   draw_field(F, p, q, n1, n2, DART, scale);
 }
 
-void vector_field(P F(double, double), const P& p, const P& q, unsigned int n1,
-                  unsigned int n2, double scale) {
+void vector_field(P F(double, double),
+                  const P& p,
+                  const P& q,
+                  unsigned int n1,
+                  unsigned int n2,
+                  double scale) {
   draw_field(F, p, q, n1, n2, VECTOR, scale);
 }
 
 void slope_field(P F(double, double), const domain& R, double scale) {
-  draw_field(F, R.corner1(), R.corner2(), R.coarse_n1(), R.coarse_n2(), SLOPE,
+  draw_field(F,
+             R.corner1(),
+             R.corner2(),
+             R.coarse_n1(),
+             R.coarse_n2(),
+             SLOPE,
              scale);
 }
 
 void dart_field(P F(double, double), const domain& R, double scale) {
-  draw_field(F, R.corner1(), R.corner2(), R.coarse_n1(), R.coarse_n2(), DART,
+  draw_field(F,
+             R.corner1(),
+             R.corner2(),
+             R.coarse_n1(),
+             R.coarse_n2(),
+             DART,
              scale);
 }
 
 void vector_field(P F(double, double), const domain& R, double scale) {
-  draw_field(F, R.corner1(), R.corner2(), R.coarse_n1(), R.coarse_n2(), VECTOR,
+  draw_field(F,
+             R.corner1(),
+             R.corner2(),
+             R.coarse_n1(),
+             R.coarse_n2(),
+             VECTOR,
              scale);
 }
 
 // spatial fields
-void slope_field(P F(double, double, double), const P& p, const P& q,
-                 unsigned int n1, unsigned int n2, double scale) {
+void slope_field(P F(double, double, double),
+                 const P& p,
+                 const P& q,
+                 unsigned int n1,
+                 unsigned int n2,
+                 double scale) {
   draw_field(F, p, q, n1, n2, SLOPE, scale);
 }
 
-void dart_field(P F(double, double, double), const P& p, const P& q,
-                unsigned int n1, unsigned int n2, double scale) {
+void dart_field(P F(double, double, double),
+                const P& p,
+                const P& q,
+                unsigned int n1,
+                unsigned int n2,
+                double scale) {
   draw_field(F, p, q, n1, n2, DART, scale);
 }
 
-void vector_field(P F(double, double, double), const P& p, const P& q,
-                  unsigned int n1, unsigned int n2, double scale) {
+void vector_field(P F(double, double, double),
+                  const P& p,
+                  const P& q,
+                  unsigned int n1,
+                  unsigned int n2,
+                  double scale) {
   draw_field(F, p, q, n1, n2, VECTOR, scale);
 }
 
@@ -402,8 +482,13 @@ void slope_field(P F(double, double, double), const domain& R, double scale) {
   unsigned int i_max(R.coarse_n1()), j_max(R.coarse_n2());
   unsigned int k_max((R.dx3() > 0) ? R.coarse_n3() : 0);
   for (unsigned int k = 0; k <= k_max; ++k)
-    draw_field(F, p + (k * R.step3()) * E_3, q + (k * R.step3()) * E_3, i_max,
-               j_max, SLOPE, scale);
+    draw_field(F,
+               p + (k * R.step3()) * E_3,
+               q + (k * R.step3()) * E_3,
+               i_max,
+               j_max,
+               SLOPE,
+               scale);
 }
 
 void dart_field(P F(double, double, double), const domain& R, double scale) {
@@ -415,8 +500,13 @@ void dart_field(P F(double, double, double), const domain& R, double scale) {
   unsigned int k_max((R.dx3() > 0) ? R.coarse_n3() : 0);
 
   for (unsigned int k = 0; k <= k_max; ++k)
-    draw_field(F, p + (k * R.step3()) * E_3, q + (k * R.step3()) * E_3, i_max,
-               j_max, DART, scale);
+    draw_field(F,
+               p + (k * R.step3()) * E_3,
+               q + (k * R.step3()) * E_3,
+               i_max,
+               j_max,
+               DART,
+               scale);
 }
 
 void vector_field(P F(double, double, double), const domain& R, double scale) {
@@ -428,30 +518,45 @@ void vector_field(P F(double, double, double), const domain& R, double scale) {
   unsigned int k_max((R.dx3() > 0) ? R.coarse_n3() : 0);
 
   for (unsigned int k = 0; k <= k_max; ++k)
-    draw_field(F, p + (k * R.step3()) * E_3, q + (k * R.step3()) * E_3, i_max,
-               j_max, VECTOR, scale);
+    draw_field(F,
+               p + (k * R.step3()) * E_3,
+               q + (k * R.step3()) * E_3,
+               i_max,
+               j_max,
+               VECTOR,
+               scale);
 }
 
 // Solutions of ODE systems
 // start at time 0
-void ode_plot(P F(double, double), const P& start, double t_max,
+void ode_plot(P F(double, double),
+              const P& start,
+              double t_max,
               unsigned int n) {
   euler_plot(surface_map(F), start, 0, t_max, n);
 }
 
-void ode_plot(P F(double, double, double), const P& start, double t_max,
+void ode_plot(P F(double, double, double),
+              const P& start,
+              double t_max,
               unsigned int num_pts) {
   euler_plot(space_map(F), start, 0, t_max, num_pts);
 }
 
 // arbitrary start time
-void ode_plot(P F(double, double), const P& start, double t_min, double t_max,
+void ode_plot(P F(double, double),
+              const P& start,
+              double t_min,
+              double t_max,
               unsigned int num_pts) {
   euler_plot(surface_map(F), start, t_min, t_max, num_pts);
 }
 
-void ode_plot(P F(double, double, double), const P& start, double t_min,
-              double t_max, unsigned int num_pts) {
+void ode_plot(P F(double, double, double),
+              const P& start,
+              double t_min,
+              double t_max,
+              unsigned int num_pts) {
   euler_plot(space_map(F), start, t_min, t_max, num_pts);
 }
 
@@ -460,12 +565,17 @@ P flow(P F(double, double), const P& start, double t_max, unsigned int n) {
   return euler_flow(surface_map(F), start, t_max, n);
 }
 
-P flow(P F(double, double, double), const P& start, double t_max,
+P flow(P F(double, double, double),
+       const P& start,
+       double t_max,
        unsigned int n) {
   return euler_flow(space_map(F), start, t_max, n);
 }
 
-void riemann_sum(double f(double), double a, double b, unsigned int n,
+void riemann_sum(double f(double),
+                 double a,
+                 double b,
+                 unsigned int n,
                  epix_integral_type TYPE) {
   const double dx((b - a) / n);
 
@@ -506,7 +616,10 @@ void riemann_sum(double f(double), double a, double b, unsigned int n,
 // Jay Belanger's shaded plotting functions -- December 1, 2002
 // Re-implemented using paths, July 16, 2004
 //        "       for Version 1.2, June 2007
-void shadeplot(double f1(double), double f2(double), double t_min, double t_max,
+void shadeplot(double f1(double),
+               double f2(double),
+               double t_min,
+               double t_max,
                unsigned int num_pts) {
   // build contour
   path boundary(f1, t_min, t_max, num_pts);
@@ -523,7 +636,9 @@ void shadeplot(double f1(double), double f2(double), double t_min, double t_max,
   boundary.draw();
 }  // end of shadeplot
 
-void shadeplot(double f(double), double t_min, double t_max,
+void shadeplot(double f(double),
+               double t_min,
+               double t_max,
                unsigned int num_pts) {
   shadeplot(f, zero, t_min, t_max, num_pts);
 }

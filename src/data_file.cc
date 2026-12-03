@@ -166,7 +166,8 @@ data_file::data_file(unsigned int n)
       m_commt(default_commt) {}
 
 // provide two version to avoid exposing default delim, commt
-data_file::data_file(const char* filename, const std::string& delim,
+data_file::data_file(const char* filename,
+                     const std::string& delim,
                      const std::string& commt)
     : m_precision(PRECISION), m_delim(delim), m_commt(commt) {
   // get number of columns by parsing first line of file
@@ -191,7 +192,9 @@ data_file::data_file(const char* filename)
 }  // end of data_file(const char*)
 
 // file made from components
-data_file::data_file(double f(double), double t_min, double t_max,
+data_file::data_file(double f(double),
+                     double t_min,
+                     double t_max,
                      unsigned int num_pts)
     : m_precision(PRECISION),
       m_data(1),
@@ -202,8 +205,11 @@ data_file::data_file(double f(double), double t_min, double t_max,
     m_data.at(0).push_back(f(t_min + i * dt));
 }
 
-data_file::data_file(double f1(double), double f2(double), double t_min,
-                     double t_max, unsigned int num_pts)
+data_file::data_file(double f1(double),
+                     double f2(double),
+                     double t_min,
+                     double t_max,
+                     unsigned int num_pts)
     : m_precision(PRECISION),
       m_data(2),
       m_delim(default_delim),
@@ -215,8 +221,12 @@ data_file::data_file(double f1(double), double f2(double), double t_min,
   }
 }
 
-data_file::data_file(double f1(double), double f2(double), double f3(double),
-                     double t_min, double t_max, unsigned int num_pts)
+data_file::data_file(double f1(double),
+                     double f2(double),
+                     double f3(double),
+                     double t_min,
+                     double t_max,
+                     unsigned int num_pts)
     : m_precision(PRECISION),
       m_data(3),
       m_delim(default_delim),
@@ -289,7 +299,8 @@ data_file& data_file::transform(double f(double), unsigned int col) {
 }
 
 // apply f to selected columns, components of image go back to columns
-data_file& data_file::transform(P f(double, double), unsigned int col1,
+data_file& data_file::transform(P f(double, double),
+                                unsigned int col1,
                                 unsigned int col2) {
   unsigned int rows(row_count(m_data));
 
@@ -303,7 +314,8 @@ data_file& data_file::transform(P f(double, double), unsigned int col1,
   return *this;
 }
 
-data_file& data_file::transform(P f(double, double, double), unsigned int col1,
+data_file& data_file::transform(P f(double, double, double),
+                                unsigned int col1,
                                 unsigned int col2) {
   unsigned int rows(row_count(m_data));
 
@@ -317,12 +329,15 @@ data_file& data_file::transform(P f(double, double, double), unsigned int col1,
   return *this;
 }
 
-data_file& data_file::transform(P f(double, double, double), unsigned int col1,
-                                unsigned int col2, unsigned int col3) {
+data_file& data_file::transform(P f(double, double, double),
+                                unsigned int col1,
+                                unsigned int col2,
+                                unsigned int col3) {
   unsigned int rows(row_count(m_data));
 
   for (unsigned int i = 0; i < rows; ++i) {
-    P tmp(f(m_data.at(col1 - 1).at(i), m_data.at(col2 - 1).at(i),
+    P tmp(f(m_data.at(col1 - 1).at(i),
+            m_data.at(col2 - 1).at(i),
             m_data.at(col3 - 1).at(i)));
 
     m_data.at(col1 - 1).at(i) = tmp.x1();
@@ -479,8 +494,10 @@ void data_file::write(const char* filename) const {
   output.close();
 }
 
-void data_file::write(const char* fname, std::string pt_out(double, double),
-                      unsigned int col1, unsigned int col2) const {
+void data_file::write(const char* fname,
+                      std::string pt_out(double, double),
+                      unsigned int col1,
+                      unsigned int col2) const {
   std::ofstream output(fname);
   if (!output) {
     epix_warning("data_file::write() cannot open file");
@@ -503,7 +520,8 @@ void data_file::write(const char* fname, std::string pt_out(double, double),
 }  // end of data_file::write(const char*, string function)
 
 // experimental: LaTeX tabular environment
-void data_file::tabular(const char* filename, const std::string& alignment,
+void data_file::tabular(const char* filename,
+                        const std::string& alignment,
                         const std::string& legend) const {
   std::ofstream output(filename);
   if (!output) {
@@ -534,8 +552,11 @@ void data_file::tabular(const char* filename, const std::string& alignment,
   output.close();
 }  // end of data_file::tabular()
 
-void data_file::plot(epix_mark_type TYPE, unsigned int col1, unsigned int col2,
-                     unsigned int col3, P f(double, double, double)) const {
+void data_file::plot(epix_mark_type TYPE,
+                     unsigned int col1,
+                     unsigned int col2,
+                     unsigned int col3,
+                     P f(double, double, double)) const {
   unsigned int num_entries(row_count(m_data));
 
   std::vector<P> data(num_entries);
@@ -546,7 +567,8 @@ void data_file::plot(epix_mark_type TYPE, unsigned int col1, unsigned int col2,
         data.at(i) = f(m_data.at(col1 - 1).at(i), m_data.at(col2 - 1).at(i), 0);
 
       else
-        data.at(i) = f(m_data.at(col1 - 1).at(i), m_data.at(col2 - 1).at(i),
+        data.at(i) = f(m_data.at(col1 - 1).at(i),
+                       m_data.at(col2 - 1).at(i),
                        m_data.at(col3 - 1).at(i));
     }
 
@@ -570,35 +592,48 @@ void data_file::plot(epix_mark_type TYPE, unsigned int col1, unsigned int col2,
     }
 }
 
-void data_file::plot(epix_mark_type TYPE, P f(double, double, double),
-                     unsigned int col1, unsigned int col2,
+void data_file::plot(epix_mark_type TYPE,
+                     P f(double, double, double),
+                     unsigned int col1,
+                     unsigned int col2,
                      unsigned int col3) const {
   plot(TYPE, col1, col2, col3, f);
 }
 
 //// global functions ////
-void plot(const char* filename, epix_mark_type TYPE, unsigned int col1,
-          unsigned int col2, unsigned int col3, P f(double, double, double)) {
+void plot(const char* filename,
+          epix_mark_type TYPE,
+          unsigned int col1,
+          unsigned int col2,
+          unsigned int col3,
+          P f(double, double, double)) {
   data_file temp(filename);
   temp.plot(TYPE, col1, col2, col3, f);
 }
 
-void plot(const char* filename, epix_mark_type TYPE,
-          P f(double, double, double), unsigned int col1, unsigned int col2,
+void plot(const char* filename,
+          epix_mark_type TYPE,
+          P f(double, double, double),
+          unsigned int col1,
+          unsigned int col2,
           unsigned int col3) {
   data_file temp(filename);
   temp.plot(TYPE, col1, col2, col3, f);
 }
 
 // pass 3rd arg by value
-void histogram(const char* filename, unsigned int col, data_bins db,
+void histogram(const char* filename,
+               unsigned int col,
+               data_bins db,
                double scale) {
   data_file temp(filename);
   db.read(temp.column(col));
   db.histogram(scale);
 }
 
-void bar_chart(const char* filename, unsigned int col, data_bins db,
+void bar_chart(const char* filename,
+               unsigned int col,
+               data_bins db,
                double scale) {
   data_file temp(filename);
   db.read(temp.column(col));

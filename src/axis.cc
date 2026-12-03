@@ -67,22 +67,31 @@ double __epix_coord2(const P&);
 double __epix_coord3(const P&);
 
 // string representations of double
-std::string __epix_coord_as_double(double x, unsigned int digits,
+std::string __epix_coord_as_double(double x,
+                                   unsigned int digits,
                                    unsigned int base);
-std::string __epix_coord_as_frac(double x, unsigned int digits,
+std::string __epix_coord_as_frac(double x,
+                                 unsigned int digits,
                                  unsigned int base);
-std::string __epix_coord_as_trig_frac(double x, unsigned int digits,
+std::string __epix_coord_as_trig_frac(double x,
+                                      unsigned int digits,
                                       unsigned int base);
-std::string __epix_coord_as_log(double x, unsigned int digits,
+std::string __epix_coord_as_log(double x,
+                                unsigned int digits,
                                 unsigned int base);
-std::string __epix_coord_as_log_sci(double x, unsigned int digits,
+std::string __epix_coord_as_log_sci(double x,
+                                    unsigned int digits,
                                     unsigned int base);
-std::string __epix_coord_as_sci(double x, unsigned int digits,
+std::string __epix_coord_as_sci(double x,
+                                unsigned int digits,
                                 unsigned int base);
 
 //// Member functions ////
 // Constructor automatically selects coordinate function from endpoints
-axis::axis(const P& tail, const P& head, unsigned int n, const P& offset,
+axis::axis(const P& tail,
+           const P& head,
+           unsigned int n,
+           const P& offset,
            epix_label_posn POSN)
     : m_tail(tail),
       m_head(head),
@@ -336,14 +345,16 @@ void axis::draw_labels() const {
         double dx(std::log(m_log_tag) / denom);
         const P posn(m_tail + (i + dx) * major_step);
 
-        label_data mk(posn, m_offset,
+        label_data mk(posn,
+                      m_offset,
                       m_rep(m_coord(posn), m_precision, m_log_base));
 
         mk.align_to(m_align_labels).draw();
       }
 
     // final label
-    label_data mk(m_head, m_offset,
+    label_data mk(m_head,
+                  m_offset,
                   m_rep(m_coord(m_head), m_precision, m_log_base));
 
     mk.align_to(m_align_labels).draw();
@@ -393,12 +404,14 @@ std::string __epix_log_label(double x, const unsigned int base) {
   return obuf.str();
 }
 
-std::string __epix_log_axis1_label(double x, double /*y*/,
+std::string __epix_log_axis1_label(double x,
+                                   double /*y*/,
                                    const unsigned int base = 10) {
   return __epix_log_label(x, base);
 }
 
-std::string __epix_log_axis2_label(double /*x*/, double y,
+std::string __epix_log_axis2_label(double /*x*/,
+                                   double y,
                                    const unsigned int base = 10) {
   return __epix_log_label(y, base);
 }
@@ -406,9 +419,13 @@ std::string __epix_log_axis2_label(double /*x*/, double y,
 //// Global functions ////
 // Draws n+1 equally-spaced axis labels between <tail> and <head>.
 // Uses the string-valued function f to generate label text.
-void __epix_axis_labels(const P& tail, const P& head, unsigned int n,
-                        const P& offset, epix_label_posn POSN,
-                        std::string f(double, double), bool masked) {
+void __epix_axis_labels(const P& tail,
+                        const P& head,
+                        unsigned int n,
+                        const P& offset,
+                        epix_label_posn POSN,
+                        std::string f(double, double),
+                        bool masked) {
   const P step((1.0 / n) * (head - tail));
 
   // get mask color, if any
@@ -425,56 +442,88 @@ void __epix_axis_labels(const P& tail, const P& head, unsigned int n,
 
 //// User-visible commands ////
 // Not implemented with the axis class because masking behavior differs.
-void h_axis_labels(const P& tail, const P& head, unsigned int n,
-                   const P& offset, epix_label_posn POSN) {
+void h_axis_labels(const P& tail,
+                   const P& head,
+                   unsigned int n,
+                   const P& offset,
+                   epix_label_posn POSN) {
   __epix_axis_labels(tail, head, n, offset, POSN, __epix_axis1_label, false);
 }
 
-void v_axis_labels(const P& tail, const P& head, unsigned int n,
-                   const P& offset, epix_label_posn POSN) {
+void v_axis_labels(const P& tail,
+                   const P& head,
+                   unsigned int n,
+                   const P& offset,
+                   epix_label_posn POSN) {
   __epix_axis_labels(tail, head, n, offset, POSN, __epix_axis2_label, false);
 }
 
-void h_axis_masklabels(const P& tail, const P& head, unsigned int n,
-                       const P& offset, epix_label_posn POSN) {
+void h_axis_masklabels(const P& tail,
+                       const P& head,
+                       unsigned int n,
+                       const P& offset,
+                       epix_label_posn POSN) {
   __epix_axis_labels(tail, head, n, offset, POSN, __epix_axis1_label, true);
 }
 
-void v_axis_masklabels(const P& tail, const P& head, unsigned int n,
-                       const P& offset, epix_label_posn POSN) {
+void v_axis_masklabels(const P& tail,
+                       const P& head,
+                       unsigned int n,
+                       const P& offset,
+                       epix_label_posn POSN) {
   __epix_axis_labels(tail, head, n, offset, POSN, __epix_axis2_label, true);
 }
 
 // automatic endpoints
 void h_axis_labels(unsigned int n, const P& offset, epix_label_posn POSN) {
   __epix_axis_labels(P(active_screen()->h_min(), 0),
-                     P(active_screen()->h_max(), 0), n, offset, POSN,
-                     __epix_axis1_label, false);
+                     P(active_screen()->h_max(), 0),
+                     n,
+                     offset,
+                     POSN,
+                     __epix_axis1_label,
+                     false);
 }
 
 void h_axis_masklabels(unsigned int n, const P& offset, epix_label_posn POSN) {
   __epix_axis_labels(P(active_screen()->h_min(), 0),
-                     P(active_screen()->h_max(), 0), n, offset, POSN,
-                     __epix_axis1_label, true);
+                     P(active_screen()->h_max(), 0),
+                     n,
+                     offset,
+                     POSN,
+                     __epix_axis1_label,
+                     true);
 }
 
 void v_axis_labels(unsigned int n, const P& offset, epix_label_posn POSN) {
   __epix_axis_labels(P(0, active_screen()->v_min()),
-                     P(0, active_screen()->v_max()), n, offset, POSN,
-                     __epix_axis2_label, false);
+                     P(0, active_screen()->v_max()),
+                     n,
+                     offset,
+                     POSN,
+                     __epix_axis2_label,
+                     false);
 }
 
 void v_axis_masklabels(unsigned int n, const P& offset, epix_label_posn POSN) {
   __epix_axis_labels(P(0, active_screen()->v_min()),
-                     P(0, active_screen()->v_max()), n, offset, POSN,
-                     __epix_axis2_label, true);
+                     P(0, active_screen()->v_max()),
+                     n,
+                     offset,
+                     POSN,
+                     __epix_axis2_label,
+                     true);
 }
 
 // log axis labels
-void __epix_log_axis_labels(const P& tail, const P& head, unsigned int n,
-                            const P& offset, epix_label_posn POSN,
+void __epix_log_axis_labels(const P& tail,
+                            const P& head,
+                            unsigned int n,
+                            const P& offset,
+                            epix_label_posn POSN,
                             std::string f(double, double, unsigned int),
-                            bool masked, unsigned int base = 10) {
+                            bool masked,
+                            unsigned int base = 10) {
   // n == 0 is one label, at tail; dividing by it would place that label at NaN.
   const P step(n == 0 ? P(0, 0, 0) : (1.0 / n) * (head - tail));
 
@@ -494,23 +543,44 @@ void __epix_log_axis_labels(const P& tail, const P& head, unsigned int n,
 }
 
 // number of labels specified
-void h_axis_log_labels(const P& tail, const P& head, unsigned int n,
-                       const P& offset, epix_label_posn POSN,
+void h_axis_log_labels(const P& tail,
+                       const P& head,
+                       unsigned int n,
+                       const P& offset,
+                       epix_label_posn POSN,
                        unsigned int base) {
-  __epix_log_axis_labels(tail, head, n, offset, POSN, __epix_log_axis1_label,
-                         false, base);
+  __epix_log_axis_labels(tail,
+                         head,
+                         n,
+                         offset,
+                         POSN,
+                         __epix_log_axis1_label,
+                         false,
+                         base);
 }
 
-void v_axis_log_labels(const P& tail, const P& head, unsigned int n,
-                       const P& offset, epix_label_posn POSN,
+void v_axis_log_labels(const P& tail,
+                       const P& head,
+                       unsigned int n,
+                       const P& offset,
+                       epix_label_posn POSN,
                        unsigned int base) {
-  __epix_log_axis_labels(tail, head, n, offset, POSN, __epix_log_axis2_label,
-                         false, base);
+  __epix_log_axis_labels(tail,
+                         head,
+                         n,
+                         offset,
+                         POSN,
+                         __epix_log_axis2_label,
+                         false,
+                         base);
 }
 
 // put labels at integer coordinates
-void h_axis_log_labels(const P& tail, const P& head, const P& offset,
-                       epix_label_posn POSN, unsigned int base) {
+void h_axis_log_labels(const P& tail,
+                       const P& head,
+                       const P& offset,
+                       epix_label_posn POSN,
+                       unsigned int base) {
   if (EPIX_EPSILON < (tail.x2() - head.x2()))  // non-horizontal axis
     return;
 
@@ -522,12 +592,19 @@ void h_axis_log_labels(const P& tail, const P& head, const P& offset,
 
   if (k_hi < k_lo) return;  // no integer in range: nothing to label
 
-  h_axis_log_labels(P(k_lo, my_y), P(k_hi, my_y),
-                    static_cast<unsigned int>(k_hi - k_lo), offset, POSN, base);
+  h_axis_log_labels(P(k_lo, my_y),
+                    P(k_hi, my_y),
+                    static_cast<unsigned int>(k_hi - k_lo),
+                    offset,
+                    POSN,
+                    base);
 }
 
-void v_axis_log_labels(const P& tail, const P& head, const P& offset,
-                       epix_label_posn POSN, unsigned int base) {
+void v_axis_log_labels(const P& tail,
+                       const P& head,
+                       const P& offset,
+                       epix_label_posn POSN,
+                       unsigned int base) {
   if (EPIX_EPSILON < (tail.x1() - head.x1()))  // non-vertical axis
     return;
 
@@ -539,28 +616,53 @@ void v_axis_log_labels(const P& tail, const P& head, const P& offset,
 
   if (k_hi < k_lo) return;  // no integer in range: nothing to label
 
-  v_axis_log_labels(P(my_x, k_lo), P(my_x, k_hi),
-                    static_cast<unsigned int>(k_hi - k_lo), offset, POSN, base);
+  v_axis_log_labels(P(my_x, k_lo),
+                    P(my_x, k_hi),
+                    static_cast<unsigned int>(k_hi - k_lo),
+                    offset,
+                    POSN,
+                    base);
 }
 
 //// masked versions
-void h_axis_log_masklabels(const P& tail, const P& head, unsigned int n,
-                           const P& offset, epix_label_posn POSN,
+void h_axis_log_masklabels(const P& tail,
+                           const P& head,
+                           unsigned int n,
+                           const P& offset,
+                           epix_label_posn POSN,
                            unsigned int base) {
-  __epix_log_axis_labels(tail, head, n, offset, POSN, __epix_log_axis1_label,
-                         true, base);
+  __epix_log_axis_labels(tail,
+                         head,
+                         n,
+                         offset,
+                         POSN,
+                         __epix_log_axis1_label,
+                         true,
+                         base);
 }
 
-void v_axis_log_masklabels(const P& tail, const P& head, unsigned int n,
-                           const P& offset, epix_label_posn POSN,
+void v_axis_log_masklabels(const P& tail,
+                           const P& head,
+                           unsigned int n,
+                           const P& offset,
+                           epix_label_posn POSN,
                            unsigned int base) {
-  __epix_log_axis_labels(tail, head, n, offset, POSN, __epix_log_axis2_label,
-                         true, base);
+  __epix_log_axis_labels(tail,
+                         head,
+                         n,
+                         offset,
+                         POSN,
+                         __epix_log_axis2_label,
+                         true,
+                         base);
 }
 
 // put labels at integer coordinates
-void h_axis_log_masklabels(const P& tail, const P& head, const P& offset,
-                           epix_label_posn POSN, unsigned int base) {
+void h_axis_log_masklabels(const P& tail,
+                           const P& head,
+                           const P& offset,
+                           epix_label_posn POSN,
+                           unsigned int base) {
   if (EPIX_EPSILON < (tail.x2() - head.x2()))  // non-horizontal axis
     return;
 
@@ -572,13 +674,19 @@ void h_axis_log_masklabels(const P& tail, const P& head, const P& offset,
 
   if (k_hi < k_lo) return;  // no integer in range: nothing to label
 
-  h_axis_log_masklabels(P(k_lo, my_y), P(k_hi, my_y),
-                        static_cast<unsigned int>(k_hi - k_lo), offset, POSN,
+  h_axis_log_masklabels(P(k_lo, my_y),
+                        P(k_hi, my_y),
+                        static_cast<unsigned int>(k_hi - k_lo),
+                        offset,
+                        POSN,
                         base);
 }
 
-void v_axis_log_masklabels(const P& tail, const P& head, const P& offset,
-                           epix_label_posn POSN, unsigned int base) {
+void v_axis_log_masklabels(const P& tail,
+                           const P& head,
+                           const P& offset,
+                           epix_label_posn POSN,
+                           unsigned int base) {
   if (EPIX_EPSILON < (tail.x1() - head.x1()))  // non-vertical axis
     return;
 
@@ -590,8 +698,11 @@ void v_axis_log_masklabels(const P& tail, const P& head, const P& offset,
 
   if (k_hi < k_lo) return;  // no integer in range: nothing to label
 
-  v_axis_log_masklabels(P(my_x, k_lo), P(my_x, k_hi),
-                        static_cast<unsigned int>(k_hi - k_lo), offset, POSN,
+  v_axis_log_masklabels(P(my_x, k_lo),
+                        P(my_x, k_hi),
+                        static_cast<unsigned int>(k_hi - k_lo),
+                        offset,
+                        POSN,
                         base);
 }
 
@@ -621,8 +732,11 @@ void v_axis(unsigned int n, epix_label_posn AL) {
   v_axis(P(0, active_screen()->v_min()), P(0, active_screen()->v_max()), n, AL);
 }
 
-void h_log_axis(const P& tail, const P& head, unsigned int segs,
-                epix_label_posn AL, unsigned int base) {
+void h_log_axis(const P& tail,
+                const P& head,
+                unsigned int segs,
+                epix_label_posn AL,
+                unsigned int base) {
   line(tail, head, 0, segs);
 
   const P step((1.0 / segs) * (head - tail));
@@ -635,8 +749,11 @@ void h_log_axis(const P& tail, const P& head, unsigned int segs,
   h_axis_tick(head, AL);
 }
 
-void v_log_axis(const P& tail, const P& head, unsigned int segs,
-                epix_label_posn AL, unsigned int base) {
+void v_log_axis(const P& tail,
+                const P& head,
+                unsigned int segs,
+                epix_label_posn AL,
+                unsigned int base) {
   line(tail, head, 0, segs);
 
   const P step((1.0 / segs) * (head - tail));
@@ -684,7 +801,8 @@ double __epix_coord3(const P& arg) { return arg.x3(); }
 
 // String representations of double
 // triples separated by commas
-std::string __epix_coord_as_double(double x, unsigned int digits,
+std::string __epix_coord_as_double(double x,
+                                   unsigned int digits,
                                    unsigned int /*base*/) {
   std::stringstream obuf;
   obuf.precision(digits);
@@ -713,7 +831,8 @@ std::string __epix_coord_as_double(double x, unsigned int digits,
 }
 
 // [-]\frac{p}{q}
-std::string __epix_coord_as_frac(double x, unsigned int digits,
+std::string __epix_coord_as_frac(double x,
+                                 unsigned int digits,
                                  unsigned int /*base*/) {
   ePiX::frac xfrac(x);
 
@@ -737,7 +856,8 @@ std::string __epix_coord_as_frac(double x, unsigned int digits,
 }
 
 // [-]\frac{p\pi}{q}
-std::string __epix_coord_as_trig_frac(double x, unsigned int digits,
+std::string __epix_coord_as_trig_frac(double x,
+                                      unsigned int digits,
                                       unsigned int /*base*/) {
   ePiX::frac xfrac(x / M_PI);
 
@@ -778,7 +898,8 @@ std::string __epix_coord_as_trig_frac(double x, unsigned int digits,
 }
 
 // b^x
-std::string __epix_coord_as_log(double x, unsigned int digits,
+std::string __epix_coord_as_log(double x,
+                                unsigned int digits,
                                 unsigned int base) {
   std::stringstream obuf;
   obuf.precision(digits);
@@ -789,7 +910,8 @@ std::string __epix_coord_as_log(double x, unsigned int digits,
 }
 
 // x = N + k, write as eval(b^k) \times b^N
-std::string __epix_coord_as_log_sci(double x, unsigned int digits,
+std::string __epix_coord_as_log_sci(double x,
+                                    unsigned int digits,
                                     unsigned int base) {
   std::stringstream obuf;
   obuf.precision(digits);
@@ -810,7 +932,8 @@ std::string __epix_coord_as_log_sci(double x, unsigned int digits,
   return obuf.str();
 }
 
-std::string __epix_coord_as_sci(double x, unsigned int digits,
+std::string __epix_coord_as_sci(double x,
+                                unsigned int digits,
                                 unsigned int base) {
   std::stringstream obuf;
   obuf.precision(digits);

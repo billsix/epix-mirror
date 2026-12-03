@@ -118,7 +118,9 @@ bool operator<(const Color&, const Color&);
  */
 Color RGB(double r = 0, double g = 0, double b = 0);
 Color CMY(double c = 1, double m = 1, double y = 1);
-Color CMYK(double c = 1, double m = 1, double y = 1,
+Color CMYK(double c = 1,
+           double m = 1,
+           double y = 1,
            double k = 0);  // void same as CMYK(0,0,0,1);
 Color Gray(double d = 0);
 

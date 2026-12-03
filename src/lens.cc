@@ -43,7 +43,9 @@ namespace ePiX {
 
 Lens::~Lens() = default;
 
-pair Perspective::operator()(const P& arg, const frame& orient, const P& viewpt,
+pair Perspective::operator()(const P& arg,
+                             const frame& orient,
+                             const P& viewpt,
                              double dist) const {
   P arg_vector(arg - viewpt);
 
@@ -63,7 +65,9 @@ std::unique_ptr<Lens> Perspective::clone() const {
   return std::make_unique<Perspective>(*this);
 }
 
-pair Orthog::operator()(const P& arg, const frame& orient, const P& viewpt,
+pair Orthog::operator()(const P& arg,
+                        const frame& orient,
+                        const P& viewpt,
                         double /*dist*/) const {
   P arg_vector(arg - viewpt);
   double u1(orient.sea() | arg_vector);
@@ -80,7 +84,9 @@ std::unique_ptr<Lens> Orthog::clone() const {
   return std::make_unique<Orthog>(*this);
 }
 
-pair Fisheye::operator()(const P& arg, const frame& orient, const P& viewpt,
+pair Fisheye::operator()(const P& arg,
+                         const frame& orient,
+                         const P& viewpt,
                          double dist) const {
   P arg_vector(arg - viewpt);
   arg_vector *= 1.0 / (norm(arg_vector));
@@ -100,7 +106,9 @@ std::unique_ptr<Lens> Fisheye::clone() const {
   return std::make_unique<Fisheye>(*this);
 }
 
-pair Bubble::operator()(const P& arg, const frame& orient, const P& viewpt,
+pair Bubble::operator()(const P& arg,
+                        const frame& orient,
+                        const P& viewpt,
                         double dist) const {
   P arg_vector(arg - viewpt);
   arg_vector *= 1.0 / (norm(arg_vector));

@@ -68,8 +68,10 @@ std::unique_ptr<format> tikz::clone() const {
 }
 
 // Filled region with specified Cartesian edges, offset, and color
-std::string tikz::print_fill(const std::list<edge2d>& edges, const pair& offset,
-                             const Color& fc, const pen_data& line,
+std::string tikz::print_fill(const std::list<edge2d>& edges,
+                             const pair& offset,
+                             const Color& fc,
+                             const pen_data& line,
                              const std::string& len) const {
   std::stringstream obuf;
   obuf << set_fill_state(fc) << set_pen_state(line);
@@ -91,8 +93,10 @@ std::string tikz::print_fill(const std::list<edge2d>& edges, const pair& offset,
 }
 
 // Unfilled region, specified Cartesian edges
-std::string tikz::print_line(const std::list<edge2d>& edges, const pair& offset,
-                             const pen_data& line, const pen_data& base,
+std::string tikz::print_line(const std::list<edge2d>& edges,
+                             const pair& offset,
+                             const pen_data& line,
+                             const pen_data& base,
                              const path_state& style,
                              const std::string& len) const {
   std::string value;
@@ -113,13 +117,19 @@ std::string tikz::print_line(const std::list<edge2d>& edges, const pair& offset,
 }
 
 // Print color declaration strings: model, name, densities
-std::string tikz::print_color(const std::string& model, const std::string& name,
-                              double d1, double d2, double d3) const {
+std::string tikz::print_color(const std::string& model,
+                              const std::string& name,
+                              double d1,
+                              double d2,
+                              double d3) const {
   return format::xdefinecolor(model, name, d1, d2, d3);
 }
 
-std::string tikz::print_color(const std::string& model, const std::string& name,
-                              double d1, double d2, double d3,
+std::string tikz::print_color(const std::string& model,
+                              const std::string& name,
+                              double d1,
+                              double d2,
+                              double d3,
                               double d4) const {
   return format::xdefinecolor(model, name, d1, d2, d3, d4);
 }
@@ -236,7 +246,9 @@ std::string tikz::put_box(const pair& loc, const std::string& msg) const {
   return obuf.str();
 }
 
-std::string tikz::print_circle_marker(const pair& here, double diam, bool fill,
+std::string tikz::print_circle_marker(const pair& here,
+                                      double diam,
+                                      bool fill,
                                       const Color& color,
                                       const std::string& len) const {
   std::stringstream obuf;

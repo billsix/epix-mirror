@@ -107,7 +107,8 @@ P xyz(double x, double y, double z) { return P(x, y, z); }
 P cyl(double r, double t, double z) { return P(r * Cos(t), r * Sin(t), z); }
 
 P sph(double r, double t, double phi) {
-  return P(r * (Cos(t)) * (Cos(phi)), r * (Sin(t)) * (Cos(phi)),
+  return P(r * (Cos(t)) * (Cos(phi)),
+           r * (Sin(t)) * (Cos(phi)),
            r * (Sin(phi)));
 }
 

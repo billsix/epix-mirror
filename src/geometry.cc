@@ -61,12 +61,19 @@ namespace ePiX {
 enum sphere_proj_type { RADIAL, STEREO_N, STEREO_S };
 
 // latitudes and longitudes
-void draw_latitude(double lat, double lngtd_min, double lngtd_max, bool front,
-                   const Sphere& S, const frame& coords) {
+void draw_latitude(double lat,
+                   double lngtd_min,
+                   double lngtd_max,
+                   bool front,
+                   const Sphere& S,
+                   const frame& coords) {
   P center(S.center() + (S.radius() * Sin(lat) * coords.eye()));
   double radius(S.radius() * Cos(lat));
 
-  path temp(center, radius * coords.sea(), radius * coords.sky(), lngtd_min,
+  path temp(center,
+            radius * coords.sea(),
+            radius * coords.sky(),
+            lngtd_min,
             lngtd_max);
 
   temp.clip_to(S, cam().viewpt(), front);
@@ -74,14 +81,20 @@ void draw_latitude(double lat, double lngtd_min, double lngtd_max, bool front,
 }
 
 // draw portion of longitude line
-void draw_longitude(double lngtd, double lat_min, double lat_max, bool front,
-                    const Sphere& S, const frame& coords) {
+void draw_longitude(double lngtd,
+                    double lat_min,
+                    double lat_max,
+                    bool front,
+                    const Sphere& S,
+                    const frame& coords) {
   P center(S.center());
   double radius(S.radius());
 
   path temp(center,
             radius * (Cos(lngtd) * coords.sea() + Sin(lngtd) * coords.sky()),
-            radius * coords.eye(), lat_min, lat_max);
+            radius * coords.eye(),
+            lat_min,
+            lat_max);
 
   temp.clip_to(S, cam().viewpt(), front);
   temp.draw();
@@ -112,9 +125,15 @@ P proj_to_sphere(const P& arg, const Sphere& S, sphere_proj_type TYPE) {
     return O;
 }
 
-void draw_sphereplot(double f1(double), double f2(double), double f3(double),
-                     double t_min, double t_max, int num_pts, bool front,
-                     sphere_proj_type TYPE, const Sphere& S) {
+void draw_sphereplot(double f1(double),
+                     double f2(double),
+                     double f3(double),
+                     double t_min,
+                     double t_max,
+                     int num_pts,
+                     bool front,
+                     sphere_proj_type TYPE,
+                     const Sphere& S) {
   std::vector<P> data(num_pts + 1);
   double t(t_min);
   const double dt((t_max - t_min) / num_pts);
@@ -127,8 +146,13 @@ void draw_sphereplot(double f1(double), double f2(double), double f3(double),
   temp.draw();
 }  // end of draw_sphereplot
 
-void draw_sphereplot(P Phi(double), double t_min, double t_max, int num_pts,
-                     bool front, sphere_proj_type TYPE, const Sphere& S) {
+void draw_sphereplot(P Phi(double),
+                     double t_min,
+                     double t_max,
+                     int num_pts,
+                     bool front,
+                     sphere_proj_type TYPE,
+                     const Sphere& S) {
   std::vector<P> data(num_pts + 1);
   double t(t_min);
   const double dt((t_max - t_min) / num_pts);
@@ -155,8 +179,12 @@ class seg {
 };  // end of class seg
 
 // assumes seg contains the actual (scaled, translated) endpoints
-void draw_sphere_arc(const seg& sgmt, double t_min, double t_max, bool front,
-                     sphere_proj_type /*TYPE*/, const Sphere& S) {
+void draw_sphere_arc(const seg& sgmt,
+                     double t_min,
+                     double t_max,
+                     bool front,
+                     sphere_proj_type /*TYPE*/,
+                     const Sphere& S) {
   P tail(sgmt(t_min)), head(sgmt(t_max));
   double cos_theta(((head - S.center()) | (tail - S.center())) /
                    pow(S.radius(), 2));
@@ -191,54 +219,88 @@ void draw_sphere_arc(const seg& sgmt, double t_min, double t_max, bool front,
 }  // end of draw_sphere_arc
 
 //// "Geography" and spherical plotting ////
-void latitude(double lat, double lngtd_min, double lngtd_max, const Sphere& S,
+void latitude(double lat,
+              double lngtd_min,
+              double lngtd_max,
+              const Sphere& S,
               const frame& coords) {
   draw_latitude(lat, lngtd_min, lngtd_max, true, S, coords);
 }
 
-void longitude(double lngtd, double lat_min, double lat_max, const Sphere& S,
+void longitude(double lngtd,
+               double lat_min,
+               double lat_max,
+               const Sphere& S,
                const frame& coords) {
   draw_longitude(lngtd, lat_min, lat_max, true, S, coords);
 }
 
-void back_latitude(double lat, double lngtd_min, double lngtd_max,
-                   const Sphere& S, const frame& coords) {
+void back_latitude(double lat,
+                   double lngtd_min,
+                   double lngtd_max,
+                   const Sphere& S,
+                   const frame& coords) {
   draw_latitude(lat, lngtd_min, lngtd_max, false, S, coords);
 }
 
-void back_longitude(double lngtd, double lat_min, double lat_max,
-                    const Sphere& S, const frame& coords) {
+void back_longitude(double lngtd,
+                    double lat_min,
+                    double lat_max,
+                    const Sphere& S,
+                    const frame& coords) {
   draw_longitude(lngtd, lat_min, lat_max, false, S, coords);
 }
 
 // spherical plotting
-void frontplot_N(double f1(double), double f2(double), double t_min,
-                 double t_max, int num_pts, const Sphere& S) {
+void frontplot_N(double f1(double),
+                 double f2(double),
+                 double t_min,
+                 double t_max,
+                 int num_pts,
+                 const Sphere& S) {
   draw_sphereplot(f1, f2, zero, t_min, t_max, num_pts, true, STEREO_N, S);
 }
 
-void backplot_N(double f1(double), double f2(double), double t_min,
-                double t_max, int num_pts, const Sphere& S) {
+void backplot_N(double f1(double),
+                double f2(double),
+                double t_min,
+                double t_max,
+                int num_pts,
+                const Sphere& S) {
   draw_sphereplot(f1, f2, zero, t_min, t_max, num_pts, false, STEREO_N, S);
 }
 
-void frontplot_S(double f1(double), double f2(double), double t_min,
-                 double t_max, int num_pts, const Sphere& S) {
+void frontplot_S(double f1(double),
+                 double f2(double),
+                 double t_min,
+                 double t_max,
+                 int num_pts,
+                 const Sphere& S) {
   draw_sphereplot(f1, f2, zero, t_min, t_max, num_pts, true, STEREO_S, S);
 }
 
-void backplot_S(double f1(double), double f2(double), double t_min,
-                double t_max, int num_pts, const Sphere& S) {
+void backplot_S(double f1(double),
+                double f2(double),
+                double t_min,
+                double t_max,
+                int num_pts,
+                const Sphere& S) {
   draw_sphereplot(f1, f2, zero, t_min, t_max, num_pts, false, STEREO_S, S);
 }
 
 // Radial projection from center
-void frontplot_R(P phi(double), double t_min, double t_max, int num_pts,
+void frontplot_R(P phi(double),
+                 double t_min,
+                 double t_max,
+                 int num_pts,
                  const Sphere& S) {
   draw_sphereplot(phi, t_min, t_max, num_pts, true, RADIAL, S);
 }
 
-void backplot_R(P phi(double), double t_min, double t_max, int num_pts,
+void backplot_R(P phi(double),
+                double t_min,
+                double t_max,
+                int num_pts,
                 const Sphere& S) {
   draw_sphereplot(phi, t_min, t_max, num_pts, false, RADIAL, S);
 }

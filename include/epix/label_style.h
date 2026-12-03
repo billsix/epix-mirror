@@ -119,9 +119,13 @@ class label_state {
 
   // text and background color, padding, border style,
   // alignment, font size and face, angle (degrees)
-  label_state(const Color& text, const Color& mask, const length& pad,
-              const pen_data& border, const epix_label_posn align,
-              const std::string& fontsize, const std::string& fontface,
+  label_state(const Color& text,
+              const Color& mask,
+              const length& pad,
+              const pen_data& border,
+              const epix_label_posn align,
+              const std::string& fontsize,
+              const std::string& fontface,
               double th);
 };  // end of label_state
 

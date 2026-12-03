@@ -54,18 +54,26 @@ class data_file {
 
   // get size from first line of file;
   // provide two versions to avoid exposing default delim/commt strings
-  data_file(const char* filename, const std::string& delim,
+  data_file(const char* filename,
+            const std::string& delim,
             const std::string& commt);
   explicit data_file(const char* filename);
 
   // file made from components
   data_file(double f(double), double t_min, double t_max, unsigned int num_pts);
 
-  data_file(double f1(double), double f2(double), double t_min, double t_max,
+  data_file(double f1(double),
+            double f2(double),
+            double t_min,
+            double t_max,
             unsigned int num_pts);
 
-  data_file(double f1(double), double f2(double), double f3(double),
-            double t_min, double t_max, unsigned int num_pts);
+  data_file(double f1(double),
+            double f2(double),
+            double f3(double),
+            double t_min,
+            double t_max,
+            unsigned int num_pts);
 
   // input
   data_file& read(const char*);
@@ -74,14 +82,18 @@ class data_file {
   data_file& transform(double f(double), unsigned int col = 0);
 
   // apply f to selected columns; components of image go back to columns
-  data_file& transform(P f(double, double), unsigned int col1 = 1,
+  data_file& transform(P f(double, double),
+                       unsigned int col1 = 1,
                        unsigned int col2 = 2);
 
-  data_file& transform(P f(double, double, double), unsigned int col1,
+  data_file& transform(P f(double, double, double),
+                       unsigned int col1,
                        unsigned int col2);
 
-  data_file& transform(P f(double, double, double), unsigned int col1,
-                       unsigned int col2, unsigned int col3);
+  data_file& transform(P f(double, double, double),
+                       unsigned int col1,
+                       unsigned int col2,
+                       unsigned int col3);
 
   // remove rows where specified entry is masked or outside interval/range
   data_file& prune(const data_mask&, const unsigned int col);
@@ -115,11 +127,14 @@ class data_file {
   void write(const char* filename) const;
 
   // write selected columns formatted by string-valued function
-  void write(const char* filename, std::string pt_out(double, double),
-             unsigned int col1 = 1, unsigned int col2 = 2) const;
+  void write(const char* filename,
+             std::string pt_out(double, double),
+             unsigned int col1 = 1,
+             unsigned int col2 = 2) const;
 
   // LaTeX tabular environment
-  void tabular(const char* filename, const std::string& alignment,
+  void tabular(const char* filename,
+               const std::string& alignment,
                const std::string& legend = "") const;
 
   /*
@@ -129,11 +144,16 @@ class data_file {
   */
 
   // scatter plots; f applied to selected columns
-  void plot(epix_mark_type TYPE, unsigned int col1 = 1, unsigned int col2 = 2,
-            unsigned int col3 = 0, P f(double, double, double) = xyz) const;
+  void plot(epix_mark_type TYPE,
+            unsigned int col1 = 1,
+            unsigned int col2 = 2,
+            unsigned int col3 = 0,
+            P f(double, double, double) = xyz) const;
 
-  void plot(epix_mark_type TYPE, P f(double, double, double),
-            unsigned int col1 = 1, unsigned int col2 = 2,
+  void plot(epix_mark_type TYPE,
+            P f(double, double, double),
+            unsigned int col1 = 1,
+            unsigned int col2 = 2,
             unsigned int col3 = 0) const;
 
  private:
@@ -149,18 +169,28 @@ class data_file {
 };  // end of class data_file
 
 //// Global functions that use file_data, data_bins ////
-void plot(const char* filename, epix_mark_type TYPE, unsigned int col1 = 1,
-          unsigned int col2 = 2, unsigned int col3 = 0,
+void plot(const char* filename,
+          epix_mark_type TYPE,
+          unsigned int col1 = 1,
+          unsigned int col2 = 2,
+          unsigned int col3 = 0,
           P f(double, double, double) = xyz);
 
-void plot(const char* filename, epix_mark_type TYPE,
-          P f(double, double, double), unsigned int col1 = 1,
-          unsigned int col2 = 2, unsigned int col3 = 0);
+void plot(const char* filename,
+          epix_mark_type TYPE,
+          P f(double, double, double),
+          unsigned int col1 = 1,
+          unsigned int col2 = 2,
+          unsigned int col3 = 0);
 
 // pass 3rd arg by value
-void histogram(const char* filename, unsigned int col, data_bins,
+void histogram(const char* filename,
+               unsigned int col,
+               data_bins,
                double scale = 1);
-void bar_chart(const char* filename, unsigned int col, data_bins,
+void bar_chart(const char* filename,
+               unsigned int col,
+               data_bins,
                double scale = 1);
 }  // namespace ePiX
 

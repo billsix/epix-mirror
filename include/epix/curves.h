@@ -67,20 +67,34 @@ void dart(const P& tail, const P& head);
 void aarrow(const P& tail, const P& head, double scale = 1);
 
 // arbitrary elliptical arc
-void arrow(const P& center, const P& axis1, const P& axis2, double t_min,
-           double t_max, double scale = 1);
+void arrow(const P& center,
+           const P& axis1,
+           const P& axis2,
+           double t_min,
+           double t_max,
+           double scale = 1);
 
 // Algebraic curves (elliptical and circular arcs, splines)
 void ellipse(const P& center, const P& axis1, const P& axis2);  // full turn
 
-void ellipse(const P& center, const P& axis1, const P& axis2, double t_min,
+void ellipse(const P& center,
+             const P& axis1,
+             const P& axis2,
+             double t_min,
              double t_max);  // angle range
 
-void ellipse(const P& center, const P& axis1, const P& axis2, double t_min,
-             double t_max, unsigned int num_pts);
+void ellipse(const P& center,
+             const P& axis1,
+             const P& axis2,
+             double t_min,
+             double t_max,
+             unsigned int num_pts);
 
 // for backward compatibility
-void ellipse_arc(const P& center, const P& axis1, const P& axis2, double t_min,
+void ellipse_arc(const P& center,
+                 const P& axis1,
+                 const P& axis2,
+                 double t_min,
                  double t_max);
 
 // old style "center and polyradius"
@@ -95,7 +109,10 @@ void ellipse_bottom(const P&, const P&);
 // Circular arcs parallel to (x,y)-plane
 void arc(const P& center, double r, double start, double finish);
 
-void arc_arrow(const P& center, double r, double start, double finish,
+void arc_arrow(const P& center,
+               double r,
+               double start,
+               double finish,
                double scale = 1);
 
 // Quadratic and cubic splines/spline arrows
@@ -104,7 +121,10 @@ void spline(const P& p1, const P& p2, const P& p3);
 
 void arrow(const P& p1, const P& p2, const P& p3, double scale = 1);
 
-void spline(const P& p1, const P& p2, const P& p3, const P& p4,
+void spline(const P& p1,
+            const P& p2,
+            const P& p3,
+            const P& p4,
             unsigned int num_pts);
 void spline(const P& p1, const P& p2, const P& p3, const P& p4);
 
@@ -127,7 +147,9 @@ void spline(const std::vector<P>&, unsigned int num_pts);
 void grid(const P& arg1, const P& arg2, mesh coarse, mesh fine);
 
 // coarse = fine = (n1,n2)
-void grid(const P& arg1, const P& arg2, unsigned int n1 = 1,
+void grid(const P& arg1,
+          const P& arg2,
+          unsigned int n1 = 1,
           unsigned int n2 = 1);
 void grid(unsigned int n1 = 1, unsigned int n2 = 1);
 
@@ -141,17 +163,28 @@ void polar_grid(double r, unsigned int n1, unsigned int n2);
 // magnitude or grid divisions in each direction. Optional arguments
 // specify the log base (10 by default). If corners are omitted, the grid
 // fills the bounding box.
-void log_grid(const P& arg1, const P& arg2, unsigned int segs1,
-              unsigned int segs2, unsigned int base1 = 10,
+void log_grid(const P& arg1,
+              const P& arg2,
+              unsigned int segs1,
+              unsigned int segs2,
+              unsigned int base1 = 10,
               unsigned int base2 = 10);
 
-void log1_grid(const P& arg1, const P& arg2, unsigned int segs1,
-               unsigned int segs2, unsigned int base1 = 10);
+void log1_grid(const P& arg1,
+               const P& arg2,
+               unsigned int segs1,
+               unsigned int segs2,
+               unsigned int base1 = 10);
 
-void log2_grid(const P& arg1, const P& arg2, unsigned int segs1,
-               unsigned int segs2, unsigned int base2 = 10);
+void log2_grid(const P& arg1,
+               const P& arg2,
+               unsigned int segs1,
+               unsigned int segs2,
+               unsigned int base2 = 10);
 
-void log_grid(unsigned int segs1, unsigned int segs2, unsigned int base1 = 10,
+void log_grid(unsigned int segs1,
+              unsigned int segs2,
+              unsigned int base1 = 10,
               unsigned int base2 = 10);
 
 void log1_grid(unsigned int segs1, unsigned int segs2, unsigned int base1 = 10);

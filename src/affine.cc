@@ -257,7 +257,8 @@ pair affine::operator()(const P& arg) const {
 
 // pre-composition
 affine affine::operator()(const affine& af) const {
-  return affine(this->operator()(af.m_10), this->operator()(af.m_01),
+  return affine(this->operator()(af.m_10),
+                this->operator()(af.m_01),
                 this->operator()(af.m_00));
 }
 

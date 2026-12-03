@@ -56,7 +56,10 @@ CMYK_Color::CMYK_Color(double c, double m, double y, double k)
 }
 
 // private, no arg checking, bool unused
-CMYK_Color::CMYK_Color(double c, double m, double y, double k,
+CMYK_Color::CMYK_Color(double c,
+                       double m,
+                       double y,
+                       double k,
                        const bool /*arg*/)
     : cyan(c), magenta(m), yellow(y), black(k) {}
 

@@ -130,24 +130,27 @@ screen& screen::crop_mask_diamond() {
 screen screen::extract(const P& arg1, const P& arg2) const {
   screen value;  // holds no data until the next line gives it some
 
-  value.m_screen = std::make_unique<screen_data>(m_screen->extract(
-      pair(arg1.x1(), arg1.x2()), pair(arg2.x1(), arg2.x2())));
+  value.m_screen = std::make_unique<screen_data>(
+      m_screen->extract(pair(arg1.x1(), arg1.x2()),
+                        pair(arg2.x1(), arg2.x2())));
   return value;
 }
 
 screen screen::extract_diamond(const P& arg1, const P& arg2) const {
   screen value;  // holds no data until the next line gives it some
 
-  value.m_screen = std::make_unique<screen_data>(m_screen->extract_diamond(
-      pair(arg1.x1(), arg1.x2()), pair(arg2.x1(), arg2.x2())));
+  value.m_screen = std::make_unique<screen_data>(
+      m_screen->extract_diamond(pair(arg1.x1(), arg1.x2()),
+                                pair(arg2.x1(), arg2.x2())));
   return value;
 }
 
 screen screen::extract_ellipse(const P& arg1, const P& arg2) const {
   screen value;  // holds no data until the next line gives it some
 
-  value.m_screen = std::make_unique<screen_data>(m_screen->extract_ellipse(
-      pair(arg1.x1(), arg1.x2()), pair(arg2.x1(), arg2.x2())));
+  value.m_screen = std::make_unique<screen_data>(
+      m_screen->extract_ellipse(pair(arg1.x1(), arg1.x2()),
+                                pair(arg2.x1(), arg2.x2())));
   return value;
 }
 
@@ -164,8 +167,9 @@ screen& screen::crop() {
 
 // inset and import
 screen& screen::paste(const screen& child, const P& sw, const P& ne) {
-  m_screen->paste(*(child.m_screen), mask_rectangle(pair(sw.x1(), sw.x2()),
-                                                    pair(ne.x1(), ne.x2())));
+  m_screen->paste(
+      *(child.m_screen),
+      mask_rectangle(pair(sw.x1(), sw.x2()), pair(ne.x1(), ne.x2())));
   return *this;
 }
 

@@ -52,9 +52,13 @@ class screen_mask;
 class glyph : public tile {
  public:
   // location, offsets, contents, mark type, visibility
-  glyph(const pair& here, const pair& offset, const std::string& label,
-        const epix_mark_type mark, const marker_sizes& sizes,
-        const label_state& style, const bool seen);
+  glyph(const pair& here,
+        const pair& offset,
+        const std::string& label,
+        const epix_mark_type mark,
+        const marker_sizes& sizes,
+        const label_state& style,
+        const bool seen);
 
   glyph& map_by(const affine&) override;
   glyph& crop_to(const screen_mask&) override;

@@ -358,7 +358,8 @@ double screen_data::v_size() const { return m_tr.x2() - m_bl.x2(); }
 
 double screen_data::v_avg() const { return 0.5 * (m_bl.x2() + m_tr.x2()); }
 
-std::string screen_data::print_to(const format& fmt, const length& len,
+std::string screen_data::print_to(const format& fmt,
+                                  const length& len,
                                   bool wrap) const {
   std::ostringstream obuf;
 

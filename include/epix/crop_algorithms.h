@@ -142,7 +142,8 @@ std::list<edge_data<PT> >& loopify(std::list<edge_data<PT> >& edges) {
 // return result of clipping edges to half space/plane through base
 // with unit inward normal perp
 template <typename PT>
-std::list<edge_data<PT> >& chop_path(const PT& perp, const PT& base,
+std::list<edge_data<PT> >& chop_path(const PT& perp,
+                                     const PT& base,
                                      std::list<edge_data<PT> >& edges) {
   auto ep(edges.begin());
 
@@ -195,7 +196,8 @@ std::list<edge_data<PT> >& chop_path(const PT& perp, const PT& base,
 }  // end of chop_path()
 
 template <typename PT>
-std::list<edge_data<PT> >& chop_loop(const PT& perp, const PT& base,
+std::list<edge_data<PT> >& chop_loop(const PT& perp,
+                                     const PT& base,
                                      std::list<edge_data<PT> >& edges) {
   return loopify(chop_path(perp, base, edges));
 }

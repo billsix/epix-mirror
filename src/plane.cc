@@ -103,7 +103,9 @@ void Plane::draw() const {
   P e2(m_perp * e1);
 
   // very large rectangle
-  quad(ctr + INF * (e1 + e2), ctr + INF * (-e1 + e2), ctr + INF * (-e1 - e2),
+  quad(ctr + INF * (e1 + e2),
+       ctr + INF * (-e1 + e2),
+       ctr + INF * (-e1 - e2),
        ctr + INF * (e1 - e2));
 }
 

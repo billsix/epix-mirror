@@ -51,7 +51,9 @@ class screen;
 // sequence of vertices
 class arrow_data {
  public:
-  arrow_data(const std::vector<P>&, const P& base, const P& tip,
+  arrow_data(const std::vector<P>&,
+             const P& base,
+             const P& tip,
              double scale = 1);
 
   arrow_data& clip_to(const halfspace&);

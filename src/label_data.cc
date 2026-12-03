@@ -55,7 +55,9 @@ namespace ePiX {
 using enum epix_label_posn;
 using enum epix_mark_type;
 
-label_data::label_data(const P& here, const P& offset, const std::string& text,
+label_data::label_data(const P& here,
+                       const P& offset,
+                       const std::string& text,
                        epix_mark_type mark)
     : m_here(here),
       m_offset(offset.x1(), offset.x2()),
@@ -70,8 +72,10 @@ label_data::label_data(const P& here, const P& offset, const std::string& text,
 }
 
 // generate label text from user-specified function of 2 or 3 variables
-label_data::label_data(const P& here, const P& offset,
-                       std::string f(double, double), epix_mark_type mark)
+label_data::label_data(const P& here,
+                       const P& offset,
+                       std::string f(double, double),
+                       epix_mark_type mark)
     : m_here(here),
       m_offset(offset.x1(), offset.x2()),
       m_text(f(here.x1(), here.x2())),
@@ -83,7 +87,8 @@ label_data::label_data(const P& here, const P& offset,
     m_style.text_color(the_paint_style().line_color());
 }
 
-label_data::label_data(const P& here, const P& offset,
+label_data::label_data(const P& here,
+                       const P& offset,
                        std::string f(double, double, double),
                        epix_mark_type mark)
     : m_here(here),
@@ -139,7 +144,12 @@ label_data& label_data::align_to(epix_label_posn align) {
 void label_data::draw() const {
   if (m_seen)
     (*active_screen())
-        .m_screen->add_tile(glyph(cam()(m_here), m_offset, m_text, m_mark,
-                                  m_sizes, m_style.seen_through(cam()), true));
+        .m_screen->add_tile(glyph(cam()(m_here),
+                                  m_offset,
+                                  m_text,
+                                  m_mark,
+                                  m_sizes,
+                                  m_style.seen_through(cam()),
+                                  true));
 }
 }  // namespace ePiX

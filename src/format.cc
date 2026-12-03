@@ -68,8 +68,10 @@ using enum epix_label_posn;
 using enum epix_mark_type;
 // public, non-virtual
 // LaTeX label-generating commands written in terms of protected interface
-std::string format::print_mark(const pair& here, const pair& offset,
-                               const epix_mark_type mk, const marker_sizes& sz,
+std::string format::print_mark(const pair& here,
+                               const pair& offset,
+                               const epix_mark_type mk,
+                               const marker_sizes& sz,
                                const label_state& style,
                                const std::string& len) const {
   // convert dotsize to len
@@ -84,8 +86,11 @@ std::string format::print_mark(const pair& here, const pair& offset,
 
   // and print
   if (mk == SPOT || mk == DOT || mk == DDOT)
-    return print_circle_marker(here + pt_to_len(offset, len), diam, true,
-                               style.text_color(), len);
+    return print_circle_marker(here + pt_to_len(offset, len),
+                               diam,
+                               true,
+                               style.text_color(),
+                               len);
 
   else if (mk == CIRC)  // Draw filled dot, then ring
   {
@@ -96,24 +101,35 @@ std::string format::print_mark(const pair& here, const pair& offset,
       the_picture().add_to_palette(bk);
     }
 
-    return print_circle_marker(here + pt_to_len(offset, len), diam, true, bk,
+    return print_circle_marker(here + pt_to_len(offset, len),
+                               diam,
+                               true,
+                               bk,
                                len) +
-           print_circle_marker(here + pt_to_len(offset, len), diam, false,
-                               style.text_color(), len);
+           print_circle_marker(here + pt_to_len(offset, len),
+                               diam,
+                               false,
+                               style.text_color(),
+                               len);
   }
 
   else if (mk == RING)
-    return print_circle_marker(here + pt_to_len(offset, len), diam, false,
-                               style.text_color(), len);
+    return print_circle_marker(here + pt_to_len(offset, len),
+                               diam,
+                               false,
+                               style.text_color(),
+                               len);
 
   else
     return put_box(here + pt_to_len(offset, len),
-                   print_latex_label(style, print_latex_marker(mk, sz, len),
+                   print_latex_label(style,
+                                     print_latex_marker(mk, sz, len),
                                      false));  // no mask or box
 }
 
 // public, non-virtual
-std::string format::print_text(const pair& here, const pair& offset,
+std::string format::print_text(const pair& here,
+                               const pair& offset,
                                const std::string& label,
                                const label_state& style,
                                const std::string& len) const {
@@ -122,8 +138,10 @@ std::string format::print_text(const pair& here, const pair& offset,
 }
 
 // public, non-virtual
-std::string format::print_line(const edge2d& e, const pair& offset,
-                               const pen_data& line, const pen_data& base,
+std::string format::print_line(const edge2d& e,
+                               const pair& offset,
+                               const pen_data& line,
+                               const pen_data& base,
                                const path_state& style,
                                const std::string& len) const {
   if ((line.width() < length(EPIX_EPSILON)) || (line.color().is_unset()) ||
@@ -138,9 +156,13 @@ std::string format::print_line(const edge2d& e, const pair& offset,
 
 // public, non-virtual (file header comment block)
 std::string format::file_comments(const std::string& units,
-                                  const length& hoffset, const length& voffset,
-                                  double Xmin, double Xmax, double Ymin,
-                                  double Ymax, double Hsize,
+                                  const length& hoffset,
+                                  const length& voffset,
+                                  double Xmin,
+                                  double Xmax,
+                                  double Ymin,
+                                  double Ymax,
+                                  double Hsize,
                                   double Vsize) const {
   std::ostringstream obuf;
 
@@ -168,7 +190,8 @@ std::string format::file_comments(const std::string& units,
 }  // end of file_comments()
 
 // public, virtual
-std::string format::pic_header(const pair& sizes, const pair& offsets,
+std::string format::pic_header(const pair& sizes,
+                               const pair& offsets,
                                const std::set<Color>& palette,
                                const std::string& len) const {
   std::stringstream obuf;
@@ -189,7 +212,11 @@ std::string format::print_color(const std::string& model,
     return print_color(model, name, dens.at(0), dens.at(1), dens.at(2));
 
   else if (dens.size() == 4)
-    return print_color(model, name, dens.at(0), dens.at(1), dens.at(2),
+    return print_color(model,
+                       name,
+                       dens.at(0),
+                       dens.at(1),
+                       dens.at(2),
                        dens.at(3));
 
   else if (dens.size() == 0)  // Neutral()
@@ -203,7 +230,8 @@ std::string format::print_color(const std::string& model,
 
 // protected, non-virtual (one-pen version)
 std::string format::print_line(const std::list<edge2d>& edges,
-                               const pair& offset, const pen_data& line,
+                               const pair& offset,
+                               const pen_data& line,
                                const path_state& style,
                                const std::string& attribs,
                                const std::string& len) const {
@@ -239,15 +267,25 @@ std::string format::print_line(const std::list<edge2d>& edges,
       // number of dash patterns *ep can hold
       auto N((unsigned int)ceil(curr_len / pattern_size));
       if (N == 1)
-        obuf << print_edge(edge, offset, style.breakpts(), lw.magnitude(),
-                           line.color(), attribs, len);
+        obuf << print_edge(edge,
+                           offset,
+                           style.breakpts(),
+                           lw.magnitude(),
+                           line.color(),
+                           attribs,
+                           len);
 
       if (N > 1) {
         pair T(edge.tail()), dir((1.0 / N) * (edge.head() - T));
         for (unsigned int i = 0; i < N; ++i)
           obuf << print_edge(
-              edge2d(T + i * dir, T + (i + 1) * dir, edge.is_seen()), offset,
-              style.breakpts(), lw.magnitude(), line.color(), attribs, len);
+              edge2d(T + i * dir, T + (i + 1) * dir, edge.is_seen()),
+              offset,
+              style.breakpts(),
+              lw.magnitude(),
+              line.color(),
+              attribs,
+              len);
       }
     }
   }  // end of !solid
@@ -255,8 +293,10 @@ std::string format::print_line(const std::list<edge2d>& edges,
   return obuf.str();
 }  // end of print_line(edges, offset, line, style, attribs, len)
 
-std::string format::print_line(const edge2d& e, const pair& offset,
-                               const pen_data& line, const path_state& style,
+std::string format::print_line(const edge2d& e,
+                               const pair& offset,
+                               const pen_data& line,
+                               const path_state& style,
                                const std::string& attribs,
                                const std::string& len) const {
   if ((line.width() < length(EPIX_EPSILON)) || (line.color().is_unset()) ||
@@ -278,7 +318,9 @@ std::string __epix_rule(double x, double y) {
 
 // protected, non-virtual
 std::string format::xdefinecolor(const std::string& model,
-                                 const std::string& name, double d1, double d2,
+                                 const std::string& name,
+                                 double d1,
+                                 double d2,
                                  double d3) const {
   std::stringstream obuf;
   obuf << "\\xdefinecolor{" << name << "}";
@@ -299,8 +341,11 @@ std::string format::xdefinecolor(const std::string& model,
 
 // protected, non-virtual
 std::string format::xdefinecolor(const std::string& /*model*/,
-                                 const std::string& name, double d1, double d2,
-                                 double d3, double d4) const {
+                                 const std::string& name,
+                                 double d1,
+                                 double d2,
+                                 double d3,
+                                 double d4) const {
   std::stringstream obuf;
   obuf << "\\xdefinecolor{" << name << "}{cmyk}{" << d1 << "," << d2 << ","
        << d3 << "," << d4 << "}%" << std::endl;
@@ -332,9 +377,12 @@ std::string format::print(const length& len) const { return len.name(); }
 std::string format::print(const Color& col) const { return col.name(); }
 
 // protected, non-virtual (print non-solid edge as segments and dots)
-std::string format::print_edge(const edge2d& edge, const pair& offset,
-                               const std::vector<double> bkpts, double diam,
-                               const Color& col, const std::string& attribs,
+std::string format::print_edge(const edge2d& edge,
+                               const pair& offset,
+                               const std::vector<double> bkpts,
+                               double diam,
+                               const Color& col,
+                               const std::string& attribs,
                                const std::string& len) const {
   if (!edge.is_seen()) return "";
 
@@ -366,7 +414,8 @@ std::string format::print_edge(const edge2d& edge, const pair& offset,
 
 // protected, non-virtual (solid path, handle (offset) data only)
 std::string format::print_paths(const std::list<edge2d>& edges,
-                                const pair& offset, const std::string& attribs,
+                                const pair& offset,
+                                const std::string& attribs,
                                 const std::string& len) const {
   std::stringstream obuf;
 
@@ -406,11 +455,13 @@ std::string format::print_paths(const std::list<edge2d>& edges,
 
   // if we're a closed loop of visible edges, adjust open/close path
   if (all_visible && (*edges.begin()).tail() == (*ep).head()) {
-    value.replace(0, start_open_path(attribs).size(),
+    value.replace(0,
+                  start_open_path(attribs).size(),
                   start_closed_path(attribs));
 
     value.replace(value.size() - end_open_path(attribs).size(),
-                  end_open_path(attribs).size(), end_closed_path(attribs));
+                  end_open_path(attribs).size(),
+                  end_closed_path(attribs));
   }
 
   return break_lines(value, path_break());

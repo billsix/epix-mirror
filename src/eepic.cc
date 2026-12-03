@@ -69,7 +69,8 @@ std::unique_ptr<format> eepic::clone() const {
 
 // Filled region with specified Cartesian edges, offset, and color
 std::string eepic::print_fill(const std::list<edge2d>& edges,
-                              const pair& offset, const Color& fc,
+                              const pair& offset,
+                              const Color& fc,
                               const pen_data& line,
                               const std::string& len) const {
   std::stringstream obuf;
@@ -97,8 +98,12 @@ std::string eepic::print_fill(const std::list<edge2d>& edges,
     // data() returns the scan lines by value: it is called once per pass.
     hatch_data bd1(hatch_angle, hatch_width.magnitude(), edges);
     for (const edge2d& scan_line : bd1.data())
-      obuf << format::print_line(scan_line, offset, fill_pen, style,
-                                 std::string(""), len);
+      obuf << format::print_line(scan_line,
+                                 offset,
+                                 fill_pen,
+                                 style,
+                                 std::string(""),
+                                 len);
 
     // re-draw hatch lines at right angles...
     hatch_data bd2(hatch_angle + 90, hatch_width.magnitude(), edges);
@@ -114,8 +119,10 @@ std::string eepic::print_fill(const std::list<edge2d>& edges,
 
 // may assume line is visible
 std::string eepic::print_line(const std::list<edge2d>& edges,
-                              const pair& offset, const pen_data& line,
-                              const pen_data& base, const path_state& style,
+                              const pair& offset,
+                              const pen_data& line,
+                              const pen_data& base,
+                              const path_state& style,
                               const std::string& len) const {
   std::string value;
 
@@ -127,14 +134,19 @@ std::string eepic::print_line(const std::list<edge2d>& edges,
 }
 
 std::string eepic::print_color(const std::string& model,
-                               const std::string& name, double d1, double d2,
+                               const std::string& name,
+                               double d1,
+                               double d2,
                                double d3) const {
   return format::xdefinecolor(model, name, d1, d2, d3);
 }
 
 std::string eepic::print_color(const std::string& model,
-                               const std::string& name, double d1, double d2,
-                               double d3, double d4) const {
+                               const std::string& name,
+                               double d1,
+                               double d2,
+                               double d3,
+                               double d4) const {
   return format::xdefinecolor(model, name, d1, d2, d3, d4);
 }
 
@@ -243,7 +255,9 @@ std::string eepic::put_box(const pair& loc, const std::string& msg) const {
   return obuf.str();
 }
 
-std::string eepic::print_circle_marker(const pair& here, double diam, bool fill,
+std::string eepic::print_circle_marker(const pair& here,
+                                       double diam,
+                                       bool fill,
                                        const Color& color,
                                        const std::string& len) const {
   std::stringstream obuf;

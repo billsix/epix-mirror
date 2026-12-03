@@ -172,8 +172,11 @@ path_data& path_data::clip_to(const Sphere& S, const P& viewpt, bool back) {
   return *this;
 }
 
-void path_data::photo(screen& scr, const Camera& mycam, const Color& fill,
-                      const pen_data& line, const pen_data& base) const {
+void path_data::photo(screen& scr,
+                      const Camera& mycam,
+                      const Color& fill,
+                      const pen_data& line,
+                      const pen_data& base) const {
   path_data tmp_data(*this);
 
   tmp_data.clip();  // clip_box
@@ -214,7 +217,8 @@ void path_data::photo(screen& scr, const Camera& mycam, const Color& fill,
       if (++count == 250 || p == edges.end())  // Magic number
       {
         scr.m_screen->add_tile(pen_line(line.seen_through(mycam),
-                                        base.seen_through(mycam), path_buf));
+                                        base.seen_through(mycam),
+                                        path_buf));
         path_buf.clear();
         count = 0;
       }
@@ -237,8 +241,11 @@ std::vector<P> path_data::data() const {
 }
 
 void path_data::draw() const {
-  photo(*active_screen(), cam(), the_paint_style().fill_color(),
-        the_paint_style().line_pen(), the_paint_style().base_pen());
+  photo(*active_screen(),
+        cam(),
+        the_paint_style().fill_color(),
+        the_paint_style().line_pen(),
+        the_paint_style().base_pen());
 }
 
 void path_data::draw(const Color& col, const pen_data& pen) const {

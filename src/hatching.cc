@@ -119,7 +119,8 @@ void scan_line::draw(std::vector<edge2d>& value) const {
 }  // end of scan_line::draw
 
 // private function; assumes horiz is unit
-void hatch_data::hatch_init(const pair& horiz, double sep,
+void hatch_data::hatch_init(const pair& horiz,
+                            double sep,
                             std::list<edge2d> polygon) {
   const pair vert(J(horiz));
 
@@ -183,7 +184,9 @@ void hatch_data::hatch_init(const pair& horiz, double sep,
 }  // end of hatch_init
 
 // user-visible constructors
-hatch_data::hatch_data(double dir_x, double dir_y, double sep,
+hatch_data::hatch_data(double dir_x,
+                       double dir_y,
+                       double sep,
                        const std::list<edge2d>& polygon) {
   pair dir(dir_x, dir_y);
   dir *= 1.0 / norm(dir);
@@ -191,7 +194,8 @@ hatch_data::hatch_data(double dir_x, double dir_y, double sep,
   hatch_init(dir, sep, polygon);
 }
 
-hatch_data::hatch_data(double th, double sep,
+hatch_data::hatch_data(double th,
+                       double sep,
                        const std::list<edge2d>& polygon) {
   const double theta(th * PI_180);  // th in radians
 

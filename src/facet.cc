@@ -47,8 +47,13 @@
 
 namespace ePiX {
 
-facet::facet(P f(double, double), double u0, double v0, double du, double dv,
-             const unsigned int N1, const unsigned int N2)
+facet::facet(P f(double, double),
+             double u0,
+             double v0,
+             double du,
+             double dv,
+             const unsigned int N1,
+             const unsigned int N2)
     : m_tint(the_paint_style().fill_color()),
       m_line(the_paint_style().line_pen()),
       m_fill(the_paint_style().fill_flag()),
@@ -82,8 +87,14 @@ facet::facet(P f(double, double), double u0, double v0, double du, double dv,
 }
 
 // facet constructor for f(double, double, double)
-facet::facet(P f(double, double, double), double u0, double v0, double w0,
-             double du, double dv, double dw, const unsigned int N1,
+facet::facet(P f(double, double, double),
+             double u0,
+             double v0,
+             double w0,
+             double du,
+             double dv,
+             double dw,
+             const unsigned int N1,
              const unsigned int N2)
     : m_tint(the_paint_style().fill_color()),
       m_line(the_paint_style().line_pen()),
@@ -174,8 +185,14 @@ facet::facet(P f(double, double, double), double u0, double v0, double w0,
 }  // end of facet(f(double, double, double), ...)
 
 // for surface of rotation
-facet::facet(double f(double), double g(double), double u0, double v0,
-             double du, double dv, const unsigned int N1, const unsigned int N2,
+facet::facet(double f(double),
+             double g(double),
+             double u0,
+             double v0,
+             double du,
+             double dv,
+             const unsigned int N1,
+             const unsigned int N2,
              const frame& coords)
     : m_tint(the_paint_style().fill_color()),
       m_line(the_paint_style().line_pen()),
@@ -227,8 +244,14 @@ facet::facet(double f(double), double g(double), double u0, double v0,
 }
 
 //// Color-dependent constructors
-facet::facet(P f(double, double), double u0, double v0, double du, double dv,
-             const unsigned int N1, const unsigned int N2, const Color& tint)
+facet::facet(P f(double, double),
+             double u0,
+             double v0,
+             double du,
+             double dv,
+             const unsigned int N1,
+             const unsigned int N2,
+             const Color& tint)
     : m_tint(tint),
       m_line(the_paint_style().line_pen()),
       m_fill(the_paint_style().fill_flag()),
@@ -262,9 +285,16 @@ facet::facet(P f(double, double), double u0, double v0, double du, double dv,
 }
 
 // facet constructor for f(double, double, double)
-facet::facet(P f(double, double, double), double u0, double v0, double w0,
-             double du, double dv, double dw, const unsigned int N1,
-             const unsigned int N2, const Color& tint)
+facet::facet(P f(double, double, double),
+             double u0,
+             double v0,
+             double w0,
+             double du,
+             double dv,
+             double dw,
+             const unsigned int N1,
+             const unsigned int N2,
+             const Color& tint)
     : m_tint(tint),
       m_line(the_paint_style().line_pen()),
       m_fill(the_paint_style().fill_flag()),
@@ -354,9 +384,16 @@ facet::facet(P f(double, double, double), double u0, double v0, double w0,
 }  // end of facet(f(double, double, double), ...)
 
 // for surface of rotation
-facet::facet(double f(double), double g(double), double u0, double v0,
-             double du, double dv, const unsigned int N1, const unsigned int N2,
-             const Color& tint, const frame& coords)
+facet::facet(double f(double),
+             double g(double),
+             double u0,
+             double v0,
+             double du,
+             double dv,
+             const unsigned int N1,
+             const unsigned int N2,
+             const Color& tint,
+             const frame& coords)
     : m_tint(tint),
       m_line(the_paint_style().line_pen()),
       m_fill(the_paint_style().fill_flag()),

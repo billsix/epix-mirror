@@ -75,8 +75,13 @@ scenery::scenery(P F(double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n2(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j)
-        m_data.emplace_back(F, R.corner1_x2() + i * R.step2(),
-                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2);
+        m_data.emplace_back(F,
+                            R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(),
+                            du,
+                            dv,
+                            N1,
+                            N2);
   }
 
   // if dx2() == 0, use (u,v) = (x,z)
@@ -89,8 +94,13 @@ scenery::scenery(P F(double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j)
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
-                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2);
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x3() + j * R.step3(),
+                            du,
+                            dv,
+                            N1,
+                            N2);
   }
 
   else if (fabs(R.corner2_x3() - R.corner1_x3()) <= EPIX_EPSILON) {
@@ -102,8 +112,13 @@ scenery::scenery(P F(double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n2(); ++j)
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
-                            R.corner1_x2() + j * R.step2(), du, dv, N1, N2);
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(),
+                            du,
+                            dv,
+                            N1,
+                            N2);
   }
 
   else {
@@ -132,8 +147,15 @@ scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n2(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j)
-        m_data.emplace_back(F, R.corner1_x1(), R.corner1_x2() + i * R.step2(),
-                            R.corner1_x3() + j * R.step3(), 0, du, dv, N1, N2);
+        m_data.emplace_back(F,
+                            R.corner1_x1(),
+                            R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(),
+                            0,
+                            du,
+                            dv,
+                            N1,
+                            N2);
   }
 
   // if dx2() == 0, use (u,v) = (x,z)
@@ -146,8 +168,15 @@ scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j)
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(), R.corner1_x2(),
-                            R.corner1_x3() + j * R.step3(), du, 0, dv, N1, N2);
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2(),
+                            R.corner1_x3() + j * R.step3(),
+                            du,
+                            0,
+                            dv,
+                            N1,
+                            N2);
   }
 
   else if (fabs(R.corner2_x3() - R.corner1_x3()) <= EPIX_EPSILON) {
@@ -159,9 +188,15 @@ scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
 
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n2(); ++j)
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
-                            R.corner1_x2() + j * R.step2(), R.corner1_x3(), du,
-                            dv, 0, N1, N2);
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(),
+                            R.corner1_x3(),
+                            du,
+                            dv,
+                            0,
+                            N1,
+                            N2);
   }
 
   else {
@@ -175,7 +210,8 @@ scenery::scenery(P F(double, double, double), const domain& R) : m_cull(0) {
 
 //// Color-dependent constructors ////
 // position-valued color
-scenery::scenery(P F(double, double), const domain& R,
+scenery::scenery(P F(double, double),
+                 const domain& R,
                  P color(double, double, double))
     : m_cull(0) {
   // construct sorted list of facets
@@ -201,8 +237,13 @@ scenery::scenery(P F(double, double), const domain& R,
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.emplace_back(F, R.corner1_x2() + i * R.step2(),
-                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(),
+                            du,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -223,8 +264,13 @@ scenery::scenery(P F(double, double), const domain& R,
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
-                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x3() + j * R.step3(),
+                            du,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -244,8 +290,13 @@ scenery::scenery(P F(double, double), const domain& R,
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
-                            R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(),
+                            du,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -259,7 +310,8 @@ scenery::scenery(P F(double, double), const domain& R,
   m_data.sort(by_distance());
 }  // end of scenery(P F(double, double), const domain& R)
 
-scenery::scenery(P F(double, double, double), const domain& R,
+scenery::scenery(P F(double, double, double),
+                 const domain& R,
                  P color(double, double, double))
     : m_cull(0) {
   if (R.dim() != 2) {
@@ -279,13 +331,21 @@ scenery::scenery(P F(double, double, double), const domain& R,
     for (int i = 0; i < R.coarse_n2(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j) {
         // use mesh center to approximate facet's location
-        P posn(F(R.corner1_x1(), R.corner1_x2() + (i + 0.5) * R.step2(),
+        P posn(F(R.corner1_x1(),
+                 R.corner1_x2() + (i + 0.5) * R.step2(),
                  R.corner1_x3() + (j + 0.5) * R.step3()));
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.emplace_back(F, R.corner1_x1(), R.corner1_x2() + i * R.step2(),
-                            R.corner1_x3() + j * R.step3(), 0, du, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x1(),
+                            R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(),
+                            0,
+                            du,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -300,13 +360,21 @@ scenery::scenery(P F(double, double, double), const domain& R,
 
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n3(); ++j) {
-        P posn(F(R.corner1_x1() + (i + 0.5) * R.step1(), R.corner1_x2(),
+        P posn(F(R.corner1_x1() + (i + 0.5) * R.step1(),
+                 R.corner1_x2(),
                  R.corner1_x3() + (j + 0.5) * R.step3()));
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(), R.corner1_x2(),
-                            R.corner1_x3() + j * R.step3(), du, 0, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2(),
+                            R.corner1_x3() + j * R.step3(),
+                            du,
+                            0,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -321,13 +389,21 @@ scenery::scenery(P F(double, double, double), const domain& R,
     for (int i = 0; i < R.coarse_n1(); ++i)
       for (int j = 0; j < R.coarse_n2(); ++j) {
         P posn(F(R.corner1_x1() + (i + 0.5) * R.step1(),
-                 R.corner1_x2() + (j + 0.5) * R.step2(), R.corner1_x3()));
+                 R.corner1_x2() + (j + 0.5) * R.step2(),
+                 R.corner1_x3()));
 
         P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
-                            R.corner1_x2() + j * R.step2(), R.corner1_x3(), du,
-                            dv, 0, N1, N2, RGB(col.x1(), col.x2(), col.x3()));
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(),
+                            R.corner1_x3(),
+                            du,
+                            dv,
+                            0,
+                            N1,
+                            N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -363,8 +439,13 @@ scenery::scenery(P F(double, double), const domain& R, P color(double, double))
         P col(color(R.corner1_x2() + (i + 0.5) * R.step2(),
                     R.corner1_x3() + (j + 0.5) * R.step3()));
 
-        m_data.emplace_back(F, R.corner1_x2() + i * R.step2(),
-                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(),
+                            du,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -383,8 +464,13 @@ scenery::scenery(P F(double, double), const domain& R, P color(double, double))
         P col(color(R.corner1_x1() + (i + 0.5) * R.step1(),
                     R.corner1_x3() + (j + 0.5) * R.step3()));
 
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
-                            R.corner1_x3() + j * R.step3(), du, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x3() + j * R.step3(),
+                            du,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -402,8 +488,13 @@ scenery::scenery(P F(double, double), const domain& R, P color(double, double))
         P col(color(R.corner1_x1() + (i + 0.5) * R.step1(),
                     R.corner1_x2() + (j + 0.5) * R.step2()));
 
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
-                            R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(),
+                            du,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -417,7 +508,8 @@ scenery::scenery(P F(double, double), const domain& R, P color(double, double))
   m_data.sort(by_distance());
 }  // end of scenery(P F(double, double), const domain& R)
 
-scenery::scenery(P F(double, double, double), const domain& R,
+scenery::scenery(P F(double, double, double),
+                 const domain& R,
                  P color(double, double))
     : m_cull(0) {
   if (R.dim() != 2) {
@@ -440,8 +532,15 @@ scenery::scenery(P F(double, double, double), const domain& R,
         P col(color(R.corner1_x2() + (i + 0.5) * R.step2(),
                     R.corner1_x3() + (j + 0.5) * R.step3()));
 
-        m_data.emplace_back(F, R.corner1_x1(), R.corner1_x2() + i * R.step2(),
-                            R.corner1_x3() + j * R.step3(), 0, du, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x1(),
+                            R.corner1_x2() + i * R.step2(),
+                            R.corner1_x3() + j * R.step3(),
+                            0,
+                            du,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -459,8 +558,15 @@ scenery::scenery(P F(double, double, double), const domain& R,
         P col(color(R.corner1_x1() + (i + 0.5) * R.step1(),
                     R.corner1_x3() + (j + 0.5) * R.step3()));
 
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(), R.corner1_x2(),
-                            R.corner1_x3() + j * R.step3(), du, 0, dv, N1, N2,
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2(),
+                            R.corner1_x3() + j * R.step3(),
+                            du,
+                            0,
+                            dv,
+                            N1,
+                            N2,
                             RGB(col.x1(), col.x2(), col.x3()));
       }
   }
@@ -477,9 +583,16 @@ scenery::scenery(P F(double, double, double), const domain& R,
         P col(color(R.corner1_x1() + (i + 0.5) * R.step1(),
                     R.corner1_x2() + (j + 0.5) * R.step2()));
 
-        m_data.emplace_back(F, R.corner1_x1() + i * R.step1(),
-                            R.corner1_x2() + j * R.step2(), R.corner1_x3(), du,
-                            dv, 0, N1, N2, RGB(col.x1(), col.x2(), col.x3()));
+        m_data.emplace_back(F,
+                            R.corner1_x1() + i * R.step1(),
+                            R.corner1_x2() + j * R.step2(),
+                            R.corner1_x3(),
+                            du,
+                            dv,
+                            0,
+                            N1,
+                            N2,
+                            RGB(col.x1(), col.x2(), col.x3()));
       }
   }
 
@@ -532,7 +645,8 @@ scenery& scenery::add(P F(double, double, double), const domain_list& DL) {
 
 //// Color-dependent versions ////
 // position-dependent color
-scenery& scenery::add(P F(double, double), const domain& R,
+scenery& scenery::add(P F(double, double),
+                      const domain& R,
                       P color(double, double, double)) {
   scenery tmp(F, R, color);
   (*this).m_data.merge(tmp.m_data, by_distance());
@@ -540,7 +654,8 @@ scenery& scenery::add(P F(double, double), const domain& R,
   return *this;
 }
 
-scenery& scenery::add(P F(double, double, double), const domain& R,
+scenery& scenery::add(P F(double, double, double),
+                      const domain& R,
                       P color(double, double, double)) {
   scenery tmp(F, R, color);
   (*this).m_data.merge(tmp.m_data, by_distance());
@@ -548,7 +663,8 @@ scenery& scenery::add(P F(double, double, double), const domain& R,
   return *this;
 }
 
-scenery& scenery::add(P F(double, double), const domain_list& DL,
+scenery& scenery::add(P F(double, double),
+                      const domain_list& DL,
                       P color(double, double, double)) {
   for (const auto& p : DL.m_list) {
     scenery tmp(F, p, color);
@@ -558,7 +674,8 @@ scenery& scenery::add(P F(double, double), const domain_list& DL,
   return *this;
 }
 
-scenery& scenery::add(P F(double, double, double), const domain_list& DL,
+scenery& scenery::add(P F(double, double, double),
+                      const domain_list& DL,
                       P color(double, double, double)) {
   for (const auto& p : DL.m_list) {
     scenery tmp(F, p, color);
@@ -569,7 +686,8 @@ scenery& scenery::add(P F(double, double, double), const domain_list& DL,
 }
 
 // domain-dependent color
-scenery& scenery::add(P F(double, double), const domain& R,
+scenery& scenery::add(P F(double, double),
+                      const domain& R,
                       P color(double, double)) {
   scenery tmp(F, R, color);
   (*this).m_data.merge(tmp.m_data, by_distance());
@@ -577,7 +695,8 @@ scenery& scenery::add(P F(double, double), const domain& R,
   return *this;
 }
 
-scenery& scenery::add(P F(double, double, double), const domain& R,
+scenery& scenery::add(P F(double, double, double),
+                      const domain& R,
                       P color(double, double)) {
   scenery tmp(F, R, color);
   (*this).m_data.merge(tmp.m_data, by_distance());
@@ -585,7 +704,8 @@ scenery& scenery::add(P F(double, double, double), const domain& R,
   return *this;
 }
 
-scenery& scenery::add(P F(double, double), const domain_list& DL,
+scenery& scenery::add(P F(double, double),
+                      const domain_list& DL,
                       P color(double, double)) {
   for (const auto& p : DL.m_list) {
     scenery tmp(F, p, color);
@@ -595,7 +715,8 @@ scenery& scenery::add(P F(double, double), const domain_list& DL,
   return *this;
 }
 
-scenery& scenery::add(P F(double, double, double), const domain_list& DL,
+scenery& scenery::add(P F(double, double, double),
+                      const domain_list& DL,
                       P color(double, double)) {
   for (const auto& p : DL.m_list) {
     scenery tmp(F, p, color);
@@ -641,24 +762,44 @@ void surface(P F(double, double, double), const domain_list& R, int cull) {
   tmp.draw(cull);
 }
 
-void surface_rev(double f(double), double g(double), double min_x, double max_x,
-                 int i_max, int j_max, int cull) {
-  surface_rev(f, g,
-              domain(P(min_x, 0), P(max_x, full_turn()), mesh(i_max, j_max),
+void surface_rev(double f(double),
+                 double g(double),
+                 double min_x,
+                 double max_x,
+                 int i_max,
+                 int j_max,
+                 int cull) {
+  surface_rev(f,
+              g,
+              domain(P(min_x, 0),
+                     P(max_x, full_turn()),
+                     mesh(i_max, j_max),
                      mesh(i_max, j_max)),
-              frame(), cull);
+              frame(),
+              cull);
 }
 
-void surface_rev(double f(double), double min_x, double max_x, int i_max,
-                 int j_max, int cull) {
-  surface_rev(id, f,
-              domain(P(min_x, 0), P(max_x, full_turn()), mesh(i_max, j_max),
+void surface_rev(double f(double),
+                 double min_x,
+                 double max_x,
+                 int i_max,
+                 int j_max,
+                 int cull) {
+  surface_rev(id,
+              f,
+              domain(P(min_x, 0),
+                     P(max_x, full_turn()),
+                     mesh(i_max, j_max),
                      mesh(i_max, j_max)),
-              frame(), cull);
+              frame(),
+              cull);
 }
 
-void surface_rev(double f(double), double g(double), const domain& R,
-                 const frame& coords, int cull) {
+void surface_rev(double f(double),
+                 double g(double),
+                 const domain& R,
+                 const frame& coords,
+                 int cull) {
   if (R.dx3() > 0)
     epix_warning("surface_rev() ignores domain's third coordinate");
 
@@ -671,8 +812,15 @@ void surface_rev(double f(double), double g(double), const domain& R,
 
   for (int i = 0; i < R.coarse_n1(); ++i)
     for (int j = 0; j < R.coarse_n2(); ++j)
-      mesh.emplace_back(f, g, R.corner1_x1() + i * R.step1(),
-                        R.corner1_x2() + j * R.step2(), du, dv, N1, N2, coords);
+      mesh.emplace_back(f,
+                        g,
+                        R.corner1_x1() + i * R.step1(),
+                        R.corner1_x2() + j * R.step2(),
+                        du,
+                        dv,
+                        N1,
+                        N2,
+                        coords);
 
   mesh.sort(by_distance());
 
@@ -681,21 +829,27 @@ void surface_rev(double f(double), double g(double), const domain& R,
 
 //// Color-dependent versions ////
 // location-dependent color
-void surface(P F(double, double), const domain& R,
-             P color(double, double, double), int cull) {
+void surface(P F(double, double),
+             const domain& R,
+             P color(double, double, double),
+             int cull) {
   scenery surf(F, R, color);
   surf.draw(cull);
 }
 
 // for slices of maps R^3 -> R^3
-void surface(P F(double, double, double), const domain& R,
-             P color(double, double, double), int cull) {
+void surface(P F(double, double, double),
+             const domain& R,
+             P color(double, double, double),
+             int cull) {
   scenery surf(F, R, color);
   surf.draw(cull);
 }
 
-void surface(P F(double, double, double), const domain_list& R,
-             P color(double, double, double), int cull) {
+void surface(P F(double, double, double),
+             const domain_list& R,
+             P color(double, double, double),
+             int cull) {
   scenery tmp;
 
   for (const auto& p : R.m_list) tmp.add(F, p, color);
@@ -703,25 +857,48 @@ void surface(P F(double, double, double), const domain_list& R,
   tmp.draw(cull);
 }
 
-void surface_rev(double f(double), double g(double), double min_x, double max_x,
-                 int i_max, int j_max, P color(double, double, double),
+void surface_rev(double f(double),
+                 double g(double),
+                 double min_x,
+                 double max_x,
+                 int i_max,
+                 int j_max,
+                 P color(double, double, double),
                  int cull) {
-  surface_rev(f, g,
-              domain(P(min_x, 0), P(max_x, full_turn()), mesh(i_max, j_max),
+  surface_rev(f,
+              g,
+              domain(P(min_x, 0),
+                     P(max_x, full_turn()),
+                     mesh(i_max, j_max),
                      mesh(i_max, j_max)),
-              color, frame(), cull);
+              color,
+              frame(),
+              cull);
 }
 
-void surface_rev(double f(double), double min_x, double max_x, int i_max,
-                 int j_max, P color(double, double, double), int cull) {
-  surface_rev(id, f,
-              domain(P(min_x, 0), P(max_x, full_turn()), mesh(i_max, j_max),
+void surface_rev(double f(double),
+                 double min_x,
+                 double max_x,
+                 int i_max,
+                 int j_max,
+                 P color(double, double, double),
+                 int cull) {
+  surface_rev(id,
+              f,
+              domain(P(min_x, 0),
+                     P(max_x, full_turn()),
+                     mesh(i_max, j_max),
                      mesh(i_max, j_max)),
-              color, frame(), cull);
+              color,
+              frame(),
+              cull);
 }
 
-void surface_rev(double f(double), double g(double), const domain& R,
-                 P color(double, double, double), const frame& coords,
+void surface_rev(double f(double),
+                 double g(double),
+                 const domain& R,
+                 P color(double, double, double),
+                 const frame& coords,
                  int cull) {
   if (R.dx3() > 0)
     epix_warning("surface_rev() ignores domain's third coordinate");
@@ -747,9 +924,16 @@ void surface_rev(double f(double), double g(double), const domain& R,
 
       P col(color(posn.x1(), posn.x2(), posn.x3()));
 
-      mesh.emplace_back(f, g, R.corner1_x1() + i * R.step1(),
-                        R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
-                        RGB(col.x1(), col.x2(), col.x3()), coords);
+      mesh.emplace_back(f,
+                        g,
+                        R.corner1_x1() + i * R.step1(),
+                        R.corner1_x2() + j * R.step2(),
+                        du,
+                        dv,
+                        N1,
+                        N2,
+                        RGB(col.x1(), col.x2(), col.x3()),
+                        coords);
     }
 
   mesh.sort(by_distance());
@@ -758,20 +942,26 @@ void surface_rev(double f(double), double g(double), const domain& R,
 }
 
 // domain-dependent color
-void surface(P F(double, double), const domain& R, P color(double, double),
+void surface(P F(double, double),
+             const domain& R,
+             P color(double, double),
              int cull) {
   scenery surf(F, R, color);
   surf.draw(cull);
 }
 
 // for slices of maps R^3 -> R^3
-void surface(P F(double, double, double), const domain& R,
-             P color(double, double), int cull) {
+void surface(P F(double, double, double),
+             const domain& R,
+             P color(double, double),
+             int cull) {
   scenery surf(F, R, color);
   surf.draw(cull);
 }
 
-void surface(P F(double, double), const domain_list& R, P color(double, double),
+void surface(P F(double, double),
+             const domain_list& R,
+             P color(double, double),
              int cull) {
   scenery tmp;
 
@@ -780,8 +970,10 @@ void surface(P F(double, double), const domain_list& R, P color(double, double),
   tmp.draw(cull);
 }
 
-void surface(P F(double, double), const domain_list& R,
-             P color(double, double, double), int cull) {
+void surface(P F(double, double),
+             const domain_list& R,
+             P color(double, double, double),
+             int cull) {
   scenery tmp;
 
   for (const auto& p : R.m_list) tmp.add(F, p, color);
@@ -789,24 +981,49 @@ void surface(P F(double, double), const domain_list& R,
   tmp.draw(cull);
 }
 
-void surface_rev(double f(double), double g(double), double min_x, double max_x,
-                 int i_max, int j_max, P color(double, double), int cull) {
-  surface_rev(f, g,
-              domain(P(min_x, 0), P(max_x, full_turn()), mesh(i_max, j_max),
+void surface_rev(double f(double),
+                 double g(double),
+                 double min_x,
+                 double max_x,
+                 int i_max,
+                 int j_max,
+                 P color(double, double),
+                 int cull) {
+  surface_rev(f,
+              g,
+              domain(P(min_x, 0),
+                     P(max_x, full_turn()),
+                     mesh(i_max, j_max),
                      mesh(i_max, j_max)),
-              color, frame(), cull);
+              color,
+              frame(),
+              cull);
 }
 
-void surface_rev(double f(double), double min_x, double max_x, int i_max,
-                 int j_max, P color(double, double), int cull) {
-  surface_rev(id, f,
-              domain(P(min_x, 0), P(max_x, full_turn()), mesh(i_max, j_max),
+void surface_rev(double f(double),
+                 double min_x,
+                 double max_x,
+                 int i_max,
+                 int j_max,
+                 P color(double, double),
+                 int cull) {
+  surface_rev(id,
+              f,
+              domain(P(min_x, 0),
+                     P(max_x, full_turn()),
+                     mesh(i_max, j_max),
                      mesh(i_max, j_max)),
-              color, frame(), cull);
+              color,
+              frame(),
+              cull);
 }
 
-void surface_rev(double f(double), double g(double), const domain& R,
-                 P color(double, double), const frame& coords, int cull) {
+void surface_rev(double f(double),
+                 double g(double),
+                 const domain& R,
+                 P color(double, double),
+                 const frame& coords,
+                 int cull) {
   if (R.dx3() > 0)
     epix_warning("surface_rev() ignores domain's third coordinate");
 
@@ -831,9 +1048,16 @@ void surface_rev(double f(double), double g(double), const domain& R,
 
       P col(color(u0 + (i + 0.5) * DU, v0 + (j + 0.5) * DV));
 
-      mesh.emplace_back(f, g, R.corner1_x1() + i * R.step1(),
-                        R.corner1_x2() + j * R.step2(), du, dv, N1, N2,
-                        RGB(col.x1(), col.x2(), col.x3()), coords);
+      mesh.emplace_back(f,
+                        g,
+                        R.corner1_x1() + i * R.step1(),
+                        R.corner1_x2() + j * R.step2(),
+                        du,
+                        dv,
+                        N1,
+                        N2,
+                        RGB(col.x1(), col.x2(), col.x3()),
+                        coords);
     }
 
   mesh.sort(by_distance());

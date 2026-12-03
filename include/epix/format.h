@@ -76,53 +76,69 @@ class format {
   virtual std::unique_ptr<format> clone() const = 0;
 
   // LaTeX symbol with specified location, offset and alignment
-  std::string print_mark(const pair& location, const pair& offset,
-                         const epix_mark_type mark, const marker_sizes& sizes,
+  std::string print_mark(const pair& location,
+                         const pair& offset,
+                         const epix_mark_type mark,
+                         const marker_sizes& sizes,
                          const label_state& style,
                          const std::string& len) const;
 
   // Label text with specified location, offset, and alignment
-  std::string print_text(const pair& location, const pair& offset,
-                         const std::string& text, const label_state& style,
+  std::string print_text(const pair& location,
+                         const pair& offset,
+                         const std::string& text,
+                         const label_state& style,
                          const std::string& len) const;
 
   // Filled region with specified Cartesian edges, offset, and color
   virtual std::string print_fill(const std::list<edge2d>& edges,
-                                 const pair& offset, const Color& fill,
+                                 const pair& offset,
+                                 const Color& fill,
                                  const pen_data& line,
                                  const std::string& len) const = 0;
 
   // Unfilled region, specified Cartesian edges. Should generally be
   // trivially implemented using one-pen function (supplied).
   virtual std::string print_line(const std::list<edge2d>& edges,
-                                 const pair& offset, const pen_data& line_pen,
+                                 const pair& offset,
+                                 const pen_data& line_pen,
                                  const pen_data& base_pen,
                                  const path_state& style,
                                  const std::string& len) const = 0;
 
   // implemented using previous function
-  std::string print_line(const edge2d&, const pair&, const pen_data&,
-                         const pen_data&, const path_state&,
+  std::string print_line(const edge2d&,
+                         const pair&,
+                         const pen_data&,
+                         const pen_data&,
+                         const path_state&,
                          const std::string&) const;
 
   // File comment and information block
-  std::string file_comments(const std::string& units, const length& hoff,
-                            const length& voff, double Xmin, double Xmax,
-                            double Ymin, double Ymax, double Hsize,
+  std::string file_comments(const std::string& units,
+                            const length& hoff,
+                            const length& voff,
+                            double Xmin,
+                            double Xmax,
+                            double Ymin,
+                            double Ymax,
+                            double Hsize,
                             double Vsize) const;
 
   // Picture start and finish:
   // Size and offset in page units,
   // palette (set of colors contained in the screen),
   // unitlength
-  virtual std::string pic_header(const pair& sizes, const pair& offsets,
+  virtual std::string pic_header(const pair& sizes,
+                                 const pair& offsets,
                                  const std::set<Color>& palette,
                                  const std::string& len) const;
 
   virtual std::string pic_footer() const;
 
   // Print color declaration strings: model, name, densities
-  std::string print_color(const std::string&, const std::string&,
+  std::string print_color(const std::string&,
+                          const std::string&,
                           const std::vector<double>&) const;
 
   // One-line comment
@@ -169,22 +185,38 @@ class format {
   virtual std::string put_box(const pair&, const std::string&) const = 0;
 
   // too idiosyncratic to handle format-independently
-  virtual std::string print_circle_marker(const pair& here, double diam,
-                                          bool fill, const Color& color,
+  virtual std::string print_circle_marker(const pair& here,
+                                          double diam,
+                                          bool fill,
+                                          const Color& color,
                                           const std::string& len) const = 0;
 
   // xcolor definition strings
-  std::string xdefinecolor(const std::string&, const std::string&, double,
-                           double, double) const;
+  std::string xdefinecolor(const std::string&,
+                           const std::string&,
+                           double,
+                           double,
+                           double) const;
 
-  std::string xdefinecolor(const std::string&, const std::string&, double,
-                           double, double, double) const;
+  std::string xdefinecolor(const std::string&,
+                           const std::string&,
+                           double,
+                           double,
+                           double,
+                           double) const;
 
-  virtual std::string print_color(const std::string&, const std::string&,
-                                  double, double, double) const = 0;
+  virtual std::string print_color(const std::string&,
+                                  const std::string&,
+                                  double,
+                                  double,
+                                  double) const = 0;
 
-  virtual std::string print_color(const std::string&, const std::string&,
-                                  double, double, double, double) const = 0;
+  virtual std::string print_color(const std::string&,
+                                  const std::string&,
+                                  double,
+                                  double,
+                                  double,
+                                  double) const = 0;
 
   // Define all colors in the picture
   virtual std::string print_palette(const std::set<Color>& palette) const;
@@ -195,26 +227,34 @@ class format {
   virtual std::string print(const Color&) const;   // Default: color name
 
   // one-pen version
-  std::string print_line(const std::list<edge2d>& edges, const pair& offset,
-                         const pen_data& line, const path_state& style,
+  std::string print_line(const std::list<edge2d>& edges,
+                         const pair& offset,
+                         const pen_data& line,
+                         const path_state& style,
                          const std::string& attribs,
                          const std::string& len) const;
 
   // for single edge; wrap in list and pass to previous function
-  std::string print_line(const edge2d& e, const pair& offset,
-                         const pen_data& line, const path_state& style,
+  std::string print_line(const edge2d& e,
+                         const pair& offset,
+                         const pen_data& line,
+                         const path_state& style,
                          const std::string& attribs,
                          const std::string& len) const;
 
   // Print a non-solid edge, using the virtual interface
-  std::string print_edge(const edge2d& edge, const pair& offset,
-                         const std::vector<double> bkpts, double diam,
-                         const Color& col, const std::string& attribs,
+  std::string print_edge(const edge2d& edge,
+                         const pair& offset,
+                         const std::vector<double> bkpts,
+                         double diam,
+                         const Color& col,
+                         const std::string& attribs,
                          const std::string& len) const;
 
   // Print an edge list as offset path segments, or as a loop
   // if all edges are visible and path is closed.
-  std::string print_paths(const std::list<edge2d>& edges, const pair& offset,
+  std::string print_paths(const std::list<edge2d>& edges,
+                          const pair& offset,
                           const std::string& attribs,
                           const std::string& len) const;
 
@@ -227,11 +267,13 @@ class format {
    * and bordering capabilities (e.g. in PSTricks) are not used.
    */
   // label style, text, masking flag
-  std::string print_latex_label(const label_state&, const std::string&,
+  std::string print_latex_label(const label_state&,
+                                const std::string&,
                                 bool) const;
 
   // Print LaTeX command for marker symbol; 3rd (len) argument for scaling
-  std::string print_latex_marker(const epix_mark_type, const marker_sizes&,
+  std::string print_latex_marker(const epix_mark_type,
+                                 const marker_sizes&,
                                  const std::string&) const;
 
  private:

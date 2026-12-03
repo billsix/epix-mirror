@@ -60,7 +60,9 @@
 
 namespace ePiX {
 
-arrow_data::arrow_data(const std::vector<P>& pv, const P& base, const P& tip,
+arrow_data::arrow_data(const std::vector<P>& pv,
+                       const P& base,
+                       const P& tip,
                        double scale)
     : m_base(base),
       m_tip(tip),
@@ -79,7 +81,9 @@ arrow_data& arrow_data::clip_to(const halfspace& knife) {
   return *this;
 }
 
-void arrow_data::photo(screen& scr, const Camera& mycam, const pen_data& line,
+void arrow_data::photo(screen& scr,
+                       const Camera& mycam,
+                       const pen_data& line,
                        const pen_data& under) const {
   arrow_data tmp_data(*this);
   if (mycam.needs_clip()) tmp_data.clip_to(mycam.clip_plane());
@@ -107,14 +111,20 @@ void arrow_data::photo(screen& scr, const Camera& mycam, const pen_data& line,
 
     const double sin_th(norm(dir * to_cam) / (norm(dir) * norm(to_cam)));
 
-    scr.m_screen->add_tile(
-        pen_arrow(mycam(m_base), mycam(m_tip), line.seen_through(mycam),
-                  under.seen_through(mycam), m_scale, sin_th, m_head_seen));
+    scr.m_screen->add_tile(pen_arrow(mycam(m_base),
+                                     mycam(m_tip),
+                                     line.seen_through(mycam),
+                                     under.seen_through(mycam),
+                                     m_scale,
+                                     sin_th,
+                                     m_head_seen));
   }
 }
 
 void arrow_data::draw() const {
-  photo(*active_screen(), cam(), the_paint_style().line_pen(),
+  photo(*active_screen(),
+        cam(),
+        the_paint_style().line_pen(),
         the_paint_style().base_pen());
 }
 
