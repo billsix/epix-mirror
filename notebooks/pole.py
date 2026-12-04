@@ -60,7 +60,7 @@ with epix.figure(
     epix.fill(epix.white())
     epix.surface(F, R)  # bottom half
     epix.grid(
-        lower_left=domain_min, upper_right=domain_max, nx=mesh_density, ny=mesh_density
+        lower_left=domain_min, upper_right=domain_max, nx=mesh_density, ny=mesh_density,
     )
     epix.pen(epix.white(0.75), width="0.15pt")
     epix.plot(F, R)  # simulate transparency

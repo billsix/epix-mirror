@@ -105,7 +105,7 @@ class Figure:
         if self._png is None:
             try:
                 self._png, _ = _rasterize_eepic_text(
-                    self.eepic, self.dpi, self.background
+                    self.eepic, self.dpi, self.background,
                 )
             except RenderError as e:
                 self._png = b""
@@ -127,7 +127,7 @@ class Figure:
 
 
 def _render_via_elaps(
-    src_path: str, dpi: int, background: str | None = None
+    src_path: str, dpi: int, background: str | None = None,
 ) -> tuple[bytes, str | None]:
     """Rasterize a `.xp` or `.eepic` file in a scratch dir.
 
@@ -228,7 +228,7 @@ def _render_via_elaps(
 
 
 def _rasterize_eepic_text(
-    eepic: str, dpi: int, background: str | None = None
+    eepic: str, dpi: int, background: str | None = None,
 ) -> tuple[bytes, str | None]:
     """Write eepic text to a scratch file and rasterize it."""
     with tempfile.TemporaryDirectory() as d:
@@ -266,7 +266,7 @@ def render_xp(xp_path: str, dpi: int = 150, background: str | None = None) -> Fi
 
 
 def render_eepic(
-    eepic_path: str, dpi: int = 150, background: str | None = None
+    eepic_path: str, dpi: int = 150, background: str | None = None,
 ) -> Figure:
     """Wrap an existing ``.eepic`` file (e.g. from ``print_eepic``) as a Figure.
 

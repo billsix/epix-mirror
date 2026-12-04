@@ -27,7 +27,7 @@ N: int = 30  # maximum denominator plotted
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-2, y=0), upper_right=Point(x=2, y=1), size="4x1in"
+    lower_left=Point(x=-2, y=0), upper_right=Point(x=2, y=1), size="4x1in",
 ) as fig:
     Ax: epix.Axis = epix.Axis(
         Point(x=-2, y=0),
@@ -51,6 +51,6 @@ with epix.figure(
         "\\end{cases}$"
     )
     epix.label(
-        Point(x=0, y=0.75), offset=Point(x=2, y=0), text=buf, align=epix.LabelPos.r
+        Point(x=0, y=0.75), offset=Point(x=2, y=0), text=buf, align=epix.LabelPos.r,
     )
 fig

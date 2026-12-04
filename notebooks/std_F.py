@@ -95,7 +95,7 @@ class StdF:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=6, y=6), size="4x4in"
+    lower_left=Point(x=0, y=0), upper_right=Point(x=6, y=6), size="4x4in",
 ) as fig:
     epix.degrees()
 
@@ -123,7 +123,7 @@ with epix.figure(
     F3: StdF = StdF()
     # define af3 by images of e1, e2, origin
     af3: epix.Affine = epix.Affine(
-        epix.Pair(2 - math.sqrt(3), 6), epix.Pair(2, 3), epix.Pair(2, 5)
+        epix.Pair(2 - math.sqrt(3), 6), epix.Pair(2, 3), epix.Pair(2, 5),
     )
     F3.map_by(af3).backing(epix.black(0.4)).fill(epix.white()).draw()
 

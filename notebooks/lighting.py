@@ -73,7 +73,7 @@ class Chip:
         epix.quad(a=self.pt1, b=self.pt2, c=self.pt3, d=self.pt4)
 
     def appearance(
-        self, viewer: epix.Point, fog: Fog, spot: Spot, ambient: epix.Color
+        self, viewer: epix.Point, fog: Fog, spot: Spot, ambient: epix.Color,
     ) -> epix.Color:
         spot_dir = spot.loc - self.center
         spot_dist: float = spot_dir.norm()
@@ -114,7 +114,7 @@ def build() -> None:
         )
 
     epix.picture(
-        lower_left=Point(x=-10, y=-10), upper_right=Point(x=10, y=10), size="4x4in"
+        lower_left=Point(x=-10, y=-10), upper_right=Point(x=10, y=10), size="4x4in",
     )
 
     epix.begin()
@@ -146,7 +146,7 @@ def build() -> None:
 
     # spot light location -- traverses a longitude
     spot_at: epix.Point = epix.sph(
-        radius=10, theta=math.pi / 4, phi=2 * math.pi * epix.tix()
+        radius=10, theta=math.pi / 4, phi=2 * math.pi * epix.tix(),
     )
     spot: Spot = Spot(epix.blue(), spot_at)
 
@@ -185,7 +185,7 @@ def build() -> None:
         epix.LabelPos.t,
     )
     epix.masklabel(
-        Point(x=6, y=0, z=4), Point(x=0, y=0), r"Total curvature $\pi$", epix.LabelPos.t
+        Point(x=6, y=0, z=4), Point(x=0, y=0), r"Total curvature $\pi$", epix.LabelPos.t,
     )
 
     epix.pst_format()

@@ -28,7 +28,7 @@ def F(u: float, v: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=5, y=1), size="5 x 1in"
+    lower_left=Point(x=0, y=0), upper_right=Point(x=5, y=1), size="5 x 1in",
 ) as fig:
     coarse: epix.Domain = epix.Domain(
         lower_left=Point(x=0, y=0),
@@ -47,23 +47,23 @@ with epix.figure(
     epix.fill(epix.white())
     epix.nofill()  # fill color set -> flat shading
     screen_coarse_flat: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1)
+        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
     )
     epix.activate(screen_coarse_flat)
     epix.surface(F, coarse)
     screen_fine_flat: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1)
+        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
     )
     epix.activate(screen_fine_flat)
     epix.surface(F, fine)
     epix.fill()
     screen_coarse_smooth: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1)
+        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
     )
     epix.activate(screen_coarse_smooth)
     epix.surface(F, coarse)
     screen_fine_smooth: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1)
+        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
     )
     epix.activate(screen_fine_smooth)
     epix.surface(F, fine)

@@ -31,7 +31,7 @@ from epix import Point
 def frame() -> None:
     t = epix.tix()
     epix.picture(
-        lower_left=Point(x=-4, y=-4), upper_right=Point(x=4, y=4), size="5 x 5in"
+        lower_left=Point(x=-4, y=-4), upper_right=Point(x=4, y=4), size="5 x 5in",
     )
     epix.begin()
     epix.revolutions()
@@ -55,7 +55,7 @@ def frame() -> None:
     epix.camera.at(epix.sph(radius=10, theta=0.01 + t, phi=-0.05))
     epix.set_red(1.4)
     epix.plot(
-        lambda x, y, z: epix.Point(x=x, y=y, z=z), R
+        lambda x, y, z: epix.Point(x=x, y=y, z=z), R,
     )  # second, slightly-rotated copy
 
 

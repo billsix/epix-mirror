@@ -39,7 +39,7 @@ shade3: epix.Color = epix.black(0.6)
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=1, y=1), size="150x150pt"
+    lower_left=Point(x=0, y=0), upper_right=Point(x=1, y=1), size="150x150pt",
 ) as fig:
     L: epix.Legend = epix.Legend()
     L.backing(epix.neutral())
@@ -74,7 +74,7 @@ with epix.figure(
         align=epix.LabelPos.b,
     )
     epix.label(
-        Point(x=x, y=0), offset=Point(x=0, y=-5), text="$x$", align=epix.LabelPos.b
+        Point(x=x, y=0), offset=Point(x=0, y=-5), text="$x$", align=epix.LabelPos.b,
     )
     epix.label(
         Point(x=x + dx, y=0),

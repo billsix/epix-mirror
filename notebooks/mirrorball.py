@@ -68,7 +68,7 @@ def build() -> None:
             sphere_draw(C)
 
     epix.picture(
-        lower_left=Point(x=-2, y=-2), upper_right=Point(x=2, y=2), size="6x6in"
+        lower_left=Point(x=-2, y=-2), upper_right=Point(x=2, y=2), size="6x6in",
     )
     epix.begin()
     epix.set_crop()

@@ -34,7 +34,7 @@ def pair2P(arg: epix.Pair) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-1.5, y=0), upper_right=Point(x=1, y=1.25), size="200 x 100pt"
+    lower_left=Point(x=-1.5, y=0), upper_right=Point(x=1, y=1.25), size="200 x 100pt",
 ) as fig:
     power = epix.Pair(1, 0)
     for _ in range(N):
@@ -57,7 +57,7 @@ with epix.figure(
     epix.plain(epix.black(0.3))
     epix.arc(center=Point(x=0, y=0), radius=1, start=0, finish=theta)
     epix.ddot(
-        epix.cis(theta), offset=Point(x=0, y=-4), text="$$", align=epix.LabelPos.b
+        epix.cis(theta), offset=Point(x=0, y=-4), text="$$", align=epix.LabelPos.b,
     )
     epix.bold(epix.red())
     epix.triangle(a=Point(x=0, y=0), b=Point(x=1, y=0), c=pair2P(alpha))

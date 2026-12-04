@@ -95,7 +95,7 @@ class MeshQuad:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-3, y=-3), upper_right=Point(x=3, y=3), size="4x4in"
+    lower_left=Point(x=-3, y=-3), upper_right=Point(x=3, y=3), size="4x4in",
 ) as fig:
     epix.revolutions()
 

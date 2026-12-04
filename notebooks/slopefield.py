@@ -24,13 +24,13 @@ from epix import Point
 
 def F(s: float, t: float) -> epix.Point:
     return Point(x=0.1 * s, y=0.025 * t) + (1 / (0.01 + s * s + t * t)) * Point(
-        x=-t, y=s
+        x=-t, y=s,
     )
 
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-4, y=-3), upper_right=Point(x=2, y=2), size="3x2.5in"
+    lower_left=Point(x=-4, y=-3), upper_right=Point(x=2, y=2), size="3x2.5in",
 ) as fig:
     epix.set_blue(1.8)
     epix.dart_field(

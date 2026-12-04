@@ -26,14 +26,14 @@ GRAY: epix.Color = epix.black(0.5)
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=2 + gap, y=2 + gap), size="4x4in"
+    lower_left=Point(x=0, y=0), upper_right=Point(x=2 + gap, y=2 + gap), size="4x4in",
 ) as fig:
     epix.plain(GRAY)
     epix.axis_break(tail=Point(x=1, y=0), head=Point(x=1 + gap, y=0))
     epix.axis_break(tail=Point(x=0, y=1), head=Point(x=0, y=1 + gap))
 
     screen_origin: epix.Screen = epix.Screen(
-        lower_left=Point(x=0, y=0), upper_right=Point(x=4, y=4)
+        lower_left=Point(x=0, y=0), upper_right=Point(x=4, y=4),
     )
     with epix.activated(screen_origin):
         epix.set_crop()
@@ -45,7 +45,7 @@ with epix.figure(
         epix.inset(lower_left=Point(x=0, y=0), upper_right=Point(x=1, y=1))
 
     screen_large_x: epix.Screen = epix.Screen(
-        lower_left=Point(x=10, y=0), upper_right=Point(x=14, y=4)
+        lower_left=Point(x=10, y=0), upper_right=Point(x=14, y=4),
     )
     with epix.activated(screen_large_x):
         epix.set_crop()
@@ -57,7 +57,7 @@ with epix.figure(
         epix.inset(lower_left=Point(x=1 + gap, y=0), upper_right=Point(x=2 + gap, y=1))
 
     screen_large_y: epix.Screen = epix.Screen(
-        lower_left=Point(x=0, y=10), upper_right=Point(x=4, y=14)
+        lower_left=Point(x=0, y=10), upper_right=Point(x=4, y=14),
     )
     with epix.activated(screen_large_y):
         epix.set_crop()

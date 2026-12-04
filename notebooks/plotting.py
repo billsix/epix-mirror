@@ -28,7 +28,7 @@ def f(x: float) -> float:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-2, y=-1), upper_right=Point(x=2, y=1), size="5x1in"
+    lower_left=Point(x=-2, y=-1), upper_right=Point(x=2, y=1), size="5x1in",
 ) as fig:
     epix.h_axis(16)
     epix.v_axis(4)

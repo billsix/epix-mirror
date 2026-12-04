@@ -106,7 +106,7 @@ def build() -> None:
 
     MAX: int = 8
     epix.picture(
-        lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="5x5in"
+        lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="5x5in",
     )
 
     epix.begin()

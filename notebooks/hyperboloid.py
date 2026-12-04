@@ -30,7 +30,7 @@ dt: float = 1.0 / NUM_LINES
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-3, y=-3), upper_right=Point(x=3, y=3), size="6x6in"
+    lower_left=Point(x=-3, y=-3), upper_right=Point(x=3, y=3), size="6x6in",
 ) as fig:
     epix.revolutions()
 

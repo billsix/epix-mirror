@@ -41,18 +41,18 @@ def build() -> None:
     epix.border()
     epix.set_crop()
     rolling: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1)
+        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
     )
     waving: epix.Screen = epix.Screen(
-        lower_left=Point(x=0, y=-1), upper_right=Point(x=1, y=1)
+        lower_left=Point(x=0, y=-1), upper_right=Point(x=1, y=1),
     )
     with epix.activated(rolling):
         wheel_center: epix.Point = epix.polar(radius=0.5, theta=t)
         rim: epix.Point = epix.polar(radius=0.5, theta=t) + epix.polar(
-            radius=0.5, theta=-t
+            radius=0.5, theta=-t,
         )
         rim_point2: epix.Point = epix.polar(radius=0.5, theta=t) + epix.polar(
-            radius=0.5, theta=0.5 - t
+            radius=0.5, theta=0.5 - t,
         )
         epix.circle(center=wheel_center, radius=0.5)  # small wheel
         epix.bold()

@@ -35,12 +35,12 @@ y_posn: float = f(posn)
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-1, y=0), upper_right=Point(x=1, y=1), size="2.5 x 1.25in"
+    lower_left=Point(x=-1, y=0), upper_right=Point(x=1, y=1), size="2.5 x 1.25in",
 ) as fig:
     epix.h_axis(4)
     epix.v_axis(2)
     epix.h_axis_labels(
-        int(epix.xsize()), offset=Point(x=0, y=-4), align=epix.LabelPos.b
+        int(epix.xsize()), offset=Point(x=0, y=-4), align=epix.LabelPos.b,
     )
     epix.arc(center=Point(x=0, y=0), radius=1, start=0, finish=pi)
     epix.bold()

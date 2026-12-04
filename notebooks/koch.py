@@ -27,31 +27,31 @@ koch_seed: list[int] = [6, 4, 0, 1, -1, 0]
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=4, y=1), size="6 x 1.5in"
+    lower_left=Point(x=0, y=0), upper_right=Point(x=4, y=1), size="6 x 1.5in",
 ) as fig:
     epix.degrees()
 
     for i in range(1, 5):
         # draw von Koch curve at "depth" i
         panel: epix.Screen = epix.Screen(
-            lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1)
+            lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
         )
         with epix.activated(panel):
             if i == 1:
                 epix.bold(epix.red())
                 epix.fractal(
-                    p=epix.cis(150), q=epix.cis(30), depth=i, pre_seed=koch_seed
+                    p=epix.cis(150), q=epix.cis(30), depth=i, pre_seed=koch_seed,
                 )
                 epix.plain(epix.black())
             else:
                 epix.fractal(
-                    p=epix.cis(150), q=epix.cis(30), depth=i, pre_seed=koch_seed
+                    p=epix.cis(150), q=epix.cis(30), depth=i, pre_seed=koch_seed,
                 )
 
             epix.fractal(p=epix.cis(30), q=epix.cis(-90), depth=i, pre_seed=koch_seed)
             epix.fractal(p=epix.cis(-90), q=epix.cis(150), depth=i, pre_seed=koch_seed)
 
             epix.inset(
-                child=panel, lower_left=Point(x=i - 1, y=0), upper_right=Point(x=i, y=1)
+                child=panel, lower_left=Point(x=i - 1, y=0), upper_right=Point(x=i, y=1),
             )
 fig

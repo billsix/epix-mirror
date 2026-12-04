@@ -28,7 +28,7 @@ def f(t: float) -> float:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-2, y=-2), upper_right=Point(x=2, y=2), size="2x2in"
+    lower_left=Point(x=-2, y=-2), upper_right=Point(x=2, y=2), size="2x2in",
 ) as fig:
     epix.degrees()
     epix.set_black(0.3)

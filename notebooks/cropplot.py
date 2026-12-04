@@ -34,7 +34,7 @@ def g(t: float) -> float:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-2, y=-4), upper_right=Point(x=2, y=4), size="200x200pt"
+    lower_left=Point(x=-2, y=-4), upper_right=Point(x=2, y=4), size="200x200pt",
 ) as fig:
     epix.set_crop()
     epix.dashed()

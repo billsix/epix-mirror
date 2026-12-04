@@ -59,22 +59,22 @@ def init_cam(arg: epix.Point) -> None:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-1, y=0), upper_right=Point(x=1, y=1), size="6x3in"
+    lower_left=Point(x=-1, y=0), upper_right=Point(x=1, y=1), size="6x3in",
 ) as fig:
     left_eye: epix.Screen = epix.Screen(
-        lower_left=Point(x=-XMAX, y=-XMAX), upper_right=Point(x=XMAX, y=XMAX)
+        lower_left=Point(x=-XMAX, y=-XMAX), upper_right=Point(x=XMAX, y=XMAX),
     )
     epix.activate(left_eye)
     init_cam(Point(x=-100, y=90, z=63))
     draw_frame()
     right_eye: epix.Screen = epix.Screen(
-        lower_left=Point(x=-XMAX, y=-XMAX), upper_right=Point(x=XMAX, y=XMAX)
+        lower_left=Point(x=-XMAX, y=-XMAX), upper_right=Point(x=XMAX, y=XMAX),
     )
     epix.activate(right_eye)
     init_cam(Point(x=-100, y=80, z=63))
     draw_frame()
     epix.inset(child=left_eye, lower_left=Point(x=0, y=0), upper_right=Point(x=1, y=1))
     epix.inset(
-        child=right_eye, lower_left=Point(x=-1, y=0), upper_right=Point(x=0, y=1)
+        child=right_eye, lower_left=Point(x=-1, y=0), upper_right=Point(x=0, y=1),
     )
 fig

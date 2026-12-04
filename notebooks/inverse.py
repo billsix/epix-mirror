@@ -33,11 +33,11 @@ def f(x: float) -> float:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-2, y=-1), upper_right=Point(x=2, y=1), size="6 x 3in"
+    lower_left=Point(x=-2, y=-1), upper_right=Point(x=2, y=1), size="6 x 3in",
 ) as fig:
     epix.degrees()
     panel: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1)
+        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
     )
     epix.activate(panel)
     epix.pen(epix.black(0.1))
@@ -66,6 +66,6 @@ with epix.figure(
     af: epix.Affine = epix.Affine()
     af.reflect(45).shift(Point(x=0.25, y=0))
     epix.inset(
-        child=panel.apply(af), lower_left=Point(x=0, y=-1), upper_right=Point(x=2, y=1)
+        child=panel.apply(af), lower_left=Point(x=0, y=-1), upper_right=Point(x=2, y=1),
     )
 fig

@@ -48,7 +48,7 @@ MAX: int = 3
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="4x4in"
+    lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="4x4in",
 ) as fig:
     epix.set_crop()
     epix.degrees()
@@ -80,7 +80,7 @@ with epix.figure(
     epix.set_blue()
     for i in range(N):
         pt: epix.Point = epix.flow(
-            E, Q2 - epix.polar(radius=0.05, theta=i * 360.0 / N), 3.5, 12
+            E, Q2 - epix.polar(radius=0.05, theta=i * 360.0 / N), 3.5, 12,
         )
         epix.arrow(tail=pt, head=pt + 0.01 * E(pt.x1(), pt.x2()))
         epix.arrow(tail=-pt, head=-pt + 0.01 * E(-pt.x1(), -pt.x2()))

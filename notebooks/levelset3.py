@@ -44,7 +44,7 @@ Bk: epix.Color = epix.green(0.7)
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="6 x 6in"
+    lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="6 x 6in",
 ) as fig:
     epix.backing(Bk)
 
@@ -72,7 +72,7 @@ with epix.figure(
 
     for i in range(-10, 11):
         epix.clip_slice(
-            loc=Point(x=0, y=0, z=0.1 * i), normal=Point(x=0, y=0, z=1), thickness=0.1
+            loc=Point(x=0, y=0, z=0.1 * i), normal=Point(x=0, y=0, z=1), thickness=0.1,
         )
         epix.set_rgb(0.25 + 0.1 * i, 0, -0.1 * i)
 

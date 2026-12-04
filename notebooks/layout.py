@@ -30,7 +30,7 @@ def f(u: float, v: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=2, y=3), size="5x7.5in"
+    lower_left=Point(x=0, y=0), upper_right=Point(x=2, y=3), size="5x7.5in",
 ) as fig:
     R: epix.Domain = epix.Domain(
         lower_left=Point(x=-1, y=-1),
@@ -41,7 +41,7 @@ with epix.figure(
     for i in range(2):
         for j in range(3):
             panel: epix.Screen = epix.Screen(
-                lower_left=Point(x=-3, y=-3), upper_right=Point(x=3, y=3)
+                lower_left=Point(x=-3, y=-3), upper_right=Point(x=3, y=3),
             )
             with epix.activated(panel):
                 epix.border(epix.red(0.6), width="1pt")

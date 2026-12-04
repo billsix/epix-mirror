@@ -63,7 +63,7 @@ mag_sz: float = 0.125
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=1, y=0.75), size="4x3in"
+    lower_left=Point(x=0, y=0), upper_right=Point(x=1, y=0.75), size="4x3in",
 ) as fig:
     epix.set_crop()
 
@@ -101,7 +101,7 @@ with epix.figure(
 
     # indicators
     epix.line(
-        tail=Point(x=beta, y=0), head=Point(x=beta, y=phi(beta)), expand=-20
+        tail=Point(x=beta, y=0), head=Point(x=beta, y=phi(beta)), expand=-20,
     )  # shorten slightly
     epix.line(tail=Point(x=0, y=phi(beta)), head=Point(x=beta, y=phi(beta)), expand=-10)
 
@@ -140,7 +140,7 @@ with epix.figure(
         align=epix.LabelPos.tl,
     )
     epix.label(
-        mag_ctr, offset=Point(x=0, y=6), text=r"$\varphi$", align=epix.LabelPos.tr
+        mag_ctr, offset=Point(x=0, y=6), text=r"$\varphi$", align=epix.LabelPos.tr,
     )
 
     epix.set_blue()
@@ -160,7 +160,7 @@ with epix.figure(
         align=epix.LabelPos.tr,
     )
     epix.label(
-        mag_ctr, offset=Point(x=-12, y=20), text=r"$\ell$", align=epix.LabelPos.bl
+        mag_ctr, offset=Point(x=-12, y=20), text=r"$\ell$", align=epix.LabelPos.bl,
     )
 
     epix.set_black()

@@ -30,7 +30,7 @@ def f(r: float, th: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1), size="2x1in"
+    lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1), size="2x1in",
 ) as fig:
     R: epix.Domain = epix.Domain(
         lower_left=Point(x=0, y=0),

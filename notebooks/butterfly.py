@@ -80,7 +80,7 @@ edge: epix.Domain = epix.Domain(
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-14, y=-15), upper_right=Point(x=10, y=9), size="6x6in"
+    lower_left=Point(x=-14, y=-15), upper_right=Point(x=10, y=9), size="6x6in",
 ) as fig:
     epix.set_crop()
     epix.camera.at(20, 0, 8)
@@ -160,7 +160,7 @@ with epix.figure(
         align=epix.LabelPos.b,
     )
     epix.label(
-        Point(x=0, y=8, z=-8), offset=Point(x=4, y=0), text="$y$", align=epix.LabelPos.r
+        Point(x=0, y=8, z=-8), offset=Point(x=4, y=0), text="$y$", align=epix.LabelPos.r,
     )
 
     epix.pen(light)

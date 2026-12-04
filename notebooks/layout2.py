@@ -24,18 +24,18 @@ from epix import Point
 
 def F(s: float, t: float) -> epix.Point:
     return Point(x=0.1 * s, y=0.025 * t) + (1 / (0.01 + s * s + t * t)) * Point(
-        x=-t, y=s
+        x=-t, y=s,
     )
 
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=2, y=3), size="5x7in"
+    lower_left=Point(x=0, y=0), upper_right=Point(x=2, y=3), size="5x7in",
 ) as fig:
     for k in range(3):
         for j in range(2):
             panel: epix.Screen = epix.Screen(
-                lower_left=Point(x=-4, y=-3), upper_right=Point(x=2, y=2)
+                lower_left=Point(x=-4, y=-3), upper_right=Point(x=2, y=2),
             )
             with epix.activated(panel):
                 epix.border(epix.red(0.6), width="1pt")

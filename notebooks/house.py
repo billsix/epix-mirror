@@ -29,7 +29,7 @@ dN: float = 1.0 / N
 def build() -> None:
     t = epix.tix()
     epix.picture(
-        lower_left=Point(x=0, y=0), upper_right=Point(x=5, y=3), size="5 x 3in"
+        lower_left=Point(x=0, y=0), upper_right=Point(x=5, y=3), size="5 x 3in",
     )
     epix.begin()
     epix.set_crop()
@@ -71,11 +71,11 @@ def build() -> None:
     epix.fill(False)
     epix.plain(epix.black())
     epix.rect(
-        lower_left=Point(x=1.6, y=1 - DY), upper_right=Point(x=1.85, y=1.4)
+        lower_left=Point(x=1.6, y=1 - DY), upper_right=Point(x=1.85, y=1.4),
     )  # door frame
     epix.bold(epix.rgb((1 - t) * 0.6, (1 - t) * 0.4, (1 - t) * 0.2))
     epix.grid(
-        lower_left=Point(x=1.2, y=1.1), upper_right=Point(x=1.4, y=1.3), nx=2, ny=2
+        lower_left=Point(x=1.2, y=1.1), upper_right=Point(x=1.4, y=1.3), nx=2, ny=2,
     )  # panes
 
 

@@ -25,14 +25,14 @@ MAX: int = 3
 
 
 def sph3(
-    rho: float, th: float, phi: float
+    rho: float, th: float, phi: float,
 ) -> epix.Point:  # wrap so arity is detectable (nanobind fns report 2)
     return epix.sph(radius=rho, theta=th, phi=phi)
 
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="6x6in"
+    lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="6x6in",
 ) as fig:
     epix.camera.at(30, 5, 20)
     epix.revolutions()
@@ -79,11 +79,11 @@ with epix.figure(
     )
     epix.bold()
     epix.arc_arrow(
-        center=Point(x=0, y=0, z=0), radius=2, start=0.5 * Theta, finish=Theta
+        center=Point(x=0, y=0, z=0), radius=2, start=0.5 * Theta, finish=Theta,
     )
     epix.arc_arrow(center=Point(x=0, y=0, z=0), radius=2, start=0.5 * Theta, finish=0)
     epix.aarrow(
-        tail=Point(x=0, y=0, z=0), head=epix.sph(radius=2, theta=Theta, phi=Phi)
+        tail=Point(x=0, y=0, z=0), head=epix.sph(radius=2, theta=Theta, phi=Phi),
     )
     epix.label(
         epix.sph(radius=2, theta=0.5 * Theta, phi=0),

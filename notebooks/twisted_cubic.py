@@ -30,7 +30,7 @@ XMIN: int = -2
 def draw_frame() -> None:
 
     def bars(
-        curve1: Callable[[float], epix.Point], curve2: Callable[[float], epix.Point]
+        curve1: Callable[[float], epix.Point], curve2: Callable[[float], epix.Point],
     ) -> None:
         for i in range(21):
             epix.line(tail=curve1(-1 + 0.1 * i), head=curve2(-1 + 0.1 * i))
@@ -56,7 +56,7 @@ def draw_frame() -> None:
     epix.plain()
     bars(cubic13, cubic)
     epix.label(
-        cubic13(1), offset=Point(x=0, y=2), text="$x$-$z$", align=epix.LabelPos.t
+        cubic13(1), offset=Point(x=0, y=2), text="$x$-$z$", align=epix.LabelPos.t,
     )
     epix.set_green(0.6)
     epix.bbold()
@@ -64,7 +64,7 @@ def draw_frame() -> None:
     epix.plain()
     bars(cubic23, cubic)
     epix.label(
-        cubic23(1), offset=Point(x=0, y=2), text="$y$-$z$", align=epix.LabelPos.t
+        cubic23(1), offset=Point(x=0, y=2), text="$y$-$z$", align=epix.LabelPos.t,
     )
     epix.set_magenta()
     epix.bbold()
@@ -72,7 +72,7 @@ def draw_frame() -> None:
     epix.plain()
     bars(cubic12, cubic)
     epix.label(
-        cubic12(1), offset=Point(x=2, y=0), text="$x$-$y$", align=epix.LabelPos.r
+        cubic12(1), offset=Point(x=2, y=0), text="$x$-$y$", align=epix.LabelPos.r,
     )
     epix.bold(epix.red(1.6))
     epix.base(epix.red(0.6), width="2pt")
@@ -81,10 +81,10 @@ def draw_frame() -> None:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-1, y=0), upper_right=Point(x=1.25, y=1), size="4.5 x 2in"
+    lower_left=Point(x=-1, y=0), upper_right=Point(x=1.25, y=1), size="4.5 x 2in",
 ) as fig:
     scr_left: epix.Screen = epix.Screen(
-        lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX)
+        lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX),
     )
     epix.activate(scr_left)
     epix.border(epix.black(), width="1pt")
@@ -93,7 +93,7 @@ with epix.figure(
     draw_frame()
     epix.base(epix.neutral())
     scr_right: epix.Screen = epix.Screen(
-        lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX)
+        lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX),
     )
     epix.activate(scr_right)
     epix.border(epix.black(), width="1pt")
@@ -101,9 +101,9 @@ with epix.figure(
     epix.camera.look_at(Point(x=0, y=0, z=-0.25))
     draw_frame()
     epix.inset(
-        child=scr_left, lower_left=Point(x=0.25, y=0), upper_right=Point(x=1.25, y=1)
+        child=scr_left, lower_left=Point(x=0.25, y=0), upper_right=Point(x=1.25, y=1),
     )
     epix.inset(
-        child=scr_right, lower_left=Point(x=-1, y=0), upper_right=Point(x=0, y=1)
+        child=scr_right, lower_left=Point(x=-1, y=0), upper_right=Point(x=0, y=1),
     )
 fig
