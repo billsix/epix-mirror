@@ -37,7 +37,9 @@ def f(t: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-3, y=-3), upper_right=Point(x=3, y=3), size="4x4in"
+    lower_left=Point(x=-3, y=-3),
+    upper_right=Point(x=3, y=3),
+    size="4x4in",
 ) as fig:
     epix.border()
     epix.set_crop()
@@ -62,11 +64,15 @@ with epix.figure(
     epix.envelope(f, -MAX / 2, MAX / 2, n=20)  # envelope of tangent lines
     epix.bbold(epix.blue())
     epix.infinite_line(
-        tail=Point(x=-100, y=INFTY, z=0), head=Point(x=100, y=INFTY, z=0)
+        tail=Point(x=-100, y=INFTY, z=0),
+        head=Point(x=100, y=INFTY, z=0),
     )  # the horizon (line at infinity)
 
     epix.masklabel(
-        Point(x=0, y=0), offset=Point(x=0, y=2), text="$(0,0)$", align=epix.LabelPos.t
+        Point(x=0, y=0),
+        offset=Point(x=0, y=2),
+        text="$(0,0)$",
+        align=epix.LabelPos.t,
     )
     epix.label(
         Point(x=0, y=INFTY),

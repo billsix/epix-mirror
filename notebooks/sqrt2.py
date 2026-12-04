@@ -35,7 +35,9 @@ def sqrt_re(t: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-4, y=-4), upper_right=Point(x=4, y=2), size="4x3in"
+    lower_left=Point(x=-4, y=-4),
+    upper_right=Point(x=4, y=2),
+    size="4x3in",
 ) as fig:
     epix.camera.filter(epix.rgb_neutral())
     epix.backing(epix.magenta(0.1))

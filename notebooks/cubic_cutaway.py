@@ -100,7 +100,9 @@ UHP: epix.Domain = epix.Domain(
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-2, y=-2), upper_right=Point(x=2, y=2), size="6 x 6in"
+    lower_left=Point(x=-2, y=-2),
+    upper_right=Point(x=2, y=2),
+    size="6 x 6in",
 ) as fig:
     epix.camera.at(Point(x=4, y=8, z=4)).look_at(Point(x=0.5, y=0, z=0.5))
 

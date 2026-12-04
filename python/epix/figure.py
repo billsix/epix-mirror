@@ -129,7 +129,9 @@ def figure(
 
 
 def fit_bounds(
-    points: Sequence[_epix.Point], width: float, margin: float = 0.18
+    points: Sequence[_epix.Point],
+    width: float,
+    margin: float = 0.18,
 ) -> tuple[_epix.Point, _epix.Point, str]:
     """The bounding box and size that fit ``points`` in a figure ``width`` inches wide.
 
@@ -225,11 +227,17 @@ def figure_around(
     upper_right: _epix.Point
     size: str
     lower_left, upper_right, size = fit_bounds(
-        points=points, width=width, margin=margin
+        points=points,
+        width=width,
+        margin=margin,
     )
     pending: _Pending
     with figure(
-        lower_left, upper_right, size, dpi=dpi, background=background
+        lower_left,
+        upper_right,
+        size,
+        dpi=dpi,
+        background=background,
     ) as pending:
         yield pending
 
@@ -282,7 +290,10 @@ class Animation:
     """
 
     def __init__(
-        self, frames: list[Figure], delay: int = 8, gif: bytes | None = None
+        self,
+        frames: list[Figure],
+        delay: int = 8,
+        gif: bytes | None = None,
     ) -> None:
         self.frames = frames
         self.delay = delay
@@ -341,7 +352,10 @@ class Animation:
 
 
 def animate(
-    build: Callable[[], None], count: int = 24, dpi: int = 100, delay: int = 8
+    build: Callable[[], None],
+    count: int = 24,
+    dpi: int = 100,
+    delay: int = 8,
 ) -> Animation:
     """Render an animation by calling ``build()`` once per frame.
 

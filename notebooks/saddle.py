@@ -33,7 +33,9 @@ def TF(u: float, v: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-3, y=-2), upper_right=Point(x=3, y=2), size="6x4in"
+    lower_left=Point(x=-3, y=-2),
+    upper_right=Point(x=3, y=2),
+    size="6x4in",
 ) as fig:
     epix.backing(epix.black())
     epix.label_color(epix.white())
@@ -52,7 +54,8 @@ with epix.figure(
         fine=epix.Mesh(nx=48, ny=48),
     )
     epix.clip_face(
-        loc=Point(x=0, y=0, z=0), normal=-epix.E_3
+        loc=Point(x=0, y=0, z=0),
+        normal=-epix.E_3,
     )  # 2nd arg is inward normal
     epix.fill()
     epix.surface(F, R)
@@ -60,7 +63,10 @@ with epix.figure(
     epix.set_green()
     epix.plot(F, R)
     epix.label(
-        F(0, 2), offset=Point(x=0, y=-4), text=r"$\mathbf{z<0}$", align=epix.LabelPos.b
+        F(0, 2),
+        offset=Point(x=0, y=-4),
+        text=r"$\mathbf{z<0}$",
+        align=epix.LabelPos.b,
     )
     epix.set_red()
     epix.plot(TF, R)
@@ -80,6 +86,9 @@ with epix.figure(
     epix.plot(F, R)
     epix.set_rgb(0.5, 0.5, 1)
     epix.label(
-        F(-2, 0), offset=Point(x=4, y=4), text=r"$\mathbf{z>0}$", align=epix.LabelPos.tr
+        F(-2, 0),
+        offset=Point(x=4, y=4),
+        text=r"$\mathbf{z>0}$",
+        align=epix.LabelPos.tr,
     )
 fig

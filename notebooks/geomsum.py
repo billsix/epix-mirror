@@ -25,7 +25,9 @@ N: int = 8
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=1, y=1), size="2.5x2.5in"
+    lower_left=Point(x=0, y=0),
+    upper_right=Point(x=1, y=1),
+    size="2.5x2.5in",
 ) as fig:
     epix.pen(epix.white(), width="0.8pt")
     epix.fill(epix.white(0.9))
@@ -39,7 +41,8 @@ with epix.figure(
     t: float = 0.5
     for _ in range(N):
         epix.rect(
-            lower_left=Point(x=1 - t, y=1 - 2 * t), upper_right=Point(x=1, y=1 - t)
+            lower_left=Point(x=1 - t, y=1 - 2 * t),
+            upper_right=Point(x=1, y=1 - t),
         )
         epix.line(tail=Point(x=1 - t, y=1 - 2 * t), head=Point(x=1 - t, y=1))
         t *= 0.5

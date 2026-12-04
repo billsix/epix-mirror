@@ -43,7 +43,9 @@ def orbital(u: float, v: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1.5), size="4x5in"
+    lower_left=Point(x=-1, y=-1),
+    upper_right=Point(x=1, y=1.5),
+    size="4x5in",
 ) as fig:
     epix.backing(epix.black())
 
@@ -105,7 +107,8 @@ with epix.figure(
 
     # inset graph of Legendre polynomial
     graph: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1)
+        lower_left=Point(x=-1, y=-1),
+        upper_right=Point(x=1, y=1),
     )
     with epix.activated(graph):
         epix.camera.at(Point(x=0, y=0, z=10000))

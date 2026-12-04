@@ -50,7 +50,9 @@ R: epix.Domain = epix.Domain(
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="3x3in"
+    lower_left=Point(x=-MAX, y=-MAX),
+    upper_right=Point(x=MAX, y=MAX),
+    size="3x3in",
 ) as fig:
     epix.pen(epix.magenta(1.4), width=0.2)
     epix.surface(F, R, color)

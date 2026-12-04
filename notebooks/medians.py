@@ -43,7 +43,9 @@ def rangle(arg: epix.Point, tail: epix.Point, head: epix.Point) -> None:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-3, y=-3), upper_right=Point(x=3, y=3), size="4x4in"
+    lower_left=Point(x=-3, y=-3),
+    upper_right=Point(x=3, y=3),
+    size="4x4in",
 ) as fig:
     epix.set_crop()
     side1: epix.Segment = epix.Segment(tail=pt2, head=pt3)

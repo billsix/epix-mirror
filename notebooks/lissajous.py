@@ -28,7 +28,9 @@ def f(t: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1), size="2 x 2in"
+    lower_left=Point(x=-1, y=-1),
+    upper_right=Point(x=1, y=1),
+    size="2 x 2in",
 ) as fig:
     epix.revolutions()
     epix.bold(epix.red())

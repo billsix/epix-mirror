@@ -52,7 +52,9 @@ def f(x: float, y: float) -> float:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="2x2in"
+    lower_left=Point(x=-MAX, y=-MAX),
+    upper_right=Point(x=MAX, y=MAX),
+    size="2x2in",
 ) as fig:
     epix.camera.at(Point(x=1, y=-3, z=5))
     epix.camera.range(40)

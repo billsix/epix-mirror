@@ -16,3 +16,6 @@ ced8b7184efece8c49828014fd2316ba10fa0fe7
 
 # Reformat the C++ with the one-argument-per-line clang-format (2026-12-03)
 57798019eca554807a303a594e1b540e57e2906b
+
+# ruff format after trailing commas: wrapped calls stack one argument per line
+dfa3ee8f726f0da6e94f92c681eead1d6c151a7e

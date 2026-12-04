@@ -33,7 +33,9 @@ from epix import Point
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=3, y=2), size="4.5x3in"
+    lower_left=Point(x=0, y=0),
+    upper_right=Point(x=3, y=2),
+    size="4.5x3in",
 ) as fig:
     epix.pen(epix.black(0.3), 0.15)
     epix.log_grid(nx=3, ny=2)

@@ -37,7 +37,9 @@ R: epix.Domain = epix.Domain(
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-3, y=-3), upper_right=Point(x=3, y=3), size="2x2in"
+    lower_left=Point(x=-3, y=-3),
+    upper_right=Point(x=3, y=3),
+    size="2x2in",
 ) as fig:
     epix.revolutions()
     epix.camera.at(1.7, -1, 0.75)

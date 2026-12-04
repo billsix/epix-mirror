@@ -60,7 +60,9 @@ fig
 
 # %%
 with epix.figure(
-    lower_left=epix.Point(x=-2, y=-2), upper_right=epix.Point(x=2, y=2), size="3x3in"
+    lower_left=epix.Point(x=-2, y=-2),
+    upper_right=epix.Point(x=2, y=2),
+    size="3x3in",
 ) as fig:
     epix.pen(epix.blue())
     epix.circle(center=epix.Point(x=0, y=0), radius=1.0)

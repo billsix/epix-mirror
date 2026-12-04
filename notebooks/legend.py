@@ -41,7 +41,9 @@ def sin_n(x: float, n: int) -> epix.Point:  # Taylor polynomial of sin x
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=-2.5), upper_right=Point(x=6 * math.pi, y=1), size="5x3.5in"
+    lower_left=Point(x=0, y=-2.5),
+    upper_right=Point(x=6 * math.pi, y=1),
+    size="5x3.5in",
 ) as fig:
     epix.camera.filter(epix.cmy_neutral())
     epix.set_crop()

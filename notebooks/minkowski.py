@@ -125,14 +125,23 @@ epix.font_size("scriptsize")
 epix.set_black()
 epix.camera.at(Point(x=0, y=0, z=10000))
 epix.label(
-    Point(x=1.5, y=0), Point(x=4, y=16), "Future timelike unit vectors", epix.LabelPos.r
+    Point(x=1.5, y=0),
+    Point(x=4, y=16),
+    "Future timelike unit vectors",
+    epix.LabelPos.r,
 )
 epix.label(
-    Point(x=1.5, y=0), Point(x=4, y=0), "Unit spacelike vectors", epix.LabelPos.r
+    Point(x=1.5, y=0),
+    Point(x=4, y=0),
+    "Unit spacelike vectors",
+    epix.LabelPos.r,
 )
 epix.label(Point(x=1.5, y=0), Point(x=4, y=-16), "Lightlike vectors", epix.LabelPos.r)
 epix.label(
-    Point(x=1.5, y=0), Point(x=4, y=-32), "Past timelike unit vectors", epix.LabelPos.r
+    Point(x=1.5, y=0),
+    Point(x=4, y=-32),
+    "Past timelike unit vectors",
+    epix.LabelPos.r,
 )
 
 epix.base(epix.white(), "2pt")

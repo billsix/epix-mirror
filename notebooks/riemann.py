@@ -42,7 +42,9 @@ def build() -> None:
     t = epix.tix()
     R1: epix.Domain = R.slice1(t)
     epix.picture(
-        lower_left=Point(x=-4, y=-4), upper_right=Point(x=4, y=4), size="5x5in"
+        lower_left=Point(x=-4, y=-4),
+        upper_right=Point(x=4, y=4),
+        size="5x5in",
     )
     epix.begin()
     epix.revolutions()

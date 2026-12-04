@@ -23,7 +23,9 @@ from epix import Point
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-2, y=-2), upper_right=Point(x=2, y=2), size="3 x 3in"
+    lower_left=Point(x=-2, y=-2),
+    upper_right=Point(x=2, y=2),
+    size="3 x 3in",
 ) as fig:
     epix.set_crop()
     v_dir: epix.Point = Point(x=2, y=-0.25)
