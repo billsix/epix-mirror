@@ -38,11 +38,14 @@ def polygon(n: int, th_0: float = 0) -> None:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=2, y=3), size="4 x 6in",
+    lower_left=Point(x=0, y=0),
+    upper_right=Point(x=2, y=3),
+    size="4 x 6in",
 ) as fig:
     epix.border()
     panel: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
+        lower_left=Point(x=-1, y=-1),
+        upper_right=Point(x=1, y=1),
     )
     with epix.activated(panel):
         polygon(6)
@@ -53,7 +56,10 @@ with epix.figure(
         epix.arc_arrow(center=Point(x=0, y=0), radius=0.75, start=0, finish=pi / 3)
         epix.arc_arrow(center=Point(x=0, y=0), radius=0.75, start=2 * pi / 3, finish=pi)
         epix.arc_arrow(
-            center=Point(x=0, y=0), radius=0.75, start=4 * pi / 3, finish=5 * pi / 3,
+            center=Point(x=0, y=0),
+            radius=0.75,
+            start=4 * pi / 3,
+            finish=5 * pi / 3,
         )
         panel.scale(0.9)
         epix.inset(lower_left=Point(x=0, y=2), upper_right=Point(x=1, y=3))

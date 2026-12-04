@@ -79,7 +79,9 @@ def f(x: float, y: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-2, y=-2), upper_right=Point(x=2, y=1.5), size="6 x 5.25in",
+    lower_left=Point(x=-2, y=-2),
+    upper_right=Point(x=2, y=1.5),
+    size="6 x 5.25in",
 ) as fig:
     # "legend"
     epix.masklabel(
@@ -163,7 +165,8 @@ with epix.figure(
 
     fill_xslice()
     epix.rect(
-        lower_left=Point(x=x_0, y=0, z=-MAX), upper_right=Point(x=x_0, y=y_0, z=z_0),
+        lower_left=Point(x=x_0, y=0, z=-MAX),
+        upper_right=Point(x=x_0, y=y_0, z=z_0),
     )  # left part of plane x = x_0
 
     epix.pen(3)
@@ -175,7 +178,8 @@ with epix.figure(
 
     fill_yslice()
     epix.rect(
-        lower_left=Point(x=0, y=y_0, z=-MAX), upper_right=Point(x=MAX, y=y_0, z=z_0),
+        lower_left=Point(x=0, y=y_0, z=-MAX),
+        upper_right=Point(x=MAX, y=y_0, z=z_0),
     )  # plane y = y_0
 
     epix.pen(3)
@@ -187,7 +191,8 @@ with epix.figure(
 
     fill_xslice()
     epix.rect(
-        lower_left=Point(x=x_0, y=y_0, z=-MAX), upper_right=Point(x=x_0, y=MAX, z=z_0),
+        lower_left=Point(x=x_0, y=y_0, z=-MAX),
+        upper_right=Point(x=x_0, y=MAX, z=z_0),
     )  # right part of plane x = x_0
 
     epix.pen(3)
@@ -198,7 +203,8 @@ with epix.figure(
     epix.surface(f, R.resize1(x_0, MAX).resize2(y_0, MAX))  # front right piece
 
     epix.clip_box(
-        lower_left=Point(x=-MAX, y=-MAX, z=-2), upper_right=Point(x=MAX, y=MAX, z=2),
+        lower_left=Point(x=-MAX, y=-MAX, z=-2),
+        upper_right=Point(x=MAX, y=MAX, z=2),
     )
 
     # labels and graph slices

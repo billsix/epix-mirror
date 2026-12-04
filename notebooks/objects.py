@@ -23,7 +23,9 @@ from epix import Point
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=5, y=2), size="3.75 x 1.5in",
+    lower_left=Point(x=0, y=0),
+    upper_right=Point(x=5, y=2),
+    size="3.75 x 1.5in",
 ) as fig:
     epix.triangle(a=Point(x=0.9, y=1), b=Point(x=3.1, y=1), c=Point(x=2, y=1.5))
     epix.circle(center=Point(x=4, y=1.5), radius=0.25)

@@ -25,7 +25,8 @@ from epix import Point
 
 
 def sin_n(
-    x: float, n: float,
+    x: float,
+    n: float,
 ) -> epix.Point:  # Taylor polynomial of sin x, degree from n
     N = int(floor(n))
     sqx: float = -(x**2)
@@ -39,7 +40,9 @@ def sin_n(
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=-1), upper_right=Point(x=6 * pi, y=1), size="5x1in",
+    lower_left=Point(x=0, y=-1),
+    upper_right=Point(x=6 * pi, y=1),
+    size="5x1in",
 ) as fig:
     epix.set_crop()
     epix.h_axis(4)

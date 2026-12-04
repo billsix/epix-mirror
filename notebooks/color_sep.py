@@ -47,7 +47,8 @@ def separation(process: epix.Color | None, x: int) -> None:
         return Point(x=u, y=v, z=2 * math.cosh(u) * epix.cos(v))
 
     panel: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1.5, y=0.5), upper_right=Point(x=1.5, y=3.5),
+        lower_left=Point(x=-1.5, y=0.5),
+        upper_right=Point(x=1.5, y=3.5),
     )
     with epix.activated(panel):
         epix.set_crop()
@@ -55,12 +56,16 @@ def separation(process: epix.Color | None, x: int) -> None:
             epix.camera.filter(process)
         epix.surface(f, R, color)
         epix.inset(
-            child=panel, lower_left=Point(x=x, y=0), upper_right=Point(x=x + 1, y=1),
+            child=panel,
+            lower_left=Point(x=x, y=0),
+            upper_right=Point(x=x + 1, y=1),
         )
 
 
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=5, y=1), size="5x1in",
+    lower_left=Point(x=0, y=0),
+    upper_right=Point(x=5, y=1),
+    size="5x1in",
 ) as fig:
     epix.camera.filter(epix.cmyk_neutral())  # convert colors to CMYK in output
     epix.grid(nx=5, ny=1)

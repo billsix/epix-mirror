@@ -27,7 +27,9 @@ MAX: float = 1.25
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="6 x 6in",
+    lower_left=Point(x=-MAX, y=-MAX),
+    upper_right=Point(x=MAX, y=MAX),
+    size="6 x 6in",
 ) as fig:
     epix.grid()
     epix.camera.at(Point(x=8, y=3, z=2))

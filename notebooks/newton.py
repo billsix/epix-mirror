@@ -32,7 +32,9 @@ def df(t: float) -> float:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=1.5, y=0), upper_right=Point(x=2, y=3), size="2.5 x 2.5in",
+    lower_left=Point(x=1.5, y=0),
+    upper_right=Point(x=2, y=3),
+    size="2.5 x 2.5in",
 ) as fig:
     epix.h_axis(2)
     x0: float = 2

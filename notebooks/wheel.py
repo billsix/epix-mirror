@@ -30,13 +30,16 @@ def F(t: float, r: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=15, y=27), size="4 x 7.2in",
+    lower_left=Point(x=0, y=0),
+    upper_right=Point(x=15, y=27),
+    size="4 x 7.2in",
 ) as fig:
     dt: float = 5 * pi / 11
     t: float = dt
     for i in range(9):
         panel: epix.Screen = epix.Screen(
-            lower_left=Point(x=-1, y=0), upper_right=Point(x=15, y=2),
+            lower_left=Point(x=-1, y=0),
+            upper_right=Point(x=15, y=2),
         )  # drawing area
         with epix.activated(panel):
             epix.plain(epix.black())

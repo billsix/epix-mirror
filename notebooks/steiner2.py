@@ -36,7 +36,9 @@ def build() -> None:
 
     t = epix.tix()
     epix.picture(
-        lower_left=Point(x=-MAX, y=-MAX), upper_right=Point(x=MAX, y=MAX), size="4x4in",
+        lower_left=Point(x=-MAX, y=-MAX),
+        upper_right=Point(x=MAX, y=MAX),
+        size="4x4in",
     )
     epix.begin()
     epix.backing(epix.rgb(0.7, 0.9, 1))

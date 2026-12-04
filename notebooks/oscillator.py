@@ -46,7 +46,9 @@ N: int = 2
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=-N), upper_right=Point(x=2 * N, y=N), size="2.5 x 2.5in",
+    lower_left=Point(x=0, y=-N),
+    upper_right=Point(x=2 * N, y=N),
+    size="2.5 x 2.5in",
 ) as fig:
     delta: float = 0.0625 * epix.xsize()
     epix.pen(epix.black(0.25))
@@ -91,7 +93,10 @@ with epix.figure(
     for i in range(1, samples):
         t: float = epix.xmin() + i * epix.xsize() / samples
         epix.v_error_bar(
-            loc=Point(x=t, y=f2(t)), error=err(t), kind=epix.MarkType.CIRC, width=4,
+            loc=Point(x=t, y=f2(t)),
+            error=err(t),
+            kind=epix.MarkType.CIRC,
+            width=4,
         )
     epix.set_black()
     L.draw(loc=epix.canvas().br(), offset=Point(x=-2, y=2), align=epix.LabelPos.tl)

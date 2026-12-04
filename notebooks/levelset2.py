@@ -118,7 +118,9 @@ with epix.figure(
 
     for i in range(-5, 6):
         epix.clip_slice(
-            loc=Point(x=0, y=0, z=0.2 * i), normal=Point(x=0, y=0, z=1), thickness=0.1,
+            loc=Point(x=0, y=0, z=0.2 * i),
+            normal=Point(x=0, y=0, z=1),
+            thickness=0.1,
         )
         epix.surface(f, R, color)  # domain- or position-dependent coloring
         epix.clip_restore()  # remove temporary slicing planes, keep clip box

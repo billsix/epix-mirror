@@ -50,7 +50,9 @@ def build() -> None:
             epix.circle(center=Point(x=0, y=t), radius=math.sqrt(1 + t * t))
 
     epix.picture(
-        lower_left=Point(x=-2, y=-2), upper_right=Point(x=2, y=2), size="6 x 6in",
+        lower_left=Point(x=-2, y=-2),
+        upper_right=Point(x=2, y=2),
+        size="6 x 6in",
     )
 
     epix.begin()
@@ -72,7 +74,10 @@ def build() -> None:
     circ(epix.tan(2 * math.pi * epix.tix()))
 
     epix.dot(
-        Point(x=-1, y=0), offset=Point(x=4, y=-2), text="$-1$", align=epix.LabelPos.br,
+        Point(x=-1, y=0),
+        offset=Point(x=4, y=-2),
+        text="$-1$",
+        align=epix.LabelPos.br,
     )
 
     epix.plain(epix.rgb(0.9, 0.7, 1))
@@ -94,7 +99,10 @@ def build() -> None:
     epix.surface(f, R)
     epix.clip_restore()
     epix.dot(
-        Point(x=1, y=0), offset=Point(x=2, y=-2), text="$1$", align=epix.LabelPos.br,
+        Point(x=1, y=0),
+        offset=Point(x=2, y=-2),
+        text="$1$",
+        align=epix.LabelPos.br,
     )
 
     epix.dot(

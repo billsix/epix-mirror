@@ -30,7 +30,9 @@ def f(t: float) -> float:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=3, y=1), size="3x1in",
+    lower_left=Point(x=0, y=0),
+    upper_right=Point(x=3, y=1),
+    size="3x1in",
 ) as fig:
     epix.riemann_sum(f, a=epix.xmin(), b=epix.xmax(), n=N, type=epix.IntegralType.UPPER)
     epix.fill(epix.black(0.1))
@@ -39,7 +41,9 @@ with epix.figure(
     epix.h_axis(int(epix.xsize()))
     epix.v_axis(int(2 * epix.ysize()))
     epix.h_axis_labels(
-        int(epix.xsize()), offset=Point(x=0, y=-4), align=epix.LabelPos.b,
+        int(epix.xsize()),
+        offset=Point(x=0, y=-4),
+        align=epix.LabelPos.b,
     )
     epix.label(
         Point(x=2, y=f(2)),

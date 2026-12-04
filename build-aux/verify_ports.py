@@ -92,7 +92,9 @@ def run_notebook(name: str) -> Any:
 
 
 def compile_oracle(
-    source: pathlib.Path, binary: pathlib.Path, library: Library,
+    source: pathlib.Path,
+    binary: pathlib.Path,
+    library: Library,
 ) -> None:
     """Compile a sample against `library`, with eepic output forced.
 

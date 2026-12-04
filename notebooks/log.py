@@ -89,7 +89,8 @@ class MeshElt:
     @classmethod
     def surface(cls, f, u0: float, v0: float) -> MeshElt:
         self: MeshElt = cls(
-            kind=PatchKind.SURFACE, fudge=0.25,
+            kind=PatchKind.SURFACE,
+            fudge=0.25,
         )  # fudge = dist increment
         self.pt1 = f(u0 + EPS, v0 + EPS)
         self.pt2 = f(u0 + 0.5 * du, v0 + EPS)
@@ -141,7 +142,9 @@ class MeshElt:
                 self.pt8,
             ]
             patch: epix.Path = epix.Path(
-                octagon_points, True, True,
+                octagon_points,
+                True,
+                True,
             )  # closed and filled
             patch.draw()
         else:  # segment
@@ -164,7 +167,9 @@ class MeshElt:
 # the maps to be plotted
 def C_log(u: float, v: float) -> epix.Point:
     return epix.polar(radius=math.exp(u), theta=math.pi * v) + Point(
-        x=0, y=0, z=u + math.pi * v,
+        x=0,
+        y=0,
+        z=u + math.pi * v,
     )
 
 

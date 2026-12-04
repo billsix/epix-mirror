@@ -89,7 +89,9 @@ def loc(i0: int, i1: int, i2: int, i3: int, i4: int) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=0, y=0), upper_right=Point(x=4, y=8), size="6 x 9in",
+    lower_left=Point(x=0, y=0),
+    upper_right=Point(x=4, y=8),
+    size="6 x 9in",
 ) as fig:
     # the tests proper
     for i0 in range(2):
@@ -98,7 +100,8 @@ with epix.figure(
                 for i3 in range(2):
                     for i4 in range(2):
                         panel: epix.Screen = epix.Screen(
-                            lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
+                            lower_left=Point(x=-1, y=-1),
+                            upper_right=Point(x=1, y=1),
                         )
                         with epix.activated(panel):
                             epix.solid()  # may need to reset line style

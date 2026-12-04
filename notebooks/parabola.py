@@ -32,7 +32,9 @@ def f(x: float) -> float:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-2, y=0), upper_right=Point(x=2, y=4), size="2.5x2.5in",
+    lower_left=Point(x=-2, y=0),
+    upper_right=Point(x=2, y=4),
+    size="2.5x2.5in",
 ) as fig:
     epix.pen(epix.black(0.3))
     epix.grid(nx=8, ny=8)

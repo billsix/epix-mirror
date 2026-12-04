@@ -33,7 +33,9 @@ def F(x: float, y: float) -> epix.Point:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-1, y=0), upper_right=Point(x=1, y=20), size="6x6in",
+    lower_left=Point(x=-1, y=0),
+    upper_right=Point(x=1, y=20),
+    size="6x6in",
 ) as fig:
     # create a 2-column data file with 121 rows
     data: epix.DataFile = epix.DataFile(epix.cos, epix.sin, 0, math.pi, 120)
@@ -46,7 +48,9 @@ with epix.figure(
     data.transform(F)
 
     bins: epix.DataBins = epix.DataBins(
-        low=-1.05, high=1.05, n=21,
+        low=-1.05,
+        high=1.05,
+        n=21,
     )  # bins centered on -1, -0.9, ..., 1
     bins.read(data.column(1))  # read col1
     bins.bar_chart(bins.pop())  # and plot, scaling to population
@@ -64,7 +68,8 @@ with epix.figure(
 
     # superimpose plot of raw data
     raw: epix.Screen = epix.Screen(
-        lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1),
+        lower_left=Point(x=-1, y=-1),
+        upper_right=Point(x=1, y=1),
     )
     with epix.activated(raw):
         epix.label_color(epix.red())

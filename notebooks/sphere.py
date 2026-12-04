@@ -48,7 +48,9 @@ def minus_exp_sin(t: float) -> float:
 
 # %%
 with epix.figure(
-    lower_left=Point(x=-1, y=-1), upper_right=Point(x=1, y=1), size="2.5 x 2.5in",
+    lower_left=Point(x=-1, y=-1),
+    upper_right=Point(x=1, y=1),
+    size="2.5 x 2.5in",
 ) as fig:
     epix.degrees()
     epix.camera.at(Point(x=1, y=2.5, z=3))
