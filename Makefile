@@ -14,7 +14,7 @@
 # (e.g. `build: lib py-ext` must run lib before py-ext links its output).
 .NOTPARALLEL:
 
-CONTAINER_CMD  = podman
+CONTAINER_CMD  ?= $(shell command -v podman >/dev/null 2>&1 && echo podman || echo docker)
 CONTAINER_NAME = epix
 
 # Optional-feature flags. Full image by default; a LEAN image is opt-in with
