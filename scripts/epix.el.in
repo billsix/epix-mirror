@@ -352,6 +352,7 @@ Return the new process."
         process))))
   
 (defun epix-command-sentinel (process event)
+  ;; The process event says the run finished (e.g. "finished\n").
   (when (string-match "finished" event)
     (message "ePiX process finished")
     (set-buffer epix-output-buffer)
@@ -366,6 +367,7 @@ Return the new process."
       (goto-char (process-mark process))
       (insert-before-markers string)
       (set-marker (process-mark process) (point))))
+  ;; The output reports a failed compile ("Compilation failed").
   (if (string-match "Compilation failed" string)
       (message (concat "ePiX errors in `" (buffer-name)
                        "'. Use C-c ` to display."))))
@@ -457,12 +459,16 @@ Return the new process."
     (if epix-error-point
         (goto-char epix-error-point)
       (goto-char (point-min)))
+    ;; The next compiler error position, e.g. "foo.xp:12:5:": group 1 is the line, group
+    ;; 2 the column.
     (if (re-search-forward ":\\([0-9]+\\):\\([0-9]+\\):" (point-max) t)
         (progn
           (setq epix-error-point (point))
           (setq ln (string-to-int (match-string 1)))
           (setq col (string-to-int (match-string 2)))
           (save-excursion
+            ;; The error after this one (any ":LINE:COLUMN:"), which ends
+            ;; this error's text.
             (if (re-search-forward ":[0-9]+:[0-9]+:" (point-max) t)
                 (setq epix-error-end (line-beginning-position))
               (if (search-forward "Compilation failed" (point-max) t)
@@ -470,6 +476,8 @@ Return the new process."
                 (setq epix-error-end (point-max)))))
           (recenter)
           (beginning-of-line)
+          ;; The error line starts with epix's "epix: Compiling..." banner (each "."
+          ;; matches any character), which is skipped.
           (if (looking-at "epix: Compiling...")
               (forward-char (length "epix: Compiling...")))
           (narrow-to-region (point) epix-error-end)
@@ -488,6 +496,8 @@ The next time the file is loaded, it will then be in ePiX mode"
   (interactive)
   (save-excursion
     (goto-char (point-min))
+    ;; The first line already holds the "-*-ePiX-*-" mode marker ("\\*" is
+    ;; a literal "*").
     (unless (looking-at ".*-\\*-ePiX-\\*-")
       (insert "/* -*-ePiX-*- */\n"))))
 
@@ -497,12 +507,15 @@ The next time the file is loaded, it will then be in flix mode"
   (interactive)
   (save-excursion
     (goto-char (point-min))
+    ;; The first line already holds the "-*-flix-*-" mode marker ("\\*" is
+    ;; a literal "*").
     (unless (looking-at ".*-\\*-flix-\\*-")
       (insert "/* -*-flix-*- */\n"))))
 
 (defun epix-insert-epix-template ()
   "Insert a template."
   (interactive)
+  ;; Point is on the "-*-ePiX-*-" mode marker line ("\\*" is a literal "*").
   (if (looking-at ".*-\\*-ePiX-\\*-")
       (forward-line 1))
   (let ((beg (point)))
@@ -514,6 +527,7 @@ The next time the file is loaded, it will then be in flix mode"
 (defun epix-insert-flix-template ()
   "Insert a template."
   (interactive)
+  ;; Point is on the "-*-flix-*-" mode marker line ("\\*" is a literal "*").
   (if (looking-at ".*-\\*-flix-\\*-")
       (forward-line 1))
   (let ((beg (point)))
