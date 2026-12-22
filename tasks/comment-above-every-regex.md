@@ -1,26 +1,30 @@
 # A comment above every regular expression
 
-**Status:** in progress
+**Completed:** 2026-12-22, on branch `regex-comments-2026-12-22` (William Emerison Six
+<billsix@gmail.com>, 2026-12-22: approved the fan-out,
+`tasks/archive/2026/12/22/comment-above-every-regex-fan-out.md` in
+github.com/billsix/runClaudeInContainer).
 
-**Priority:** 6
+## What was done
 
-**Difficulty:** 2
+Every regular expression in this repository's own code got a plain-words comment above
+it, per "A regular expression gets a comment above it" in
+github.com/billsix/runClaudeInContainer `tasks/reference/code-style-conventions.md`.
+`tasks/adhoc/comment-above-every-regex/discover.sh` (the fan-out's discovery script,
+plus `--extended-regexp` and the C, JavaScript and Emacs Lisp idioms) listed 11 sites in
+`data/regex-sites.txt`; 11 comments were added. The script and its list were removed
+when this task was archived; they are in the work commit.
 
-**Part of:** `tasks/comment-above-every-regex-fan-out.md` in
-github.com/billsix/runClaudeInContainer (approved by William Emerison Six
-<billsix@gmail.com>, 2026-12-22).
+- `Makefile`: the `help` target's `grep --extended-regexp` (which lists each target with
+  a `## description` comment) got its comment above `.PHONY: help`, outside the recipe.
+- `python/epix/render.py`: the `#RRGGBB` background-colour pattern.
+- `scripts/epix.el.in` (the Emacs mode): nine `string-match` / `re-search-forward` /
+  `looking-at` calls, from the process-finished event to the `-*-ePiX-*-` and
+  `-*-flix-*-` mode markers.
+- Nothing was excluded beyond the fan-out's standing exclusions.
 
-## BLUF
+## Verification
 
-Put a plain-words comment above every regular expression in this repository's own code,
-saying what it matches and why. The rule is "A regular expression gets a comment above
-it" in github.com/billsix/runClaudeInContainer
-`tasks/reference/code-style-conventions.md`. Done means every site that
-`tasks/adhoc/comment-above-every-regex/discover.sh` lists has such a comment, or is
-recorded here as a false positive or out of scope.
-
-## Context
-
-- Out of scope: vendored third-party code, Markdown, `tasks/review/` records, archived
-  tasks.
-- Three commits: this task, the comments with the done-record, the archive move.
+`make help` still prints the target list. `python3 -m py_compile` and
+`ruff format --check` pass on `render.py`. Emacs reads every form of `epix.el.in` to the
+end without a read error (it is a configure template, so it was not byte-compiled).

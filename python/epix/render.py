@@ -49,6 +49,8 @@ def imagemagick() -> str | None:
     return shutil.which("magick") or shutil.which("convert")
 
 
+# A background colour as "#RRGGBB", e.g. "#1e1e2e" (six hex digits, either case; used
+# with fullmatch, so nothing else may follow).
 _BACKGROUND = re.compile(r"#[0-9a-fA-F]{6}")
 
 
