@@ -118,12 +118,13 @@ the network; then `make image`). Never hand-edit it. The `epix` package is insta
 `shell.sh`/`jupyter.sh` entry, so the bind mount's live tree (and the `_epix*.so` that
 `make py-ext` drops into `python/epix/`) is what `import epix` sees. JupyterLab is
 pre-configured with announcements off and `.py` (jupytext) files opening as notebooks.
-Nested (podman-in-podman) runs auto-apply `--cgroups=disabled` via `PODMAN_RUN_FLAGS`
-(keyed on the sandbox's `NESTED_PODMAN=1` export). The render scripts run each figure
-from a scratch copy with `epix -I.` so the host tree stays clean and sibling `#include`s
-resolve. See `tasks/reference/verification-and-container-method.md` for the method. (The
-archived `tasks/archive/2026/06/09/container-build-tooling.md` describes the
-autotools-era container and is history.)
+Nested (podman-in-podman) runs auto-apply `--cgroups=disabled` where the cgroup tree is
+read-only via `PODMAN_RUN_FLAGS` (keyed on the sandbox's `NESTED_PODMAN=1` export). The
+render scripts run each figure from a scratch copy with `epix -I.` so the host tree
+stays clean and sibling `#include`s resolve. See
+`tasks/reference/verification-and-container-method.md` for the method. (The archived
+`tasks/archive/2026/06/09/container-build-tooling.md` describes the autotools-era
+container and is history.)
 
 **Nested-podman note:** the inner image store is an ephemeral on-disk directory that
 lives for one sandbox session (not a RAM tmpfs), so a full nested `make image` fits and
