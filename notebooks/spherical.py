@@ -13,7 +13,7 @@
 
 # %% [markdown]
 # # spherical — ported from `samples/spherical.xp`
-# Spherical coordinates: nested coordinate surfaces (ρ, θ, φ) with labelled axes.
+# Spherical coordinates: nested coordinate surfaces (ρ, θ, φ) with labeled axes.
 
 # %%
 from __future__ import annotations

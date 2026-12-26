@@ -17,7 +17,7 @@ method of verification itself is `tasks/reference/verification-and-container-met
 
 ## Trigonometry follows ePiX's angle mode
 
-- **`epix.sin`, `epix.cos` and the rest honour the current angle units** (degrees,
+- **`epix.sin`, `epix.cos` and the rest honor the current angle units** (degrees,
   radians, revolutions); `math.sin` does not. A sample that calls `Sin` after
   `degrees()` must be ported with `epix.sin`.
   (`tasks/archive/2026/06/11/python-bindings-and-notebooks.md`)

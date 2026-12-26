@@ -1,6 +1,6 @@
 // asan_smoke.cc -- exercises the libepix surface the Python bindings cover, so
 // the sanitizer gate (entrypoint/sanitizer_gate.sh, which runs this beside the
-// samples) catches undefined behaviour and memory errors in that surface as the
+// samples) catches undefined behavior and memory errors in that surface as the
 // bound API grows. Mirror new bindings here when you add them.
 #include "epix.h"
 using namespace ePiX;

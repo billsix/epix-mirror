@@ -16,7 +16,7 @@
 #
 # Loxodromes (constant-bearing spirals) on a sphere, with hidden/visible 3-D
 # plotting, a lat/long grid, and a perspective camera. Faithful port — the figure
-# is **byte-identical** to the C++ original. Note: `epix.cos`/`epix.sin` honour
+# is **byte-identical** to the C++ original. Note: `epix.cos`/`epix.sin` honor
 # the `degrees()` mode (don't use `math.cos` here).
 
 # %%
