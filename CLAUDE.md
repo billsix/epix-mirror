@@ -226,7 +226,7 @@ Layout:
   `Figure`, leaves `png` empty with the reason in `Figure.error` and a `RuntimeWarning`;
   a LaTeX error that still leaves an image is a `RuntimeWarning`; an optional
   `background="#rrggbb"` on `Figure`/`figure()`/`figure_around()`/`render()` flattens
-  the PNG onto that colour with ImageMagick, default transparent), `figure.py` (the
+  the PNG onto that color with ImageMagick, default transparent), `figure.py` (the
   Pythonic scene API + `figure()`/`render()` context helpers + `animate()`/`Animation`,
   and `figure_around(points, width)`, a `figure()` whose box and size are fitted to 2D
   points by `fit_bounds()`, for figures drawn from values a reader can change).
@@ -368,9 +368,9 @@ How it works:
   practice. Mirror the build/sort/draw order exactly and the eepic matches.
 - **Adding an overload that could shadow an existing one?** nanobind tries overloads in
   *registration order*. To add `arrow(tail, head, scale)` without disturbing the
-  existing 2-arg `arrow(tail, head)` (which routes to the labelled-marker form),
-  register the new one *after* it and give `scale` **no default**, so a 2-arg call can't
-  fall into the 3-arg overload.
+  existing 2-arg `arrow(tail, head)` (which routes to the labeled-marker form), register
+  the new one *after* it and give `scale` **no default**, so a 2-arg call can't fall
+  into the 3-arg overload.
 
 **libepix bugs fixed here (independent of the bindings, worth keeping).** Each fix made
 since 2026-11-30 has a case in `tests/regressions.cc`, which `make test` and the
@@ -445,7 +445,7 @@ sanitizer gate run; a new fix adds its case first and watches it fail.
   now culls as `cull()` last set (`draw(int)` is unchanged); the Python binding passes
   `draw` an explicit value and binds no `cull`, so it is unaffected (2026-11-30).
 - The deprecated globals `x_min`, `x_max`, `x_size`, `y_min`, `y_max`, `y_size` were
-  copies taken once, at static initialisation, of values not yet set, so they never held
+  copies taken once, at static initialization, of values not yet set, so they never held
   the bounding box. They are references to `xmin()` … `ysize()` now. **This changed
   output on purpose:** `doc/basepoint.xp`, `doc/cb.xp`, `doc/sgn.xp` and `doc/sinx.xp`
   read them, and now draw what the manual shows (2026-11-30).
@@ -460,7 +460,7 @@ sanitizer gate run; a new fix adds its case first and watches it fail.
 **Sanitizer gate.** `entrypoint/sanitizer_gate.sh` builds libepix in scratch directories
 under UBSan in trap mode and under ASan with LeakSanitizer (g++), then compiles and runs
 every figure of `samples/` and `doc/` plus `build-aux/asan_smoke.cc` (which mirrors the
-bound surface) against each, two frames per `.flx`. Undefined behaviour traps, a memory
+bound surface) against each, two frames per `.flx`. Undefined behavior traps, a memory
 error aborts, and a leak is reported at exit; each fails the gate. It runs in
 `make image` (`RUN_SANITIZERS=1` by default; `make image RUN_SANITIZERS=0` skips it) and
 as `make sanitize` against the live tree. `samples/histogram.xp` is skipped (its data

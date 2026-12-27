@@ -1,5 +1,5 @@
 // regressions.cc -- one case per bug fixed in libepix: each case states the
-// behaviour the fix established and fails if the library loses it. `make test`
+// behavior the fix established and fails if the library loses it. `make test`
 // compiles this against the library under test and runs it; the sanitizer gate
 // runs it too.
 //

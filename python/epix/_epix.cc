@@ -486,7 +486,7 @@ NB_MODULE(_epix, m) {
       nb::arg("tail"),
       nb::arg("head"));
   // the plain scaled arrow (curves.h): tail -> head with arrowhead `scale`. No
-  // default on `scale`, so a 2-arg arrow() still resolves to the labelled form
+  // default on `scale`, so a 2-arg arrow() still resolves to the labeled form
   // above (registration order) and existing ports are unaffected.
   m.def("arrow",
         static_cast<void (*)(const P&, const P&, double)>(&arrow),

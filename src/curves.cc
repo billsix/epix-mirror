@@ -580,7 +580,7 @@ void log2_grid(unsigned int segs1, unsigned int segs2, unsigned int base2) {
 // fractal generation
 //
 // The basic recursion unit is a piecewise-linear path whose segments
-// are parallel to spokes on a wheel, labelled modulo <spokes>.
+// are parallel to spokes on a wheel, labeled modulo <spokes>.
 // Recursively up to <depth>, each segment is replaced by a copy of the
 // recursion unit, scaled and rotated in order to join p to q.
 //

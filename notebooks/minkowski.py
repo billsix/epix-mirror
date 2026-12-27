@@ -16,7 +16,7 @@
 # The Minkowski "unit sphere" of 2+1 special relativity: the spacelike
 # hyperboloid of one sheet, the timelike hyperboloid of two sheets, and the
 # light cone between them, assembled as one `scenery` object, with hyperbolic
-# lines and labelled unit vectors.
+# lines and labeled unit vectors.
 
 # %%
 from __future__ import annotations

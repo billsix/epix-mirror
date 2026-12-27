@@ -2,7 +2,7 @@
 # sanitizer_gate.sh -- build libepix under UndefinedBehaviorSanitizer (trap mode) and
 # under AddressSanitizer, then compile and run against each: every figure in samples/
 # and doc/, build-aux/asan_smoke.cc and tests/regressions.cc. A program that traps
-# (undefined behaviour) or that ASan aborts (a memory error) fails the gate. Run by the
+# (undefined behavior) or that ASan aborts (a memory error) fails the gate. Run by the
 # image build when RUN_SANITIZERS=1 (`make image` sets it) and by `make sanitize`.
 #
 #   sanitizer_gate.sh [SOURCE_DIR]      SOURCE_DIR defaults to this script's repository

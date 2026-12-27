@@ -87,7 +87,7 @@ RUN cd /epix && \
 # Sanitizer gate (RUN_SANITIZERS=1; `make image` sets it, a bare `podman build` skips
 # it). entrypoint/sanitizer_gate.sh builds libepix twice more in scratch directories,
 # under UBSan in trap mode and under ASan, and runs every figure of samples/ and doc/
-# against each; undefined behaviour or a memory error in any of them fails the image.
+# against each; undefined behavior or a memory error in any of them fails the image.
 # The libepix installed above is not instrumented. After the install, so a failure
 # here is plainly the gate's.
 ARG RUN_SANITIZERS=0

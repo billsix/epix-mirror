@@ -15,7 +15,7 @@
 # # calculus — ported from `samples/calculus.xp`
 #
 # A function with its numerical derivative and integral, a boxed legend, and
-# trig-labelled axes. Faithful port — the figure is **byte-identical** to the
+# trig-labeled axes. Faithful port — the figure is **byte-identical** to the
 # C++ original. `Deriv(f)` / `Integral(f, 0)` become `plot_deriv` / `plot_integral`
 # on an ordinary Python function.
 
