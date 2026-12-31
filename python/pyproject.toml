@@ -51,7 +51,7 @@ extend-exclude = ["build", "output", "tasks", "python/epix/_epix.pyi"]
 
 [tool.ruff.lint]
 # The shared cross-project tier (runClaudeInContainer
-# tasks/reference/python-coding-standard.md). E231/E302 are deliberately absent:
+# tasks/reference/coding-standards/python-coding-standard.md). E231/E302 are deliberately absent:
 # they are preview-only rules that did nothing but warn, and `ruff format` covers
 # both (spacing after a comma, blank lines around defs).
 select = [

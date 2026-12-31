@@ -7,7 +7,8 @@
 and the new rule)
 
 The image no longer uses uv (rule: runClaudeInContainer
-`tasks/reference/python-coding-standard.md`, "Pin direct dependencies"):
+`tasks/reference/coding-standards/python-coding-standard.md`, "Pin direct
+dependencies"):
 
 - The venv layer installs nanobind, and with `USE_JUPYTER=1` the Jupyter set, with
   `pip install --force-reinstall -c /tmp/constraints.txt`, so `/venv` has its own copies
